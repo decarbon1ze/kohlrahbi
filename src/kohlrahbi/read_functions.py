@@ -332,11 +332,9 @@ def is_item_package_heading(item: Paragraph | Table | None, style_name: str, edi
     """
     Checks if the given item is the header of the package table.
     """
+    # The documents for UTILMD Strom, Gas and Wasser (UTILMDS, UTILMDG, UTILMDW) name the message UTILMD.
+    message_name = "UTILMD" if edifact_format.name.startswith("UTILMD") else edifact_format.name
     return isinstance(item, Paragraph) and (
-        (
-            (style_name == "Heading 1")
-            and "Übersicht der Pakete in der" in item.text
-            and f"{edifact_format.name}" in item.text
-        )
-        or ((style_name == "Heading 2") and f"Übersicht der Pakete in der {edifact_format.name}" in item.text)
+        ((style_name == "Heading 1") and "Übersicht der Pakete in der" in item.text and message_name in item.text)
+        or ((style_name == "Heading 2") and f"Übersicht der Pakete in der {message_name}" in item.text)
     )

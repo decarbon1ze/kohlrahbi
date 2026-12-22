@@ -6198,7 +6198,7 @@
   None
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS]
-  False
+  True
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS].1
   list([
@@ -6725,6 +6725,11 @@
     dict({
       'condition_key': '145',
       'condition_text': 'Wenn SG10 CCI+Z31++ZA8 (bereits ausg. Aggreg.verantw. in MaBiS: NB) vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '146',
+      'condition_text': 'Wenn SG10 CCI+Z31++ZA9 (bereits ausg. Aggreg.verantw. in MaBiS: ÜNB) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7588,6 +7593,41 @@
       'edifact_format': 'UTILMDS',
     }),
     dict({
+      'condition_key': '405',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '406',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und höchste 1/4 Stunde im Monat im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '407',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Blindarbeit im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '408',
+      'condition_text': 'Wenn eine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '409',
+      'condition_text': 'Wenn keine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '410',
+      'condition_text': 'Wenn eine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '411',
+      'condition_text': 'Wenn keine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8,, mit einer OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
       'condition_key': '412',
       'condition_text': 'Es sind ausschließlich Konfigurationsprodukt-Codes der "EDI@Energy Codeliste der Konfigurationen" aus Kapitel 4.2 Konfigurationsprodukte Leistungskurvendefinition erlaubt',
       'edifact_format': 'UTILMDS',
@@ -7595,6 +7635,11 @@
     dict({
       'condition_key': '417',
       'condition_text': 'Wenn für den erforderlichen Wert keine Zählzeit benötigt wird',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '419',
+      'condition_text': 'Wenn in diesem Datenelement kein anderes Paket in dieser SG10 in der selben SG8 SEQ zur Möglichkeit der Angabe von mindestens einem anderen Code führt.',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7633,8 +7678,38 @@
       'edifact_format': 'UTILMDS',
     }),
     dict({
+      'condition_key': '430',
+      'condition_text': 'Wenn eine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5+ 9991000000078:Z11 (für Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '431',
+      'condition_text': 'Wenn keine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5+ 9991000000078:Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
       'condition_key': '432',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+9991000000078:Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+ 9991000000078:Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '433',
+      'condition_text': 'Wenn keine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard-Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '434',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2. Codeliste der Standard-Messprodukte Strom für Werte nach Typ 1 mit der Werteigenschaft „Blindarbeit“ vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '435',
+      'condition_text': 'Wenn eine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard-Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '436',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+ 9991000000086:Z11 (Wirkarbeit höchste 1/4 Stunde im Monat) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8958,7 +9033,163 @@
   ])
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS].2
-  None
+  list([
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[243]',
+      'package_key': '6P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[244]',
+      'package_key': '7P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[145]',
+      'package_key': '8P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[146]',
+      'package_key': '9P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [244]',
+      'package_key': '10P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [244]',
+      'package_key': '11P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [243]',
+      'package_key': '12P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[434]',
+      'package_key': '18P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [428] ∧ [430]',
+      'package_key': '19P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [428] ∧ [431]',
+      'package_key': '20P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [432] ∧ [435]',
+      'package_key': '21P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [432] ∧ [433]',
+      'package_key': '22P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [432] ∧ [435]',
+      'package_key': '23P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [432] ∧ [433]',
+      'package_key': '24P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [428] ∧ [430]',
+      'package_key': '25P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [430] ∧ [436]',
+      'package_key': '26P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [428] ∧ [431]',
+      'package_key': '27P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[407]',
+      'package_key': '28P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [405] ∧ [410]',
+      'package_key': '29P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [405] ∧ [411]',
+      'package_key': '30P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [396] ∧ [408]',
+      'package_key': '31P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [396] ∧ [409]',
+      'package_key': '32P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [396] ∧ [408]',
+      'package_key': '33P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [396] ∧ [409]',
+      'package_key': '34P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [405] ∧ [410]',
+      'package_key': '35P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [406]',
+      'package_key': '36P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [405] ∧ [411]',
+      'package_key': '37P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[419]',
+      'package_key': '38P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[78]',
+      'package_key': '39P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[40]',
+      'package_key': '40P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[156]',
+      'package_key': '43P',
+    }),
+  ])
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILTS]
   False
