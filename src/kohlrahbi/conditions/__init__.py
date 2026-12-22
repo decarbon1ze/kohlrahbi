@@ -71,7 +71,9 @@ def scrape_conditions(
                 line_breaks_of_document[path] = LineBreakResolver(load_decisions(path, line_break_decisions_path))
             packages, cond_table = get_all_conditions_from_doc(doc, edifact_format, line_breaks_of_document[path])
             if packages and packages.table is not None:
-                collected_conditions.include_condition_dict(packages.provide_conditions(edifact_format))
+                collected_conditions.include_condition_dict(
+                    packages.provide_conditions(edifact_format, line_breaks_of_document[path])
+                )
                 collected_packages.include_package_dict(packages.package_dict)
             collected_conditions.include_condition_dict(cond_table.conditions_dict)
             if on_file is not None:

@@ -3,12 +3,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 from efoli import EdifactFormat
 from typer.testing import CliRunner
 
 from kohlrahbi import ahb, app, read_functions
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
+from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.linebreaks import (
     JOINED_BREAK,
     NAMES,
@@ -126,6 +128,25 @@ class TestLineBreakResolver:
         actual = AhbConditions.collect_conditions(cells, EdifactFormat.INVOIC, LineBreakResolver(decisions))
 
         assert actual == {EdifactFormat.INVOIC: {"493": "Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas"}}
+
+    def test_package_table_applies_decisions_and_collects_undecided_line_breaks(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_UTILMD_S2.1.docx", sha256="abc")
+        decisions.decide("UTILMDS", "432", LineBreak("PIA+5+", "9991000000078:Z11", False), "join")
+        line_breaks = LineBreakResolver(decisions)
+        conditions_of_package = (
+            "[432] Wenn das PIA+5+\n9991000000078:Z11 vorhanden ist\n[435] Wenn eine andere\nSG8 vorhanden ist"
+        )
+        package_table = AhbPackageTable(table=pd.DataFrame({"Bedingungen": [conditions_of_package, ""]}))
+
+        actual = package_table.provide_conditions(EdifactFormat.UTILMDS, line_breaks)
+
+        assert actual == {
+            EdifactFormat.UTILMDS: {
+                "432": "Wenn das PIA+5+9991000000078:Z11 vorhanden ist",
+                "435": "Wenn eine andere SG8 vorhanden ist",
+            }
+        }
+        assert line_breaks.undecided == {("UTILMDS", "435"): {"Wenn eine andere\nSG8 vorhanden ist": None}}
 
 
 class TestLineBreakDecisions:

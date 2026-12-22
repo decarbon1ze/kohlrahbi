@@ -193,14 +193,18 @@ def _keep_longer_text(conditions: dict[str, str], key: str, text: str) -> None:
 
 
 def parse_conditions_from_string(
-    conditions_text: str, edifact_format: EdifactFormat, conditions_dict: dict[EdifactFormat, dict[str, str]]
+    conditions_text: str,
+    edifact_format: EdifactFormat,
+    conditions_dict: dict[EdifactFormat, dict[str, str]],
+    line_breaks: LineBreakResolver | None = None,
 ) -> dict[EdifactFormat, dict[str, str]]:
     """
     Takes string with some conditions and sorts it into a dict.
     A condition key that the text of another condition only mentions does not open a condition, see _is_mention.
+    ``line_breaks`` holds the line break decisions of the document; without it every line break gets its default.
     """
     _, definitions = split_into_definitions(conditions_text)
-    line_breaks = LineBreakResolver()
+    line_breaks = line_breaks or LineBreakResolver()
     for key, text in definitions:
         running_text = line_breaks.to_running_text(edifact_format.value, key, text)
         _keep_longer_text(conditions_dict[edifact_format], key, running_text)
