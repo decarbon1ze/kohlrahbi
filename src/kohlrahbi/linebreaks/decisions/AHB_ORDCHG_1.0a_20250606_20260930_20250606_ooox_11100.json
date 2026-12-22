@@ -101,5 +101,42 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g",
+   "ORDCH⏎G",
+   "Sperr-/⏎Entsperrauftrag",
+   "Transaktions-⏎Referenznummer"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "Auftragsnummer⏎(Einkauf)",
+   "BDEW⏎(Bundesverband",
+   "Bestellung⏎für",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Positions-⏎und",
+   "Werten⏎an",
+   "bzw.⏎-absender",
+   "der⏎Energie-",
+   "der⏎Stornierung",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "oder⏎Zeitspanne,",
+   "und⏎Wasserwirtschaft",
+   "zugrundeliegenden⏎BDEW-"
+  ]
+ },
+ "section_names": {
+  "join": [],
+  "space": [
+   "der⏎Anfrage/Bestellung"
+  ]
  }
 }

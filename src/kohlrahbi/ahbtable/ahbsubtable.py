@@ -14,7 +14,11 @@ from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict
 
 from kohlrahbi.ahbtable.ahbtablerow import AhbTableRow
-from kohlrahbi.docxtablecells.bodycell import INDEX_OF_CODES_AND_QUALIFIER_COLUMN, KNOW_SUFFIXES
+from kohlrahbi.docxtablecells.bodycell import (
+    INDEX_OF_CODES_AND_QUALIFIER_COLUMN,
+    INDEXES_OF_NAME_COLUMNS,
+    starts_with_known_suffix,
+)
 from kohlrahbi.enums import RowType
 from kohlrahbi.linebreaks import ROW_BREAK, LineBreaksOfFormat
 from kohlrahbi.nestedlayout import NestedTableLayout, is_nested_layout_table
@@ -42,7 +46,7 @@ class AhbSubTable(BaseModel):
     ) -> pd.DataFrame:
         """
         Parse the docx table and add the information to the dataframe.
-        ``line_breaks`` holds the line break decisions for the condition texts of the table.
+        ``line_breaks`` holds the line break decisions for the condition texts and the names of the table.
         """
         if is_nested_layout_table(docx_table):
             nested_table_dataframe = NestedTableLayout.from_table(docx_table).parse_table(
@@ -109,7 +113,7 @@ class AhbSubTable(BaseModel):
                         table_meta_data=table_meta_data,
                         paragraph=first_paragraph,
                     ):
-                        AhbSubTable.add_broken_line(ahb_table_dataframe, ahb_table_row_dataframe)
+                        AhbSubTable.add_broken_line(ahb_table_dataframe, ahb_table_row_dataframe, line_breaks)
                         # we have a broken line
                         ahb_table_dataframe = pd.concat(
                             [ahb_table_dataframe, ahb_table_row_dataframe.iloc[1:]],
@@ -191,21 +195,44 @@ class AhbSubTable(BaseModel):
             yield _Cell(table_column, row.table)
 
     @staticmethod
-    def add_text_to_last_row(ahb_table_dataframe: pd.DataFrame, row_index: int, column_index: int, text: str) -> None:
-        """Add a text to the last row of the dataframe."""
-        starts_with_known_suffix = any(text.startswith(suffix + " ") for suffix in KNOW_SUFFIXES)
-        if len(text) > 0:
-            existing_text = cast(str, ahb_table_dataframe.iat[row_index, column_index])
-            if len(existing_text) > 0 and not starts_with_known_suffix:
-                text = " " + text
-            ahb_table_dataframe.iat[row_index, column_index] = existing_text + text
+    def add_text_to_last_row(
+        ahb_table_dataframe: pd.DataFrame,
+        row_index: int,
+        column_index: int,
+        text: str,
+        line_breaks: LineBreaksOfFormat | None = None,
+    ) -> None:
+        """
+        Add a text to the last row of the dataframe.
+        The text continues the text of the row in a new line. In a name ``line_breaks`` decides whether this line
+        break becomes a space or nothing. Without a decision it becomes a space, or nothing in front of a known
+        word ending.
+        """
+        if len(text) == 0:
+            return
+        existing_text = cast(str, ahb_table_dataframe.iat[row_index, column_index])
+        joins = starts_with_known_suffix(text)
+        if len(existing_text) > 0 and column_index in INDEXES_OF_NAME_COLUMNS and text.strip():
+            line_breaks = line_breaks or LineBreaksOfFormat.without_decisions()
+            name = line_breaks.continue_name(existing_text, text, joins_by_default=joins)
+            ahb_table_dataframe.iat[row_index, column_index] = name
+            return
+        if len(existing_text) > 0 and not joins:
+            text = " " + text
+        ahb_table_dataframe.iat[row_index, column_index] = existing_text + text
 
     @staticmethod
-    def add_broken_line(ahb_table_dataframe: pd.DataFrame, broken_line: pd.DataFrame) -> None:
-        """Add a broken line to the dataframe."""
+    def add_broken_line(
+        ahb_table_dataframe: pd.DataFrame, broken_line: pd.DataFrame, line_breaks: LineBreaksOfFormat | None = None
+    ) -> None:
+        """Add a broken line to the dataframe: a row that continues after a page break."""
         for col_index in range(INDEX_OF_CODES_AND_QUALIFIER_COLUMN, len(ahb_table_dataframe.columns)):
             AhbSubTable.add_text_to_last_row(
-                ahb_table_dataframe, ahb_table_dataframe.index.max(), col_index, str(broken_line.iat[0, col_index])
+                ahb_table_dataframe,
+                ahb_table_dataframe.index.max(),
+                col_index,
+                str(broken_line.iat[0, col_index]),
+                line_breaks,
             )
 
     @staticmethod

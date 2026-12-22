@@ -4,6 +4,13 @@ import pandas as pd
 import pytest
 
 from kohlrahbi.ahbtable.ahbtable import AhbTable
+from kohlrahbi.linebreaks import (
+    SECTION_NAMES,
+    LineBreak,
+    LineBreakDecisions,
+    LineBreakResolver,
+    LineBreaksOfFormat,
+)
 from kohlrahbi.unfoldedahb import UnfoldedAhb
 
 
@@ -64,6 +71,36 @@ class TestAhbTable:
 
         assert len(ahb_table.table) == len(expected_ahb_table_dataframe)
         assert ahb_table.table.equals(expected_ahb_table_dataframe)
+
+    @pytest.mark.parametrize(
+        "decision, expected_section_name",
+        [
+            pytest.param(None, "Dokument-/Nachrichten- Einzelheiten", id="no decision"),
+            pytest.param("join", "Dokument-/Nachrichten-Einzelheiten", id="join"),
+            pytest.param("space", "Dokument-/Nachrichten- Einzelheiten", id="space"),
+        ],
+    )
+    def test_sanitize_decides_the_line_break_of_a_section_name(self, decision, expected_section_name) -> None:  # type: ignore[no-untyped-def]
+        ahb_table = AhbTable(
+            table=pd.DataFrame(
+                {
+                    "Segment Gruppe": ["Dokument-/Nachrichten-", "Einzelheiten", "SG8"],
+                    "Segment": ["", "", "DOC"],
+                    "Codes und Qualifier": ["", "", ""],
+                    "Beschreibung": ["", "", ""],
+                    "Bedingung": ["", "", ""],
+                }
+            )
+        )
+        decisions = LineBreakDecisions(document="AHB_REMADV_1.0a.docx", sha256="abc")
+        if decision is not None:
+            decisions.decide(SECTION_NAMES, "", LineBreak("Dokument-/Nachrichten-", "Einzelheiten", False), decision)
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "REMADV")
+
+        ahb_table.sanitize(line_breaks)
+
+        assert list(ahb_table.table["Segment Gruppe"]) == [expected_section_name, "SG8"]
+        assert bool(line_breaks.line_breaks.undecided) == (decision is None)
 
     def test_sanitize_ahb_table_dataframe_44001(self) -> None:
         """

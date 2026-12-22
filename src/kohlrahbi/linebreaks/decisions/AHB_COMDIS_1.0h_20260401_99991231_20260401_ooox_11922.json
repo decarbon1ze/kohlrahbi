@@ -316,5 +316,53 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "COMDI⏎S",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(CONTRL)⏎oder",
+   "(für⏎allgemeine",
+   "/⏎Arbeitspreis",
+   "/⏎Leistungspreis",
+   "Anerkennungsmeldung⏎(APERAK)",
+   "Ansprechpartners,⏎Code",
+   "BDEW⏎(Bundesverband",
+   "E_1008⏎Codeliste",
+   "E_1008⏎S_0108",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Nr.⏎G_0089",
+   "Nr.⏎S_0108",
+   "Nr.⏎S_0109",
+   "S_0108⏎Codeliste",
+   "S_0108⏎S_0109",
+   "Zusätzliche⏎Informationen",
+   "der⏎Anerkennungsmeldung",
+   "der⏎Empfangsbestätigung",
+   "der⏎Energie-",
+   "der⏎referenzierten",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "eine⏎INVOIC",
+   "oder⏎Zeitspanne,",
+   "und⏎Wasserwirtschaft",
+   "zugrundeliegenden⏎BDEW-"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Dokument-/Nachricht-⏎Einzelheiten"
+  ],
+  "space": [
+   "einer⏎Nachrichtenreferenz",
+   "mit⏎Angabe"
+  ]
  }
 }

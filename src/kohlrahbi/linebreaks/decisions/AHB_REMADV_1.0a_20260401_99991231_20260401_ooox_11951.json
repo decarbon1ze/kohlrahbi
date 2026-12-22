@@ -939,5 +939,69 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "\"Self-⏎billed",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g",
+   "REMAD⏎V"
+  ],
+  "space": [
+   "&⏎Consult",
+   "BDEW⏎(Bundesverband",
+   "E_0568⏎Codeliste",
+   "E_0568⏎S_0103",
+   "Forderung⏎(Nicht-Zahlungsavis)",
+   "G_0086⏎Codeliste",
+   "G_0086⏎GS_002",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Nr.⏎G_0079",
+   "Nr.⏎G_0080",
+   "Nr.⏎G_0081",
+   "Nr.⏎G_0083",
+   "Nr.⏎G_0084",
+   "Nr.⏎G_0085",
+   "Nr.⏎G_0086",
+   "Nr.⏎S_0103",
+   "Nr.⏎S_0104",
+   "Positions-⏎und",
+   "Rechnung⏎(Gutschrift",
+   "S_0103⏎Codeliste",
+   "S_0103⏎S_0104",
+   "Strom⏎Nr.",
+   "ausgestellte⏎Rechnung",
+   "aus⏎dem",
+   "der⏎Energie-",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "im⏎Gutschriftsverfahren)",
+   "in⏎Dokument/Nachricht",
+   "oder⏎Zeitspanne,",
+   "selbst⏎ausgestellte",
+   "und⏎Summe",
+   "und⏎Wasserwirtschaft",
+   "vorangegangenen⏎Nachricht",
+   "zugrundeliegenden⏎BDEW-",
+   "über⏎Abweichung"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Dokument-/Nachrichten-⏎Einzelheiten",
+   "Zeile/⏎Position"
+  ],
+  "space": [
+   "Enthaltene⏎Abschlagsrechnungen",
+   "Geforderter⏎Rechnungsbetrag",
+   "auf⏎Positionsebene",
+   "des⏎Abweichungsgrundes",
+   "oder⏎Bestellung",
+   "u.⏎Summenteil"
+  ]
  }
 }

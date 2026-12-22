@@ -30,7 +30,7 @@ app.add_typer(
 app.add_typer(
     linebreaks_app,
     name="linebreaks",
-    help="Show and propose the space-or-join decisions for line breaks in condition texts.",
+    help="Show and decide the line breaks in the texts of the AHB tables: a model decides, the decisions are stored.",
 )
 app.add_typer(qualitymap_app, name="qualitymap", help="Scrape quality maps from AHB documents.")
 

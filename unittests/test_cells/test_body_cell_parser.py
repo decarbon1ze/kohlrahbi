@@ -5,6 +5,14 @@ import pytest
 from docx.shared import Length, Twips
 
 from kohlrahbi.docxtablecells import BodyCell
+from kohlrahbi.linebreaks import (
+    JOINED_BREAK,
+    NAMES,
+    LineBreak,
+    LineBreakDecisions,
+    LineBreakResolver,
+    LineBreaksOfFormat,
+)
 from unittests.cellparagraph import CellParagraph
 
 left_indent_length: Length = Twips(64)
@@ -356,3 +364,71 @@ class TestBodyCell:
         df = bc.parse(ahb_row_dataframe=empty_ahb_row)
 
         assert df.equals(expected_dataframe)
+
+    NAME_IN_THREE_LINES = (
+        CellParagraph(
+            text="Versionsnummer der zugrundeliegenden BDEW-\tX",
+            tabstop_positions=[Twips(3088)],
+            left_indent_length=Twips(64),
+        ),
+        CellParagraph(text="Nachrichtenbeschrei", tabstop_positions=[], left_indent_length=Twips(64)),
+        CellParagraph(text="bung", tabstop_positions=[], left_indent_length=Twips(64)),
+        CellParagraph(
+            text="Z38\tMesslokationsänderun\tX",
+            tabstop_positions=[Twips(693), Twips(3088)],
+            left_indent_length=Twips(64),
+        ),
+        CellParagraph(text="g vom NB", tabstop_positions=[], left_indent_length=Twips(693)),
+    )
+
+    def parse_name_in_three_lines(
+        self, get_ahb_table_with_multiple_paragraphs: Any, line_breaks: LineBreaksOfFormat | None
+    ) -> pd.DataFrame:
+        table = get_ahb_table_with_multiple_paragraphs(body_cell_paragraphs=list(self.NAME_IN_THREE_LINES))
+        body_cell = BodyCell(
+            table_cell=table.row_cells(0)[0],
+            left_indent_position=Twips(64),
+            indicator_tabstop_positions=[Twips(693), Twips(3088)],
+            line_breaks=line_breaks,
+        )
+        columns = ["Segment Gruppe", "Segment", "Datenelement", "Segment ID", "Codes und Qualifier", "Beschreibung"]
+        return body_cell.parse(ahb_row_dataframe=pd.DataFrame({column: [""] for column in [*columns, "17001"]}))
+
+    def test_line_breaks_of_a_name_get_their_default_without_a_decision(
+        self, get_ahb_table_with_multiple_paragraphs: Any
+    ) -> None:
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(), "ORDERS")
+
+        df = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, line_breaks)
+
+        # a line break is a space; in front of a known word ending ("g") it is nothing
+        assert list(df["Codes und Qualifier"]) == [
+            "Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschrei bung",
+            "Z38",
+        ]
+        assert list(df["Beschreibung"]) == ["", "Messlokationsänderung vom NB"]
+        assert list(df["17001"]) == ["X", "X"]
+        assert line_breaks.line_breaks.undecided == {
+            (NAMES, ""): {
+                "Versionsnummer der zugrundeliegenden BDEW-\nNachrichtenbeschrei\nbung": None,
+                f"Messlokationsänderun{JOINED_BREAK}g vom NB": None,
+            }
+        }
+        without_line_breaks = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, None)
+        assert without_line_breaks.equals(df)
+
+    def test_line_breaks_of_a_name_get_their_decisions(self, get_ahb_table_with_multiple_paragraphs: Any) -> None:
+        decisions = LineBreakDecisions(document="AHB_ORDERS_1.1a.docx", sha256="abc")
+        decisions.decide(NAMES, "", LineBreak("BDEW-", "Nachrichtenbeschrei", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Nachrichtenbeschrei", "bung", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Messlokationsänderun", "g", False), "space")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "ORDERS")
+
+        df = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, line_breaks)
+
+        assert list(df["Codes und Qualifier"]) == [
+            "Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung",
+            "Z38",
+        ]
+        assert list(df["Beschreibung"]) == ["", "Messlokationsänderun g vom NB"]
+        assert not line_breaks.line_breaks.undecided

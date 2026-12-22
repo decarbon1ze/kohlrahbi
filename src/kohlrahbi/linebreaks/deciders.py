@@ -20,7 +20,8 @@ from pydantic import BaseModel
 from kohlrahbi.logger import logger
 
 INSTRUCTIONS = """You repair line breaks in German texts from BDEW application handbooks (AHB) for EDIFACT
-market communication. The texts come from narrow table cells of a Word document.
+market communication. The texts come from narrow table cells of a Word document: texts of conditions, and
+names of segments, data elements and codes.
 Each marker ⟦n⟧ stands for a line break of the cell.
 For each marker decide what belongs there in running text:
 - "S": a space. The break stands between two words or tokens. This is the usual case.
@@ -38,6 +39,11 @@ Examples:
 - "DTM+137⟦1⟧(Nachrichtendatum)" -> S
 - "in diesem AJT⟦1⟧DE1082 = E_0264" -> S (a segment and a data element are two tokens)
 - "RFF+Z13⟦1⟧nicht vorhanden" -> S (a reference and a word are two tokens)
+- "Versionsnummer der zugrundeliegenden BDEW-⟦1⟧Nachrichtenbeschrei⟦2⟧bung" -> JJ (a compound, then one word)
+- "GPKE /⟦1⟧Bearbeitungsstandsmeldun⟦2⟧g" -> SJ (the letter ends the word)
+- "Multimodaler⟦1⟧Statusbericht" -> S
+- "Datum/⟦1⟧Uhrzeit/Zeitspanne" -> J (the slash joins the alternatives of one name)
+- "Steuernummer,⟦1⟧Umsatzsteuernummer" -> S
 """
 
 _LIST_ANSWER = """

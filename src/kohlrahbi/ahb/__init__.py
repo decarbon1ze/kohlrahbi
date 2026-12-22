@@ -128,8 +128,9 @@ def process_pruefi(
     If the input path ends with .docx, we assume that the file containing the pruefi is given.
     Therefore, we only access that file.
 
-    The condition texts of the AHB table get the line break decisions that ``line_break_decisions_path`` holds for
-    the version of the document, like the texts in the conditions.json.
+    The condition texts, the names and the section names of the AHB table get the line break decisions that
+    ``line_break_decisions_path`` holds for the version of the document. So a condition has the same text as in
+    the conditions.json.
     """
 
     # TODO try to cache document objects cause it is slow to read them from disk # pylint: disable=fixme
@@ -151,6 +152,27 @@ def process_pruefi(
     del ahb_table
     del doc
     gc.collect()
+
+
+def read_line_breaks_of_ahb_tables(
+    path_to_ahb_docx_file: Path, pruefis: list[str], line_breaks: LineBreakResolver
+) -> None:
+    """
+    Reads the AHB tables of the Prüfidentifikatoren from the document, each table once, and writes no file.
+    ``line_breaks`` then holds the line breaks of the tables that have no decision: the ones of the names and the
+    section names, and the ones of a condition text that continues after a page break.
+    """
+    doc = docx.Document(str(path_to_ahb_docx_file))
+    pruefis_of_read_tables: set[str] = set()
+    for pruefi in pruefis:
+        if pruefi in pruefis_of_read_tables:
+            continue
+        pruefis_of_read_tables.add(pruefi)
+        line_breaks_of_format = LineBreaksOfFormat(line_breaks, get_format_of_pruefidentifikator(pruefi).value)
+        ahb_table = get_ahb_table(document=doc, pruefi=pruefi, line_breaks=line_breaks_of_format)
+        if ahb_table is not None:
+            # the Prüfidentifikatoren of one table header share the table
+            pruefis_of_read_tables.update(metadata.pruefidentifikator for metadata in ahb_table.metadata)
 
 
 def get_ahb_documents_path(base_path: Path, version: str) -> Path:

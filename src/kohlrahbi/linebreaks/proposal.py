@@ -2,10 +2,10 @@
 Proposes decisions for the line breaks that have none.
 
 A line break that another version of the document has a decision for gets that decision.
-A decider (usually a model) answers for each undecided line break of a condition with "S" (space) or "J" (join).
-It never returns text, so it cannot change a character of a condition. An answer that does not fit the line
-breaks of its text is rejected. The decider is asked for such a text again, in a request of its own.
-If no answer fits, the line breaks stay undecided.
+A decider (usually a model) answers for each undecided line break of a text with "S" (space) or "J" (join).
+A text is a condition, a name or a section name. The decider never returns text, so it cannot change a character
+of a text. An answer that does not fit the line breaks of its text is rejected. The decider is asked for such a
+text again, in a request of its own. If no answer fits, the line breaks stay undecided.
 """
 
 from collections.abc import Callable
@@ -18,11 +18,11 @@ from kohlrahbi.logger import logger
 
 
 class LineBreakDecider(Protocol):  # pylint: disable=too-few-public-methods
-    """Decides the undecided line breaks of condition texts."""
+    """Decides the undecided line breaks of condition texts, names and section names."""
 
     def decide(self, marked_texts: list[str]) -> list[str | None]:
         """
-        Takes condition texts in which a marker ⟦n⟧ stands for each undecided line break.
+        Takes texts in which a marker ⟦n⟧ stands for each undecided line break.
         Returns for each text one letter per marker, in marker order: "S" for a space, "J" for a join.
         Returns None for each text of a request that gave no answer.
         """
@@ -41,14 +41,15 @@ class Proposal:
     rejected_texts: int = 0
     """The texts that got no answer that fits their line breaks, also not when they were asked again."""
     conflicts: int = 0
-    """The line breaks that got different answers in two occurrences of their condition. They stay undecided."""
+    """The line breaks that got different answers in two texts. They stay undecided."""
     files: list[Path] = field(default_factory=list)
     """The decisions files that the run wrote."""
 
 
 @dataclass(frozen=True)
 class _Question:
-    edifact_format: str
+    scope: str
+    """The EDIFACT format of the condition, or NAMES or SECTION_NAMES."""
     condition_key: str
     marked_text: str
     line_breaks: list[LineBreak]
@@ -58,13 +59,13 @@ def _questions(line_breaks: LineBreakResolver) -> list[_Question]:
     """One question for each raw text that holds an undecided line break which no earlier question covers."""
     questions: list[_Question] = []
     covered: set[tuple[str, str, str]] = set()
-    for (edifact_format, condition_key), raw_texts in line_breaks.undecided.items():
+    for (scope, condition_key), raw_texts in line_breaks.undecided.items():
         for raw_text in raw_texts:
-            marked_text, undecided = line_breaks.mark_undecided(edifact_format, condition_key, raw_text)
-            names = {(edifact_format, condition_key, line_break.name) for line_break in undecided}
+            marked_text, undecided = line_breaks.mark_undecided(scope, condition_key, raw_text)
+            names = {(scope, condition_key, line_break.name) for line_break in undecided}
             if names - covered:
                 covered |= names
-                questions.append(_Question(edifact_format, condition_key, marked_text, undecided))
+                questions.append(_Question(scope, condition_key, marked_text, undecided))
     return questions
 
 
@@ -72,8 +73,8 @@ def _is_valid(answer: str | None, question: _Question) -> bool:
     return answer is not None and len(answer) == len(question.line_breaks) and set(answer) <= {"S", "J"}
 
 
-_Answers = dict[tuple[str, str, LineBreak], set[str]]
-"""The letters that the decider answered for a line break of a condition."""
+_Answers = dict[tuple[str, str, str], tuple[LineBreak, set[str]]]
+"""A line break and the letters that the decider answered for it, by scope, condition key and name of the break."""
 
 
 @dataclass(frozen=True)
@@ -99,7 +100,8 @@ def _ask(decider: LineBreakDecider, batch: list[_Question], answers: _Answers) -
             rejections.append(_Rejection(question, letters))
             continue
         for line_break, letter in zip(question.line_breaks, letters.upper(), strict=True):
-            answers.setdefault((question.edifact_format, question.condition_key, line_break), set()).add(letter)
+            place = (question.scope, question.condition_key, line_break.name)
+            answers.setdefault(place, (line_break, set()))[1].add(letter)
     return rejections
 
 
@@ -135,12 +137,12 @@ def _ask_again(
 
 def _apply(answers: _Answers, decisions: LineBreakDecisions, proposal: Proposal) -> None:
     """Stores the answers as decisions. A line break with two different answers stays undecided."""
-    for (edifact_format, condition_key, line_break), letters_of_break in answers.items():
+    for (scope, condition_key, _), (line_break, letters_of_break) in answers.items():
         if len(letters_of_break) > 1:
             proposal.conflicts += 1
             continue
         is_join = letters_of_break == {"J"}
-        decisions.decide(edifact_format, condition_key, line_break, "join" if is_join else "space")
+        decisions.decide(scope, condition_key, line_break, "join" if is_join else "space")
         proposal.joins += is_join
         proposal.spaces += not is_join
 
@@ -161,7 +163,8 @@ def propose_decisions(
     A text whose answer does not fit is asked again in a request of its own, for at most ``retry_rounds`` rounds.
     If a request raises an error or the user stops the run, the decisions file of the current document still
     gets the answers so far, so the next run asks only for the rest.
-    ``line_breaks_of_document`` comes from ``scrape_conditions``. ``on_batch`` is invoked after each request.
+    ``line_breaks_of_document`` comes from ``scrape_conditions``; ``read_line_breaks_of_ahb_tables`` adds the
+    line breaks of the names and the section names to it. ``on_batch`` is invoked after each request.
     """
     proposal = Proposal()
     for line_breaks in line_breaks_of_document.values():

@@ -7,13 +7,17 @@ import pytest
 from efoli import EdifactFormat
 from typer.testing import CliRunner
 
-from kohlrahbi import app
+from kohlrahbi import ahb, app, read_functions
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.linebreaks import (
+    JOINED_BREAK,
+    NAMES,
     ROW_BREAK,
+    SECTION_NAMES,
     LineBreak,
     LineBreakDecisions,
     LineBreakResolver,
+    LineBreaksOfFormat,
     decisions_file_of,
     load_decisions,
     load_decisions_of_other_versions,
@@ -21,6 +25,7 @@ from kohlrahbi.linebreaks import (
 )
 from kohlrahbi.linebreaks.deciders import PydanticAiDecider
 from kohlrahbi.linebreaks.proposal import propose_decisions
+from unittests import path_to_test_edi_energy_mirror_repo
 
 RAW_TEXT = 'Wenn im Rahmen des Use-\nCases\n"Messlokationsänderu\nng vom NB an MSB"'
 
@@ -167,6 +172,217 @@ class TestLineBreakDecisions:
         reloaded = load_decisions(document_path, tmp_path)
         assert reloaded.conditions == {}
         assert reloaded.sha256 == sha256_of(document_path)
+
+
+class TestNames:
+    """The line breaks in the names and the section names of an AHB table."""
+
+    RAW_NAME = "Versionsnummer der\nzugrundeliegenden BDEW-\nNachrichtenbeschrei\nbung"
+
+    @pytest.mark.parametrize(
+        "raw_name, expected",
+        [
+            pytest.param("Nachrichten-\nReferenznummer", "Nachrichten- Referenznummer", id="line break"),
+            pytest.param(f"Gültigkeit, Beginndatu{JOINED_BREAK}m", "Gültigkeit, Beginndatum", id="joined line break"),
+            pytest.param(f"Ad- {JOINED_BREAK} hoc-Steuerkanal", "Ad-hoc-Steuerkanal", id="spaces at the line break"),
+        ],
+    )
+    def test_default_of_an_undecided_line_break(self, raw_name: str, expected: str) -> None:
+        assert LineBreakResolver().to_running_text(NAMES, "", raw_name) == expected
+
+    def test_decisions_for_names_hold_for_the_whole_document(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+        decisions.decide(NAMES, "", LineBreak("BDEW-", "Nachrichtenbeschrei", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Nachrichtenbeschrei", "bung", False), "join")
+        decisions.decide(NAMES, "", LineBreak("der", "zugrundeliegenden", False), "space")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+
+        for _ in range(2):  # the name stands in many tables of the document
+            assert line_breaks.name_to_running_text(self.RAW_NAME) == (
+                "Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung"
+            )
+
+        assert not line_breaks.line_breaks.undecided
+        assert line_breaks.line_breaks.count_differing_from_default("names") == 2
+        assert line_breaks.line_breaks.count_differing_from_default("conditions") == 0
+
+    def test_names_section_names_and_conditions_have_their_own_decisions(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+        decisions.decide(NAMES, "", LineBreak("Nachrichten-", "Referenznummer", False), "join")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+        raw_text = "Nachrichten-\nReferenznummer"
+
+        assert line_breaks.name_to_running_text(raw_text) == "Nachrichten-Referenznummer"
+        assert line_breaks.section_name_to_running_text(raw_text) == "Nachrichten- Referenznummer"
+        assert line_breaks.to_running_text("155", raw_text) == "Nachrichten- Referenznummer"
+        assert line_breaks.line_breaks.undecided == {
+            (SECTION_NAMES, ""): {raw_text: None},
+            ("IFTSTA", "155"): {raw_text: None},
+        }
+        assert line_breaks.line_breaks.count_undecided("section_names") == 1
+        assert line_breaks.line_breaks.count_undecided("names") == 0
+        assert line_breaks.line_breaks.count_undecided() == 2
+
+    def test_a_name_that_continues_in_the_next_row_keeps_its_line_breaks(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+        decisions.decide(NAMES, "", LineBreak("Dokumenten-/", "Nachrichtenausstell", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Nachrichtenausstell", "er", False), "join")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+        name = line_breaks.name_to_running_text("Dokumenten-/\nNachrichtenausstell")
+        assert name == "Dokumenten-/Nachrichtenausstell"
+
+        # the name of the line break is Nachrichtenausstell⏎er, also after the join in front of it
+        name = line_breaks.continue_name(name, "er bzw.")
+        assert name == "Dokumenten-/Nachrichtenaussteller bzw."
+        assert line_breaks.continue_name(name, "-absender") == "Dokumenten-/Nachrichtenaussteller bzw. -absender"
+        assert line_breaks.line_breaks.undecided == {
+            (NAMES, ""): {"Dokumenten-/\nNachrichtenausstell\ner bzw.\n-absender": None}
+        }
+        assert line_breaks.line_breaks.count_undecided("names") == 1  # bzw.⏎-absender
+
+    def test_a_section_name_that_continues_in_the_next_row_keeps_its_line_breaks(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+        decisions.decide(SECTION_NAMES, "", LineBreak("Ad-", "hoc-", False), "join")
+        decisions.decide(SECTION_NAMES, "", LineBreak("hoc-", "Steuerkanal", False), "join")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+        section_name = line_breaks.section_name_to_running_text("Erforderliches Produkt Ad-\nhoc-")
+
+        assert line_breaks.continue_section_name(section_name, "Steuerkanal") == (
+            "Erforderliches Produkt Ad-hoc-Steuerkanal"
+        )
+        assert line_breaks.continue_section_name("Nachrichten-", "Endesegment") == "Nachrichten- Endesegment"
+        assert LineBreaksOfFormat.without_decisions().continue_name("Messlokationsänderun", "g vom NB", True) == (
+            "Messlokationsänderung vom NB"
+        )
+
+    def test_decisions_file_states_names_and_section_names(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx"
+        document_path.write_bytes(b"content")
+        decisions = load_decisions(document_path, tmp_path)
+        decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Nachrichten-", "Referenznummer", False), "join")
+        decisions.decide(NAMES, "", LineBreak("Multimodaler", "Statusbericht", False), "space")
+        decisions.decide(NAMES, "", LineBreak("BDEW-", "Nachrichtenbeschreibung", False), "join")
+
+        content = json.loads(decisions.save(tmp_path).read_text(encoding="utf-8"))
+
+        assert content["names"] == {
+            "join": ["BDEW-⏎Nachrichtenbeschreibung", "Nachrichten-⏎Referenznummer"],
+            "space": ["Multimodaler⏎Statusbericht"],
+        }
+        assert "section_names" not in content  # the file has no decision for a section name
+        reloaded = load_decisions(document_path, tmp_path)
+        assert reloaded.decision(NAMES, "", LineBreak("Multimodaler", "Statusbericht", False)) == "space"
+        assert (reloaded.count("join"), reloaded.count("join", "names"), reloaded.count("join", "conditions")) == (
+            3,
+            2,
+            1,
+        )
+        assert (reloaded.count("space", "names"), reloaded.count("space", "section_names")) == (1, 0)
+
+    def test_a_decisions_file_without_names_is_valid(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        content = {"document": document_path.name, "sha256": sha256_of(document_path), "conditions": {}}
+        decisions_file_of(document_path, tmp_path).write_text(json.dumps(content), encoding="utf-8")
+
+        decisions = load_decisions(document_path, tmp_path)
+
+        assert decisions.decision(NAMES, "", LineBreak("Nachrichten-", "Referenznummer", False)) is None
+        assert decisions.count("join") == 0
+
+    def test_answers_become_decisions(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(load_decisions(document_path, tmp_path)), "IFTSTA")
+        line_breaks.name_to_running_text(self.RAW_NAME)
+        line_breaks.name_to_running_text("Nachrichten-\nReferenznummer")
+        line_breaks.name_to_running_text("Nachrichten-\nReferenznummer")  # the same name of another table
+        line_breaks.section_name_to_running_text("Sendungspositionseinzelhei\nten")
+        decider = FakeDecider([["SJJ", "J", "J"]])
+
+        proposal = propose_decisions({document_path: line_breaks.line_breaks}, decider, tmp_path)
+
+        assert decider.requests == [
+            [
+                "Versionsnummer der⟦1⟧zugrundeliegenden BDEW-⟦2⟧Nachrichtenbeschrei⟦3⟧bung",
+                "Nachrichten-⟦1⟧Referenznummer",
+                "Sendungspositionseinzelhei⟦1⟧ten",
+            ]
+        ]
+        assert (proposal.joins, proposal.spaces, proposal.conflicts) == (4, 1, 0)
+        reloaded = LineBreaksOfFormat(LineBreakResolver(load_decisions(document_path, tmp_path)), "IFTSTA")
+        assert reloaded.name_to_running_text(self.RAW_NAME) == (
+            "Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung"
+        )
+        assert (
+            reloaded.section_name_to_running_text("Sendungspositionseinzelhei\nten") == "Sendungspositionseinzelheiten"
+        )
+        assert not reloaded.line_breaks.undecided
+
+    def test_two_different_answers_for_one_line_break_leave_it_undecided(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(load_decisions(document_path, tmp_path)), "IFTSTA")
+        line_breaks.name_to_running_text("Status-\nmeldung an\nden NB")
+        # the same line break, once as a break that joins by default
+        line_breaks.name_to_running_text(f"Status-{JOINED_BREAK}meldung an den\nLF")
+
+        proposal = propose_decisions({document_path: line_breaks.line_breaks}, FakeDecider([["JS", "SS"]]), tmp_path)
+
+        assert (proposal.joins, proposal.spaces, proposal.conflicts) == (0, 2, 1)
+        assert line_breaks.line_breaks.decisions is not None
+        assert "Status-⏎meldung" not in line_breaks.line_breaks.decisions.names.space
+
+    def test_decisions_of_another_version_are_carried_over(self, tmp_path: Path) -> None:
+        old_document = tmp_path / "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx"
+        new_document = tmp_path / "AHB_IFTSTA_2.1_20261001_99991231_20261001_ooox_12162.docx"
+        old_document.write_bytes(b"old")
+        new_document.write_bytes(b"new")
+        old_decisions = load_decisions(old_document, tmp_path)
+        old_decisions.decide(NAMES, "", LineBreak("Nachrichten-", "Referenznummer", False), "join")
+        old_decisions.save(tmp_path)
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(load_decisions(new_document, tmp_path)), "IFTSTA")
+        line_breaks.name_to_running_text("Nachrichten-\nReferenznummer")
+        line_breaks.section_name_to_running_text("Nachrichten-\nReferenznummer")  # no name: it is asked
+        decider = FakeDecider([["S"]])
+
+        proposal = propose_decisions({new_document: line_breaks.line_breaks}, decider, tmp_path)
+
+        assert (proposal.carried_over, proposal.joins, proposal.spaces) == (1, 0, 1)
+        assert decider.requests == [["Nachrichten-⟦1⟧Referenznummer"]]
+        new_decisions = load_decisions(new_document, tmp_path)
+        assert new_decisions.names.join == ["Nachrichten-⏎Referenznummer"]
+        assert new_decisions.section_names.space == ["Nachrichten-⏎Referenznummer"]
+
+
+class TestLineBreaksOfAhbTables:
+    DOCUMENT = path_to_test_edi_energy_mirror_repo / "docx_files" / "UTILMD-11042-test.docx"
+
+    def test_line_breaks_of_names_and_section_names_are_collected(self) -> None:
+        line_breaks = LineBreakResolver()
+
+        ahb.read_line_breaks_of_ahb_tables(self.DOCUMENT, ["11042"], line_breaks)
+
+        names = line_breaks.undecided[(NAMES, "")]
+        assert "Netzanschluss-\nStammdaten" in names
+        # kohlrahbi joins a line break in front of a single letter if it has no decision
+        assert f"Versionsnummer der\nzugrundeliegenden\nBDEW-\nNachrichtenbeschreibun{JOINED_BREAK}g" in names
+        assert "Datum zum geplanten\nLeistungsbeginn" in line_breaks.undecided[(SECTION_NAMES, "")]
+        assert line_breaks.count_undecided("names") > 0 and line_breaks.count_undecided("section_names") > 0
+
+    def test_a_table_is_read_once_for_all_its_pruefidentifikatoren(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        read_pruefis: list[str] = []
+
+        def get_ahb_table_and_remember(**arguments: Any) -> Any:
+            read_pruefis.append(arguments["pruefi"])
+            return read_functions.get_ahb_table(**arguments)
+
+        monkeypatch.setattr(ahb, "get_ahb_table", get_ahb_table_and_remember)
+
+        ahb.read_line_breaks_of_ahb_tables(self.DOCUMENT, ["11042", "11043", "11044"], LineBreakResolver())
+
+        assert read_pruefis == ["11042"]  # the three Prüfidentifikatoren share one table
 
 
 class TestProposeDecisions:

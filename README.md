@@ -108,8 +108,8 @@ kohlrahbi --help
 | -------------------------------- | ------------------------------------------------------------ |
 | `kohlrahbi ahb`                  | Extract AHB tables from `.docx` files                        |
 | `kohlrahbi conditions`           | Extract conditions and packages from `.docx` files           |
-| `kohlrahbi linebreaks status`    | Show which line breaks of condition texts have a decision    |
-| `kohlrahbi linebreaks decide`    | Let a ai model propose decisions for undecided line breaks      |
+| `kohlrahbi linebreaks status`    | Show which line breaks of conditions and names have a decision |
+| `kohlrahbi linebreaks decide`    | Let an AI model decide the undecided line breaks and store its decisions |
 | `kohlrahbi context`              | Export the explanatory text around the AHB tables (for agents) |
 | `kohlrahbi changehistory docx`   | Extract change histories from `.docx` files                  |
 | `kohlrahbi changehistory bnetza` | Download documents from a BNetzA URL and extract change histories |
@@ -174,31 +174,68 @@ This extracts all conditions and packages found in all AHBs (including the condi
 
 ---
 
-### `kohlrahbi linebreaks` — Decide the line breaks of condition texts
+### `kohlrahbi linebreaks` — AI-assisted line break decisions
 
-A conditions cell of an AHB document can hold hard line breaks, and a table row can end in the middle of a text.
-kohlrahbi writes each condition as running text, so each break becomes a space or nothing:
+kohlrahbi reads the AHB documents with fixed rules. At a line break the rules are not enough.
+A cell of an AHB document can hold hard line breaks, and a table row can end in the middle of a text.
+kohlrahbi writes each text as running text, so each break becomes a space or nothing:
 `Messlokationsänderu⏎ng` is one word, `in der⏎Rolle` are two.
-The text alone does not tell which one is right.
+No rule tells which one is right, and a wrong guess gives a faulty text like `Messlokationsänderu ng`.
+
+An AI model can tell, because it reads the words.
+But a model that runs during the extraction makes the output depend on the model: two runs can give two results, and nobody sees what the model changed.
+So kohlrahbi asks the model in a step of its own and stores what the model decided:
+
+1. `kohlrahbi linebreaks decide` asks a model about each undecided line break, once, and writes the answers to decisions files in this repository.
+2. A person reviews the decisions files and commits them.
+3. `kohlrahbi ahb` and `kohlrahbi conditions` read the decisions files. They never call a model.
+
+This gives three things:
+
+* **The output is deterministic and reproducible.** The same documents and the same decisions files give the same output, on each machine and in each run. The extraction needs no model, no network and no API key.
+* **Each correction is visible.** A decision is a line in a file under version control. You see it in a diff, review it and can change it by hand.
+* **The model cannot make up text.** It answers with one letter per line break, space or join, and cannot change a character of a text.
+
+Line breaks occur in three kinds of texts:
+
+| Kind | Where it stands in the AHB table | Where it goes |
+| ---- | -------------------------------- | ------------- |
+| condition | the column "Bedingung" | `conditions.json` and the conditions of the AHB tables |
+| name | the columns "Codes und Qualifier" and "Beschreibung", e.g. `Nachrichten-⏎Referenznummer` | `name` in the flat AHB |
+| section name | the free text of the column "EDIFACT Struktur", e.g. `Sendungspositionseinzelhei⏎ten` | `section_name` in the flat AHB |
+
+Only the documents with the older table layout have line breaks in names: there each line of a name is a paragraph of its own.
+In the nested layout of the newer documents a name is one paragraph.
 
 The decisions are data.
 `src/kohlrahbi/linebreaks/decisions/` holds one file for each version of an AHB document, with the name of the document and its SHA-256.
 `kohlrahbi conditions` and `kohlrahbi ahb` apply the decisions of the file that matches the document, so a condition has the same text in the `conditions.json` and in the AHB tables.
-A line break without a decision becomes a space; a row break after a hyphen joins.
+A decision for a condition holds for this condition. A decision for a name or a section name holds for the whole document, because the same name stands in many tables:
+
+```json
+{
+ "document": "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx",
+ "sha256": "…",
+ "conditions": {"IFTSTA": {"155": {"join": ["Use-⏎Cases"], "space": ["im⏎Rahmen"]}}},
+ "names": {"join": ["Nachrichten-⏎Referenznummer"], "space": ["Multimodaler⏎Statusbericht"]},
+ "section_names": {"join": ["Sendungspositionseinzelhei⏎ten"], "space": ["geplanten⏎Leistungsbeginn"]}
+}
+```
+
+A line break without a decision gets its default, so a document without decisions gives the same output as before:
+it becomes a space; a row break after a hyphen in a condition joins, and a line break in a name in front of a single letter or a known word ending (`Messlokationsänderun⏎g vom NB`).
 A decisions file whose SHA-256 differs from the document is not used.
-kohlrahbi never calls a model when it extracts conditions or AHB tables, so two runs on the same documents give the same output.
 
 ```bash
 kohlrahbi linebreaks status -eemp ../edi_energy_mirror/ --format-version FV2610
 kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --format-version FV2610 --model claude-agent:claude-opus-5-5
 ```
 
-`status` lists the decided and undecided line breaks of each document; with `--fail-on-undecided` it exits with code 1 if one is undecided.
-A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change the text of a condition.
+`status` lists the decided and undecided line breaks of each document, for each kind of text; with `--fail-on-undecided` it exits with code 1 if one is undecided.
+A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change a text.
 `decide` decides each undecided line break and writes the decisions files.
-A new version of a document starts without decisions. If the file of another version of the same document has a decision for the same condition and the same line break, `decide` carries it over.
+A new version of a document starts without decisions. If the file of another version of the same document has a decision for the same text and the same line break, `decide` carries it over.
 It asks a model for the line breaks that are left.
-The model answers with one letter per line break, space or join, and cannot change a character of a condition.
 An answer that does not fit its text is rejected, and `decide` asks for this text again, in a request of its own.
 If no answer fits after three rounds, or a round brings no new answer, the line breaks of the text stay undecided.
 Review the joins in the changed files before you commit them.

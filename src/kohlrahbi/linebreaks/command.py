@@ -1,5 +1,5 @@
 """
-Command line interface for the line break decisions of condition texts.
+Command line interface for the line break decisions of condition texts, names and section names.
 """
 
 # pylint: disable=import-outside-toplevel
@@ -50,9 +50,13 @@ VerboseOption = Annotated[bool, typer.Option("-v", "--verbose", help="Enable ver
 
 
 def _scrape(mirror_path: Path, format_version: str, decisions_path: Path | None):  # type: ignore[no-untyped-def]
-    """Scrapes the conditions into a temporary directory and returns the line breaks of each document."""
+    """
+    Reads the conditions and the AHB tables of each document and returns the line breaks of each document.
+    The conditions go into a temporary directory. The AHB tables hold the names and the section names.
+    """
     from efoli import EdifactFormatVersion
 
+    from kohlrahbi.ahb import get_pruefi_to_file_mapping, read_line_breaks_of_ahb_tables
     from kohlrahbi.conditions import scrape_conditions
     from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH
 
@@ -64,6 +68,13 @@ def _scrape(mirror_path: Path, format_version: str, decisions_path: Path | None)
             format_version=EdifactFormatVersion(format_version),
             line_break_decisions_path=decisions_path,
         )
+    pruefis_of_document: dict[str, list[str]] = {}
+    for pruefi, file_name in get_pruefi_to_file_mapping(mirror_path, EdifactFormatVersion(format_version)).items():
+        pruefis_of_document.setdefault(file_name, []).append(pruefi)
+    with console.status("Reading the AHB tables...") as reading:
+        for document_path, line_breaks in line_breaks_of_document.items():
+            reading.update(f"Reading the AHB tables of {document_path.name}...")
+            read_line_breaks_of_ahb_tables(document_path, pruefis_of_document.get(document_path.name, []), line_breaks)
     return decisions_path, line_breaks_of_document
 
 
@@ -78,32 +89,38 @@ def status(
     verbose: VerboseOption = False,
 ) -> None:
     """
-    Show for each AHB document how many line breaks of condition texts have a decision.
+    Show for each AHB document how many line breaks of its texts have a decision.
 
-    A line break without a decision gets its default: a space, or a join for a row break after a hyphen.
-    "Differs from default" counts the decisions that change the text of a condition.
+    The texts are the conditions, the names (of data elements, codes and segment groups) and the section names.
+    A line break without a decision gets its default: a space. A row break after a hyphen in a condition joins,
+    and a line break in front of a known word ending in a name.
+    "Differs from default" counts the decisions that change a text.
     """
     setup_logging(verbose=verbose)
     check_python_version(console)
     _, line_breaks_of_document = _scrape(edi_energy_mirror_path, format_version, decisions_path)
 
-    table = Table(title=f"Line breaks in the condition texts of {format_version}")
+    from kohlrahbi.linebreaks import KINDS
+
+    table = Table(title=f"Line breaks in the texts of {format_version}")
     table.add_column("Document", overflow="fold")
+    table.add_column("Texts", no_wrap=True)
     for column in ("Decided:\njoin", "Decided:\nspace", "Differs from\ndefault", "No decision\n(default)"):
         table.add_column(column, justify="right", no_wrap=True)
     undecided_in_total = 0
     for document_path, line_breaks in sorted(line_breaks_of_document.items()):
-        decisions, undecided = line_breaks.decisions, line_breaks.count_undecided()
-        undecided_in_total += undecided
-        joins = decisions.count("join") if decisions else 0
-        spaces = decisions.count("space") if decisions else 0
-        table.add_row(
-            document_path.name,
-            str(joins),
-            str(spaces),
-            str(line_breaks.count_differing_from_default()),
-            str(undecided),
-        )
+        decisions = line_breaks.decisions
+        for kind in KINDS:
+            counts = (
+                decisions.count("join", kind) if decisions else 0,
+                decisions.count("space", kind) if decisions else 0,
+                line_breaks.count_differing_from_default(kind),
+                line_breaks.count_undecided(kind),
+            )
+            undecided_in_total += counts[3]
+            if kind == "conditions" or any(counts):  # most documents have no line break in a name
+                document = document_path.name if kind == "conditions" else ""
+                table.add_row(document, kind.replace("_", " "), *(str(count) for count in counts))
     console.print(table)
     if undecided_in_total:
         console.print(

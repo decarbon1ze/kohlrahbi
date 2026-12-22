@@ -113,8 +113,8 @@ def get_ahb_table(document: Document, pruefi: str, line_breaks: LineBreaksOfForm
     Args:
         document: AHB word document which is read by python-docx package
         pruefi (str): The Prüfidentifikator to search for
-        line_breaks: The line break decisions of the document for the condition texts of the table.
-            Without them every line break of a condition text becomes a space.
+        line_breaks: The line break decisions of the document for the condition texts, the names and the
+            section names of the table. Without them each line break gets its default, in most cases a space.
 
     Returns:
         AhbTable or None: The extracted AHB table or None if not found
@@ -145,7 +145,7 @@ def get_ahb_table(document: Document, pruefi: str, line_breaks: LineBreaksOfForm
         )
 
     if ahb_table is not None:
-        ahb_table.sanitize()
+        ahb_table.sanitize(line_breaks)
         return ahb_table
 
     log_pruefi_not_found(pruefi)

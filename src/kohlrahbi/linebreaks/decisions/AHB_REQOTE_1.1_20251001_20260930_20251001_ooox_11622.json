@@ -675,5 +675,81 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "-⏎zeitpunkt,",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Leistungskurvendefinitione⏎n",
+   "REQOT⏎E"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "Anfrage⏎Rechnungsabwicklung",
+   "Angebots⏎einer",
+   "Angebots⏎Änderung",
+   "Angebot⏎Geräteübernahme",
+   "Anmeldung⏎nach",
+   "Bestellung⏎(Bestellbestätigung)",
+   "Kommunikationsadresse,⏎Identifikation",
+   "MSB⏎über",
+   "Werten⏎an",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "betroffenen⏎Antwort",
+   "bzw.⏎-absender",
+   "der⏎Lokation",
+   "der⏎Nachricht",
+   "der⏎zugrundeliegenden",
+   "des⏎Messstellenbetriebs",
+   "des⏎Vorgangs",
+   "die⏎Bereitstellung",
+   "durch⏎den",
+   "einer⏎Nachricht",
+   "für⏎ESA",
+   "für⏎Werte",
+   "oder⏎Zeitspanne,",
+   "selbstständige⏎Änderungsmöglichkeit",
+   "und⏎Wasserwirtschaft",
+   "vom⏎MSB",
+   "zugrundeliegenden⏎BDEW-",
+   "zur⏎Angebotsabgabe",
+   "Änderungsmöglichkeit⏎erforderlich",
+   "Änderungsmöglichkeit⏎nicht",
+   "Änderung⏎Technik"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Ad-⏎hoc-Steuerkanal",
+   "Leistungskurvendefinitione⏎n"
+  ],
+  "space": [
+   "Anmeldung⏎nach",
+   "Information⏎(Feld",
+   "Messprodukt⏎für",
+   "Produkt⏎Konfigurationserlaubnis",
+   "Produkt⏎Leistungskurvendefinitione",
+   "Produkt⏎Schaltzeitdefinitionen",
+   "Vorgangs⏎der",
+   "Zugeordnete⏎Leistungskurvendefinitione",
+   "Zugeordnete⏎Schaltzeitdefinition",
+   "allgemeine⏎Hinweise)",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "betroffenen⏎Antwort",
+   "der⏎Konfiguration",
+   "der⏎Marktlokation",
+   "der⏎Messlokation",
+   "der⏎Nachricht",
+   "der⏎Netzlokation",
+   "der⏎Steuerbaren",
+   "der⏎Technischen",
+   "des⏎Vorgangs",
+   "für⏎Werte",
+   "geplanten⏎Leistungsbeginn"
+  ]
  }
 }
