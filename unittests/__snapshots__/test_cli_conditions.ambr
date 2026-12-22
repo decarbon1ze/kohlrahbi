@@ -5212,7 +5212,7 @@
     }),
     dict({
       'condition_key': '2066',
-      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt-Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt-Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'QUOTES',
     }),
   ])
@@ -6364,7 +6364,7 @@
     }),
     dict({
       'condition_key': '37',
-      'condition_text': 'Wenn Anmeldung/ Änderung befristet',
+      'condition_text': 'Wenn Anmeldung/Änderung befristet',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6399,7 +6399,7 @@
     }),
     dict({
       'condition_key': '52',
-      'condition_text': 'Wenn SG10 CCI+Z07++Z55/ Z56 (Profiltyp: sonstige verbrauchende Marktlokation / sonstige erzeugende Marktlokation) vorhanden',
+      'condition_text': 'Wenn SG10 CCI+Z07++Z55/Z56 (Profiltyp: sonstige verbrauchende Marktlokation / sonstige erzeugende Marktlokation) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7304,7 +7304,7 @@
     }),
     dict({
       'condition_key': '332',
-      'condition_text': 'Wenn im SG8 SEQ+Z01 (Daten der Marktlokation) das SG10 CCI+6++ZA9 (Aggreg.verantw. ÜNB) nicht vorhanden',
+      'condition_text': 'Wenn im SG8 SEQ+Z01 (Daten der Marktlokation) das SG10 CCI+6++ZA9 (Aggreg. verantw. ÜNB) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7464,7 +7464,7 @@
     }),
     dict({
       'condition_key': '370',
-      'condition_text': 'Wenn SG10 CAV+TLS/ TES/BIT/GET/GAT/SOT/ WNT/WFT/WAT',
+      'condition_text': 'Wenn SG10 CAV+TLS/TES/BIT/GET/GAT/SOT/WNT/WFT/WAT',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8452,7 +8452,7 @@
     }),
     dict({
       'condition_key': '657',
-      'condition_text': 'Hinweis: Anzugeben wenn der NB den LF und MSB informiert hat, dass die Marktlokation nicht mehr bilanzierungs- relevant ist, weil sie ins Modell 2 gewechselt ist oder Bestandteil einer Kundenanlage geworden ist',
+      'condition_text': 'Hinweis: Anzugeben wenn der NB den LF und MSB informiert hat, dass die Marktlokation nicht mehr bilanzierungs-relevant ist, weil sie ins Modell 2 gewechselt ist oder Bestandteil einer Kundenanlage geworden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({

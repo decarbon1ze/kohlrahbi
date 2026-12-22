@@ -494,9 +494,10 @@
     ]
    },
    "2317": {
-    "join": [],
+    "join": [
+     "CAV+MIW/⏎MPW/MUW"
+    ],
     "space": [
-     "CAV+MIW/⏎MPW/MUW",
      "CCI+++Z25⏎(Wandler)",
      "SEQ+Z04⏎(Wandlerdaten)",
      "Segment⏎mindestens",
