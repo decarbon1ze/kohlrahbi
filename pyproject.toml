@@ -49,6 +49,10 @@ kohlrahbi = "kohlrahbi:cli"
 
 [project.optional-dependencies]
 sqlmodels = ["sqlmodel>=0.0.22", "sqlalchemy[mypy]>=2.0.37"]
+# Pydantic AI for `kohlrahbi linebreaks decide --model <provider>:<model>`, without the package of a provider:
+# the user installs the one of their model, e.g. `pydantic-ai-slim[claude-agent]`, or all of them with `pydantic-ai`.
+# 2.83.0 is the first version with the provider `claude-agent`.
+ai = ["pydantic-ai-slim>=2.83.0"]
 
 [dependency-groups]
 test = [
@@ -61,6 +65,7 @@ test = [
   "syrupy==6.1.1",
   "sqlmodel>=0.0.22",
   "sqlalchemy[mypy]>=2.0.37",
+  "pydantic-ai-slim>=2.83.0",
 ]
 lint = ["ruff==0.17.3"]
 typecheck = [
@@ -146,5 +151,6 @@ pythonpath = ["."]
 markers = ["snapshot: mark a test as a snapshot test"]
 
 [tool.codespell]
-skip = 'src/kohlrahbi.egg-info'
+# the line break decisions hold German words from the AHB documents
+skip = 'src/kohlrahbi.egg-info,src/kohlrahbi/linebreaks/decisions'
 ignore-words = 'domain-specific-terms.txt'

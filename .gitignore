@@ -181,6 +181,8 @@ src/kohlrahbi/changehistory/pdfs
 !unittests/test-edi-energy-mirror-repo/edi_energy_de/*/expected-output/**/*.csv
 !unittests/test-edi-energy-mirror-repo/edi_energy_de/*/expected-output/**/*.json
 !unittest/__snapshots__/*.ambr
+# the line break decisions are data of the package
+!src/kohlrahbi/linebreaks/decisions/*.json
 # Word temporary
 ~$*.doc*
 

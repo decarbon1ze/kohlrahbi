@@ -11,11 +11,12 @@ from pathlib import Path
 import docx
 import tomlkit
 from docx.table import Table
-from efoli import EdifactFormatVersion
+from efoli import EdifactFormatVersion, get_format_of_pruefidentifikator
 
 from kohlrahbi.ahbtable.ahbtable import AhbTable
 from kohlrahbi.docxfilefinder import DocxFileFinder
 from kohlrahbi.enums.ahbexportfileformat import AhbExportFileFormat
+from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH, LineBreakResolver, LineBreaksOfFormat, load_decisions
 from kohlrahbi.logger import logger
 from kohlrahbi.nestedlayout import is_nested_layout_table, nested_header_contains_pruefidentifikatoren
 from kohlrahbi.read_functions import (
@@ -120,11 +121,15 @@ def process_pruefi(
     path_to_ahb_docx_file: Path,
     output_path: Path,
     file_type: tuple[AhbExportFileFormat, ...],
+    line_break_decisions_path: Path = DEFAULT_DECISIONS_PATH,
 ) -> None:
     """
     Process one pruefi.
     If the input path ends with .docx, we assume that the file containing the pruefi is given.
     Therefore, we only access that file.
+
+    The condition texts of the AHB table get the line break decisions that ``line_break_decisions_path`` holds for
+    the version of the document, like the texts in the conditions.json.
     """
 
     # TODO try to cache document objects cause it is slow to read them from disk # pylint: disable=fixme
@@ -133,7 +138,11 @@ def process_pruefi(
     if not doc:
         return
 
-    ahb_table = get_ahb_table(document=doc, pruefi=pruefi)
+    line_breaks = LineBreaksOfFormat(
+        LineBreakResolver(load_decisions(path_to_ahb_docx_file, line_break_decisions_path)),
+        get_format_of_pruefidentifikator(pruefi).value,
+    )
+    ahb_table = get_ahb_table(document=doc, pruefi=pruefi, line_breaks=line_breaks)
     if not ahb_table:
         return
 
@@ -316,6 +325,7 @@ def scrape_pruefis(
     file_type: tuple[AhbExportFileFormat, ...],
     format_version: EdifactFormatVersion,
     clear_output_path: bool,
+    line_break_decisions_path: Path = DEFAULT_DECISIONS_PATH,
 ) -> None:
     """
     starts the scraping process for provided pruefi_to_file_mappings
@@ -337,7 +347,7 @@ def scrape_pruefis(
             path_to_ahb_docx_file = (
                 basic_input_path / Path("edi_energy_de") / Path(format_version.name) / Path(filename)
             )
-            process_pruefi(pruefi, path_to_ahb_docx_file, output_path, file_type)
+            process_pruefi(pruefi, path_to_ahb_docx_file, output_path, file_type, line_break_decisions_path)
         except FileNotFoundError:
             logger.exception("File not found for pruefi '%s'", pruefi)
         # sorry for the pokemon catch

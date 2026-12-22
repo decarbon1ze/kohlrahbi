@@ -108,6 +108,8 @@ kohlrahbi --help
 | -------------------------------- | ------------------------------------------------------------ |
 | `kohlrahbi ahb`                  | Extract AHB tables from `.docx` files                        |
 | `kohlrahbi conditions`           | Extract conditions and packages from `.docx` files           |
+| `kohlrahbi linebreaks status`    | Show which line breaks of condition texts have a decision    |
+| `kohlrahbi linebreaks decide`    | Let a ai model propose decisions for undecided line breaks      |
 | `kohlrahbi context`              | Export the explanatory text around the AHB tables (for agents) |
 | `kohlrahbi changehistory docx`   | Extract change histories from `.docx` files                  |
 | `kohlrahbi changehistory bnetza` | Download documents from a BNetzA URL and extract change histories |
@@ -169,6 +171,56 @@ This extracts all conditions and packages found in all AHBs (including the condi
 
 > [!NOTE]
 > The conditions collected here may be more comprehensive than those collected via `kohlrahbi ahb`, because `conditions` uses a different extraction routine.
+
+---
+
+### `kohlrahbi linebreaks` — Decide the line breaks of condition texts
+
+A conditions cell of an AHB document can hold hard line breaks, and a table row can end in the middle of a text.
+kohlrahbi writes each condition as running text, so each break becomes a space or nothing:
+`Messlokationsänderu⏎ng` is one word, `in der⏎Rolle` are two.
+The text alone does not tell which one is right.
+
+The decisions are data.
+`src/kohlrahbi/linebreaks/decisions/` holds one file for each version of an AHB document, with the name of the document and its SHA-256.
+`kohlrahbi conditions` and `kohlrahbi ahb` apply the decisions of the file that matches the document, so a condition has the same text in the `conditions.json` and in the AHB tables.
+A line break without a decision becomes a space; a row break after a hyphen joins.
+A decisions file whose SHA-256 differs from the document is not used.
+kohlrahbi never calls a model when it extracts conditions or AHB tables, so two runs on the same documents give the same output.
+
+```bash
+kohlrahbi linebreaks status -eemp ../edi_energy_mirror/ --format-version FV2610
+kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --format-version FV2610 --model claude-agent:claude-opus-5-5
+```
+
+`status` lists the decided and undecided line breaks of each document; with `--fail-on-undecided` it exits with code 1 if one is undecided.
+A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change the text of a condition.
+`decide` decides each undecided line break and writes the decisions files.
+A new version of a document starts without decisions. If the file of another version of the same document has a decision for the same condition and the same line break, `decide` carries it over.
+It asks a model for the line breaks that are left.
+The model answers with one letter per line break, space or join, and cannot change a character of a condition.
+An answer that does not fit its text is rejected, and `decide` asks for this text again, in a request of its own.
+If no answer fits after three rounds, or a round brings no new answer, the line breaks of the text stay undecided.
+Review the joins in the changed files before you commit them.
+
+`--model` takes the name of a [Pydantic AI](https://ai.pydantic.dev/) model. The part before the colon selects the provider:
+
+| Value | Model | Needs |
+| ----- | ----- | ----- |
+| `claude-agent:<model>` | a Claude model on your own Claude subscription, e.g. `claude-agent:claude-opus-5-5` | a subscription that includes [Claude Code](https://code.claude.com/docs) and a login with `claude auth login`; no API key |
+| `<provider>:<model>` | a model of another provider, e.g. `anthropic:claude-opus-5-5`, `openai:gpt-5`, `ollama:llama3.3` | the credentials of the provider |
+
+kohlrahbi does not choose the provider for you.
+The extra `ai` installs Pydantic AI without the package of a provider; install the one of your model with it:
+
+```bash
+pip install "kohlrahbi[ai]" "pydantic-ai-slim[claude-agent]"   # or [anthropic], [openai], [google], ...; Ollama uses [openai]
+pip install "kohlrahbi[ai]" pydantic-ai                         # all providers
+```
+
+`claude-agent` is for your own use: each person who runs `decide` with it uses their own subscription.
+
+If the package is missing, `decide` names the one to install.
 
 ---
 

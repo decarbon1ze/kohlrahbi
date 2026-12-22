@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict
 from kohlrahbi.ahbtable.ahbtablerow import AhbTableRow
 from kohlrahbi.docxtablecells.bodycell import INDEX_OF_CODES_AND_QUALIFIER_COLUMN, KNOW_SUFFIXES
 from kohlrahbi.enums import RowType
+from kohlrahbi.linebreaks import ROW_BREAK, LineBreaksOfFormat
 from kohlrahbi.nestedlayout import NestedTableLayout, is_nested_layout_table
 from kohlrahbi.row_type_checker import get_row_type
 from kohlrahbi.seed import Seed
@@ -34,12 +35,18 @@ class AhbSubTable(BaseModel):
 
     @staticmethod
     def _parse_docx_table(
-        table_meta_data: Seed, ahb_table_dataframe: pd.DataFrame, docx_table: DocxTable
+        table_meta_data: Seed,
+        ahb_table_dataframe: pd.DataFrame,
+        docx_table: DocxTable,
+        line_breaks: LineBreaksOfFormat | None = None,
     ) -> pd.DataFrame:
-        """Parse the docx table and add the information to the dataframe."""
+        """
+        Parse the docx table and add the information to the dataframe.
+        ``line_breaks`` holds the line break decisions for the condition texts of the table.
+        """
         if is_nested_layout_table(docx_table):
             nested_table_dataframe = NestedTableLayout.from_table(docx_table).parse_table(
-                docx_table, column_headers=table_meta_data.column_headers
+                docx_table, column_headers=table_meta_data.column_headers, line_breaks=line_breaks
             )
             return pd.concat([ahb_table_dataframe, nested_table_dataframe], ignore_index=True)
         for row in docx_table.rows:
@@ -64,6 +71,7 @@ class AhbSubTable(BaseModel):
                     edifact_struktur_cell=edifact_struktur_cell,
                     middle_cell=middle_cell,
                     bedingung_cell=bedingung_cell,
+                    line_breaks=line_breaks,
                 )
 
                 ahb_table_row_dataframe = ahb_table_row.parse(row_type=current_row_type)
@@ -77,8 +85,9 @@ class AhbSubTable(BaseModel):
                 contains_condition_texts = any(paragraph.text != "" for paragraph in bedingung_cell.paragraphs)
                 # conditions are always at the top of a dataelement
                 # add condition texts
+                bedingung_text: str | None = None
                 if contains_condition_texts:
-                    AhbSubTable.combine_condition_text(ahb_table_dataframe, bedingung_cell)
+                    bedingung_text = AhbSubTable.combine_condition_text(ahb_table_dataframe, bedingung_cell)
 
                 # add new row regularly
                 ahb_table_row = AhbTableRow(
@@ -86,6 +95,8 @@ class AhbSubTable(BaseModel):
                     edifact_struktur_cell=edifact_struktur_cell,
                     middle_cell=middle_cell,
                     bedingung_cell=bedingung_cell,
+                    line_breaks=line_breaks,
+                    bedingung_text=bedingung_text,
                 )
                 ahb_table_row_dataframe = ahb_table_row.parse(row_type=current_row_type)
 
@@ -130,7 +141,9 @@ class AhbSubTable(BaseModel):
         )
 
     @classmethod
-    def from_table_with_header(cls, docx_table: DocxTable) -> "AhbSubTable":
+    def from_table_with_header(
+        cls, docx_table: DocxTable, line_breaks: LineBreaksOfFormat | None = None
+    ) -> "AhbSubTable":
         """
         Create a new AhbSubTable instance from a docx table WITH header
         """
@@ -143,12 +156,15 @@ class AhbSubTable(BaseModel):
             table_meta_data=ahb_table_meta_data,
             ahb_table_dataframe=ahb_table_dataframe,
             docx_table=docx_table,
+            line_breaks=line_breaks,
         )
 
         return cls(table_meta_data=ahb_table_meta_data, table=ahb_table_dataframe)
 
     @classmethod
-    def from_headless_table(cls, tmd: Seed, docx_table: DocxTable) -> "AhbSubTable":
+    def from_headless_table(
+        cls, tmd: Seed, docx_table: DocxTable, line_breaks: LineBreaksOfFormat | None = None
+    ) -> "AhbSubTable":
         """
         Create a new AhbSubTable instance from a docx table WITHOUT header
         """
@@ -159,6 +175,7 @@ class AhbSubTable(BaseModel):
             table_meta_data=tmd,
             ahb_table_dataframe=ahb_table_dataframe,
             docx_table=docx_table,
+            line_breaks=line_breaks,
         )
 
         return cls(table_meta_data=tmd, table=ahb_table_dataframe)
@@ -192,19 +209,19 @@ class AhbSubTable(BaseModel):
             )
 
     @staticmethod
-    def combine_condition_text(ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell) -> None:
-        """Add the condition text to the dataframe."""
-        conditions_text = " " + " ".join(
-            paragraph.text for paragraph in bedingung_cell.paragraphs if paragraph.text != ""
-        )
+    def combine_condition_text(ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell) -> str:
+        """
+        Takes the condition text of the last row out of the dataframe and returns it together with the text of the
+        Bedingung cell, which continues it after a page break.
+        The returned text marks the place where the row breaks and keeps the line breaks of the cell, so that the
+        line break decisions apply to it as they do for the conditions.json. The cell starts a new line: a condition
+        key at its start opens a condition.
+        """
         last_valid_row = ahb_table_dataframe["Bedingung"].last_valid_index()
-        conditions_text = cast(str, ahb_table_dataframe.at[last_valid_row, "Bedingung"]) + conditions_text
-        # remove existing text
+        text_of_last_row = cast(str, ahb_table_dataframe.at[last_valid_row, "Bedingung"])
         ahb_table_dataframe.at[last_valid_row, "Bedingung"] = ""
-        # remove remaining text to avoid misplacements
-        for paragraph in bedingung_cell.paragraphs:
-            paragraph.text = ""
-        bedingung_cell.paragraphs[-1].text = conditions_text
+        text_of_cell = "\n".join(paragraph.text for paragraph in bedingung_cell.paragraphs if paragraph.text != "")
+        return f"{text_of_last_row}{ROW_BREAK}\n{text_of_cell}"
 
     @staticmethod
     def is_broken_line(

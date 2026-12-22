@@ -62,7 +62,7 @@ class TestNestedLayout:
         assert ahb_table.metadata == [
             PruefiMetaData(
                 pruefidentifikator="39000",
-                name="Stornierung Sperr-/Entsperr- auftrag",
+                name="Stornierung Sperr-/Entsperrauftrag",
                 communication_direction="LF an NB",
             ),
             PruefiMetaData(

@@ -1,0 +1,105 @@
+{
+ "document": "AHB_ORDCHG_1.0a_20250606_20260930_20250606_ooox_11100.docx",
+ "sha256": "cf1e73d953ec8eed6de8cbd81a3f4a67b870fd7564a30a8b1c7dc37097b5c566",
+ "conditions": {
+  "ORDCHG": {
+   "2": {
+    "join": [],
+    "space": [
+     "(Sperrung)⏎vorhanden"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "BGM+Z52⏎(Entsperrung)"
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "demselben⏎COM",
+     "in⏎demselben"
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "/⏎FX",
+     "AL⏎vorhanden",
+     "demselben⏎COM",
+     "in⏎demselben"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "ein⏎Zeitpunkt,",
+     "genannte⏎Datum",
+     "wurde,⏎oder"
+    ]
+   },
+   "500": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004",
+     "Hinweis:⏎Dokumentennummer",
+     "aus⏎BGM"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "Entsperrauftrag⏎übermittelt",
+     "IFTSTA⏎mit",
+     "aus⏎BGM+Z33",
+     "über⏎den"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "CNI⏎DE1490",
+     "Hinweis:⏎Vorgangsnummer",
+     "den⏎Entsperrauftrag",
+     "die⏎Information",
+     "mit⏎BGM+Z33",
+     "übermittelt⏎wurde"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "eine⏎Information"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "Zeichen⏎@"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "dem⏎Zeichen",
+     "noch⏎Ziffern",
+     "und⏎danach"
+    ]
+   }
+  }
+ }
+}

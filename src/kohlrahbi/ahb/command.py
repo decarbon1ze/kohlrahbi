@@ -87,6 +87,16 @@ def ahb(
             help="Clear old removed files from existing output path.",
         ),
     ] = False,
+    line_break_decisions_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--line-break-decisions-path",
+            help="The directory with the line break decisions. The default is the directory inside the package.",
+            file_okay=False,
+            dir_okay=True,
+            resolve_path=True,
+        ),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -104,6 +114,9 @@ def ahb(
     )
 
     from kohlrahbi.ahb import get_pruefi_to_file_mapping, process_pruefi, remove_vanished_pruefis, validate_pruefis
+    from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH
+
+    line_break_decisions_path = line_break_decisions_path or DEFAULT_DECISIONS_PATH
 
     with spinner_progress(console) as progress:
         progress.add_task("Loading pruefi mapping...", total=None)
@@ -145,7 +158,7 @@ def ahb(
                     skipped_no_filename.append(pruefi)
                     continue
                 path_to_ahb_docx_file = edi_energy_mirror_path / Path("edi_energy_de") / Path(efv.name) / Path(filename)
-                process_pruefi(pruefi, path_to_ahb_docx_file, output_path, tuple(file_type))
+                process_pruefi(pruefi, path_to_ahb_docx_file, output_path, tuple(file_type), line_break_decisions_path)
                 processed += 1
             except FileNotFoundError:
                 skipped_not_found.append(pruefi)

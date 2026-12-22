@@ -12,6 +12,7 @@ from kohlrahbi.ahb import get_pruefi_to_file_mapping
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.conditions.allgemeine_festlegungen import time_conditions
+from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH, LineBreakResolver, load_decisions
 from kohlrahbi.logger import logger
 from kohlrahbi.read_functions import get_all_conditions_from_doc
 
@@ -37,9 +38,13 @@ def scrape_conditions(
     *,
     on_start: Callable[[int], None] | None = None,
     on_file: Callable[[str], None] | None = None,
-) -> None:
+    line_break_decisions_path: Path = DEFAULT_DECISIONS_PATH,
+) -> dict[Path, LineBreakResolver]:
     """
     starts the scraping process for conditions of all formats
+
+    kohlrahbi applies the line break decisions that ``line_break_decisions_path`` holds for the version of each
+    document. The function returns, for each document, the resolver with the line breaks that have no decision.
 
     ``on_start`` is invoked once with the total number of files to scrape and ``on_file`` with each
     file name once it has been processed, so a caller can advance a determinate progress bar as
@@ -50,6 +55,7 @@ def scrape_conditions(
 
     collected_conditions: AhbConditions = AhbConditions()
     collected_packages: AhbPackageTable = AhbPackageTable()
+    line_breaks_of_document: dict[Path, LineBreakResolver] = {}
     all_format_files = find_all_files_from_all_pruefis(pruefi_to_file_mapping)
     if on_start is not None:
         on_start(sum(len(files) for files in all_format_files.values()))
@@ -61,7 +67,9 @@ def scrape_conditions(
             logger.info("Start scraping conditions for %s in %s", edifact_format, file)
             if not doc:
                 logger.error("Could not open file %s as docx", Path(file))
-            packages, cond_table = get_all_conditions_from_doc(doc, edifact_format)
+            if path not in line_breaks_of_document:
+                line_breaks_of_document[path] = LineBreakResolver(load_decisions(path, line_break_decisions_path))
+            packages, cond_table = get_all_conditions_from_doc(doc, edifact_format, line_breaks_of_document[path])
             if packages and packages.table is not None:
                 collected_conditions.include_condition_dict(packages.provide_conditions(edifact_format))
                 collected_packages.include_package_dict(packages.package_dict)
@@ -71,3 +79,11 @@ def scrape_conditions(
         collected_conditions.include_condition_dict({edifact_format: time_conditions})
     collected_conditions.dump_as_json(output_path)
     collected_packages.dump_as_json(output_path)
+    undecided = sum(line_breaks.count_undecided() for line_breaks in line_breaks_of_document.values())
+    if undecided:
+        logger.info(
+            "%s line breaks in condition texts have no decision and got their default. "
+            "'kohlrahbi linebreaks status' lists them.",
+            undecided,
+        )
+    return line_breaks_of_document

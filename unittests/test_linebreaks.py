@@ -1,0 +1,434 @@
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+from efoli import EdifactFormat
+from typer.testing import CliRunner
+
+from kohlrahbi import app
+from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
+from kohlrahbi.linebreaks import (
+    ROW_BREAK,
+    LineBreak,
+    LineBreakDecisions,
+    LineBreakResolver,
+    decisions_file_of,
+    load_decisions,
+    load_decisions_of_other_versions,
+    sha256_of,
+)
+from kohlrahbi.linebreaks.deciders import PydanticAiDecider
+from kohlrahbi.linebreaks.proposal import propose_decisions
+
+RAW_TEXT = 'Wenn im Rahmen des Use-\nCases\n"Messlokationsänderu\nng vom NB an MSB"'
+
+
+def decisions_with(joins: list[LineBreak] | None = None, spaces: list[LineBreak] | None = None) -> LineBreakDecisions:
+    decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+    for line_break in joins or []:
+        decisions.decide("IFTSTA", "155", line_break, "join")
+    for line_break in spaces or []:
+        decisions.decide("IFTSTA", "155", line_break, "space")
+    return decisions
+
+
+class FakeDecider:
+    """Answers with the letters that a test gives it, one answer per request."""
+
+    def __init__(self, answers: list[list[str | None]]) -> None:
+        self.answers = answers
+        self.requests: list[list[str]] = []
+
+    def decide(self, marked_texts: list[str]) -> list[str | None]:
+        self.requests.append(marked_texts)
+        return self.answers[len(self.requests) - 1]
+
+
+class TestLineBreakResolver:
+    @pytest.mark.parametrize(
+        "raw_text, expected",
+        [
+            pytest.param("Wenn SG4\nSTS+E01  vorhanden", "Wenn SG4 STS+E01 vorhanden", id="line break"),
+            pytest.param(
+                f"Hinweis: Wenn in dieser{ROW_BREAK}SG5 ein Code",
+                "Hinweis: Wenn in dieser SG5 ein Code",
+                id="row break",
+            ),
+            pytest.param(
+                f"wie zu den Messprodukt-{ROW_BREAK}Position-Codes",
+                "wie zu den Messprodukt-Position-Codes",
+                id="row break after a hyphen",
+            ),
+            pytest.param("im Rahmen des Use-\nCases", "im Rahmen des Use- Cases", id="line break after a hyphen"),
+        ],
+    )
+    def test_default_of_an_undecided_line_break(self, raw_text: str, expected: str) -> None:
+        assert LineBreakResolver().to_running_text("IFTSTA", "155", raw_text) == expected
+
+    def test_decisions_are_applied(self) -> None:
+        decisions = decisions_with(
+            joins=[LineBreak("Use-", "Cases", False), LineBreak('"Messlokationsänderu', "ng", False)],
+            spaces=[LineBreak("Cases", '"Messlokationsänderu', False)],
+        )
+        line_breaks = LineBreakResolver(decisions)
+
+        actual = line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+
+        assert actual == 'Wenn im Rahmen des Use-Cases "Messlokationsänderung vom NB an MSB"'
+        assert not line_breaks.undecided
+
+    def test_decisions_that_differ_from_the_default_are_counted(self) -> None:
+        decisions = decisions_with(
+            joins=[LineBreak("Use-", "Cases", False), LineBreak("Messprodukt-", "Position-Codes", True)],
+            spaces=[LineBreak("Cases", "der", False), LineBreak("Artikel-", "ID", True)],
+        )
+        line_breaks = LineBreakResolver(decisions)
+        raw_text = f"Use-\nCases\nder Messprodukt-{ROW_BREAK}Position-Codes und Artikel-{ROW_BREAK}ID"
+
+        for _ in range(2):  # the same line break counts once
+            assert line_breaks.to_running_text("IFTSTA", "155", raw_text) == (
+                "Use-Cases der Messprodukt-Position-Codes und Artikel- ID"
+            )
+
+        assert line_breaks.count_differing_from_default() == 2  # the join of Use-⏎Cases, the space of Artikel-⏎ID
+
+    def test_decisions_hold_for_their_condition_only(self) -> None:
+        line_breaks = LineBreakResolver(decisions_with(joins=[LineBreak("Use-", "Cases", False)]))
+        assert line_breaks.to_running_text("IFTSTA", "537", "alle Use-\nCases") == "alle Use- Cases"
+        assert line_breaks.to_running_text("INVOIC", "155", "alle Use-\nCases") == "alle Use- Cases"
+
+    def test_undecided_line_breaks_are_collected_and_marked(self) -> None:
+        line_breaks = LineBreakResolver(decisions_with(joins=[LineBreak("Use-", "Cases", False)]))
+
+        line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+
+        assert line_breaks.undecided == {("IFTSTA", "155"): {RAW_TEXT: None}}
+        assert line_breaks.count_undecided() == 2
+        marked_text, undecided = line_breaks.mark_undecided("IFTSTA", "155", RAW_TEXT)
+        assert marked_text == 'Wenn im Rahmen des Use-Cases⟦1⟧"Messlokationsänderu⟦2⟧ng vom NB an MSB"'
+        assert [line_break.name for line_break in undecided] == [
+            'Cases⏎"Messlokationsänderu',
+            '"Messlokationsänderu⏎ng',
+        ]
+
+    def test_collect_conditions_applies_decisions_at_a_row_break(self) -> None:
+        decisions = LineBreakDecisions(document="AHB_INVOIC_1.0a.docx", sha256="abc")
+        decisions.decide("INVOIC", "493", LineBreak("(Nachrichtenempfäng", "er)", True), "join")
+        cells = ["[493] Wenn MP-ID in NAD+MR\n(Nachrichtenempfäng", "er) aus Sparte Gas"]
+
+        actual = AhbConditions.collect_conditions(cells, EdifactFormat.INVOIC, LineBreakResolver(decisions))
+
+        assert actual == {EdifactFormat.INVOIC: {"493": "Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas"}}
+
+
+class TestLineBreakDecisions:
+    def test_a_new_decision_replaces_the_old_one(self) -> None:
+        line_break = LineBreak("Use-", "Cases", False)
+        decisions = decisions_with(spaces=[line_break])
+        decisions.decide("IFTSTA", "155", line_break, "join")
+        assert decisions.decision("IFTSTA", "155", line_break) == "join"
+        assert decisions.count("join") == 1 and decisions.count("space") == 0
+
+    def test_decisions_file_is_sorted_and_bound_to_the_document_version(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx"
+        document_path.write_bytes(b"first version")
+        decisions = load_decisions(document_path, tmp_path / "decisions")
+        decisions.decide("IFTSTA", "960", LineBreak("Netzlokations-", "ID", False), "join")
+        decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+        decisions.decide("IFTSTA", "155", LineBreak("Cases", "der", False), "space")
+
+        file_path = decisions.save(tmp_path / "decisions")
+
+        assert file_path == decisions_file_of(document_path, tmp_path / "decisions")
+        assert file_path.name == "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.json"
+        assert json.loads(file_path.read_text(encoding="utf-8")) == {
+            "document": document_path.name,
+            "sha256": sha256_of(document_path),
+            "conditions": {
+                "IFTSTA": {
+                    "155": {"join": ["Use-⏎Cases"], "space": ["Cases⏎der"]},
+                    "960": {"join": ["Netzlokations-⏎ID"], "space": []},
+                }
+            },
+        }
+        assert load_decisions(document_path, tmp_path / "decisions") == decisions
+
+    def test_decisions_of_another_document_version_are_not_used(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"first version")
+        decisions = load_decisions(document_path, tmp_path)
+        decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+        decisions.save(tmp_path)
+
+        document_path.write_bytes(b"second version")
+
+        reloaded = load_decisions(document_path, tmp_path)
+        assert reloaded.conditions == {}
+        assert reloaded.sha256 == sha256_of(document_path)
+
+
+class TestProposeDecisions:
+    def line_breaks_of_document(self, tmp_path: Path) -> dict[Path, LineBreakResolver]:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        line_breaks = LineBreakResolver(load_decisions(document_path, tmp_path))
+        line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+        line_breaks.to_running_text("IFTSTA", "144", "Wenn RFF+Z45 in\ndieser SG15")
+        return {document_path: line_breaks}
+
+    def test_answers_become_decisions(self, tmp_path: Path) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+        decider = FakeDecider([["JSJ", "s"]])
+
+        proposal = propose_decisions(line_breaks_of_document, decider, tmp_path)
+
+        assert (proposal.joins, proposal.spaces, proposal.rejected_texts, proposal.conflicts) == (2, 2, 0, 0)
+        assert decider.requests == [
+            [
+                'Wenn im Rahmen des Use-⟦1⟧Cases⟦2⟧"Messlokationsänderu⟦3⟧ng vom NB an MSB"',
+                "Wenn RFF+Z45 in⟦1⟧dieser SG15",
+            ]
+        ]
+        (document_path,) = line_breaks_of_document
+        reloaded = LineBreakResolver(load_decisions(document_path, tmp_path))
+        assert reloaded.to_running_text("IFTSTA", "155", RAW_TEXT) == (
+            'Wenn im Rahmen des Use-Cases "Messlokationsänderung vom NB an MSB"'
+        )
+        assert not reloaded.undecided
+
+    @pytest.mark.parametrize(
+        "answer",
+        [
+            pytest.param("JS", id="too few letters"),
+            pytest.param("JSJJ", id="too many letters"),
+            pytest.param("JXJ", id="unknown letter"),
+            pytest.param('Use-Cases "Messlokationsänderung', id="a text instead of letters"),
+            pytest.param(None, id="no answer"),
+        ],
+    )
+    def test_an_answer_that_does_not_fit_its_text_is_rejected(self, tmp_path: Path, answer: str | None) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+        decider = FakeDecider([[answer, "S"], [answer]])  # the same answer when the text is asked again
+
+        proposal = propose_decisions(line_breaks_of_document, decider, tmp_path)
+
+        assert (proposal.joins, proposal.spaces, proposal.rejected_texts) == (0, 1, 1)
+        assert len(decider.requests) == 2
+        (line_breaks,) = line_breaks_of_document.values()
+        assert line_breaks.decisions is not None and "155" not in line_breaks.decisions.conditions["IFTSTA"]
+
+    def test_a_rejected_text_is_asked_again_in_a_request_of_its_own(self, tmp_path: Path) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+        decider = FakeDecider([["JS", "S"], ["JSJ"]])
+
+        proposal = propose_decisions(line_breaks_of_document, decider, tmp_path)
+
+        assert (proposal.joins, proposal.spaces, proposal.rejected_texts) == (2, 2, 0)
+        assert decider.requests[1] == ['Wenn im Rahmen des Use-⟦1⟧Cases⟦2⟧"Messlokationsänderu⟦3⟧ng vom NB an MSB"']
+
+    @pytest.mark.parametrize(
+        "retry_rounds, expected_requests",
+        [
+            pytest.param(0, 1, id="no retry"),
+            pytest.param(1, 3, id="the cap of the rounds"),
+            pytest.param(3, 4, id="a round in which no answer fit"),
+        ],
+    )
+    def test_the_retry_stops(self, tmp_path: Path, retry_rounds: int, expected_requests: int) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+        # round 1 decides the second text, round 2 decides nothing
+        decider = FakeDecider([["JS", "X"], ["JS"], ["S"], ["JS"]])
+
+        proposal = propose_decisions(line_breaks_of_document, decider, tmp_path, retry_rounds=retry_rounds)
+
+        assert len(decider.requests) == expected_requests
+        assert proposal.rejected_texts == (2 if retry_rounds == 0 else 1)
+
+    def test_the_retry_stops_at_a_request_without_an_answer(self, tmp_path: Path) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+        decider = FakeDecider([[None, None], [None]])
+
+        proposal = propose_decisions(line_breaks_of_document, decider, tmp_path)
+
+        assert len(decider.requests) == 2  # the second text is not asked again
+        assert (proposal.joins, proposal.spaces, proposal.rejected_texts) == (0, 0, 2)
+
+    def test_two_different_answers_for_one_line_break_leave_it_undecided(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        line_breaks = LineBreakResolver(load_decisions(document_path, tmp_path))
+        line_breaks.to_running_text("IFTSTA", "155", "des Use-\nCases\nder")
+        line_breaks.to_running_text("IFTSTA", "155", "des Use-\nCases der Anwendungshilfe\ngilt")
+
+        proposal = propose_decisions({document_path: line_breaks}, FakeDecider([["JS", "SS"]]), tmp_path)
+
+        assert (proposal.joins, proposal.spaces, proposal.conflicts) == (0, 2, 1)
+
+    def test_the_answers_so_far_are_saved_if_a_request_raises(self, tmp_path: Path) -> None:
+        line_breaks_of_document = self.line_breaks_of_document(tmp_path)
+
+        class StoppedDecider(FakeDecider):
+            def decide(self, marked_texts: list[str]) -> list[str | None]:
+                if self.requests:
+                    raise KeyboardInterrupt
+                return super().decide(marked_texts)
+
+        with pytest.raises(KeyboardInterrupt):
+            propose_decisions(line_breaks_of_document, StoppedDecider([["JSJ"]]), tmp_path, batch_size=1)
+
+        (document_path,) = line_breaks_of_document
+        saved = load_decisions(document_path, tmp_path)
+        assert (saved.count("join"), saved.count("space")) == (2, 1)
+        assert "144" not in saved.conditions["IFTSTA"]
+
+
+class TestCarryOver:
+    OLD_DOCUMENT = "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx"
+    NEW_DOCUMENT = "AHB_IFTSTA_2.1_20261001_99991231_20261001_ooox_12162.docx"
+
+    def decisions_of(self, tmp_path: Path, document: str, content: bytes = b"") -> LineBreakDecisions:
+        """The decisions for a document in tmp_path; the content of the document defaults to its name."""
+        document_path = tmp_path / document
+        document_path.write_bytes(content or document.encode())
+        return load_decisions(document_path, tmp_path)
+
+    def test_decisions_of_another_version_are_carried_over(self, tmp_path: Path) -> None:
+        old_decisions = self.decisions_of(tmp_path, self.OLD_DOCUMENT)
+        old_decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+        old_decisions.decide("IFTSTA", "155", LineBreak("Cases", '"Messlokationsänderu', False), "space")
+        old_decisions.decide("IFTSTA", "999", LineBreak('"Messlokationsänderu', "ng", False), "join")
+        old_decisions.save(tmp_path)
+        line_breaks = LineBreakResolver(self.decisions_of(tmp_path, self.NEW_DOCUMENT))
+        line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+        decider = FakeDecider([["J"]])
+
+        proposal = propose_decisions({tmp_path / self.NEW_DOCUMENT: line_breaks}, decider, tmp_path)
+
+        assert (proposal.carried_over, proposal.joins, proposal.spaces) == (2, 1, 0)
+        # the decision of condition 999 is for another condition: the model decides this line break of 155
+        assert decider.requests == [['Wenn im Rahmen des Use-Cases "Messlokationsänderu⟦1⟧ng vom NB an MSB"']]
+        assert proposal.files == [decisions_file_of(tmp_path / self.NEW_DOCUMENT, tmp_path)]
+        reloaded = LineBreakResolver(load_decisions(tmp_path / self.NEW_DOCUMENT, tmp_path))
+        assert reloaded.to_running_text("IFTSTA", "155", RAW_TEXT) == (
+            'Wenn im Rahmen des Use-Cases "Messlokationsänderung vom NB an MSB"'
+        )
+        assert load_decisions(tmp_path / self.OLD_DOCUMENT, tmp_path) == old_decisions
+
+    def test_the_model_is_not_asked_if_every_line_break_is_carried_over(self, tmp_path: Path) -> None:
+        old_decisions = self.decisions_of(tmp_path, self.OLD_DOCUMENT)
+        old_decisions.decide("IFTSTA", "144", LineBreak("in", "dieser", False), "space")
+        old_decisions.save(tmp_path)
+        line_breaks = LineBreakResolver(self.decisions_of(tmp_path, self.NEW_DOCUMENT))
+        line_breaks.to_running_text("IFTSTA", "144", "Wenn RFF+Z45 in\ndieser SG15")
+        decider = FakeDecider([])
+
+        proposal = propose_decisions({tmp_path / self.NEW_DOCUMENT: line_breaks}, decider, tmp_path)
+
+        assert (proposal.carried_over, proposal.joins, proposal.spaces) == (1, 0, 0)
+        assert not decider.requests
+        assert load_decisions(tmp_path / self.NEW_DOCUMENT, tmp_path).count("space") == 1
+
+    def test_a_replaced_document_keeps_the_decisions_that_still_fit(self, tmp_path: Path) -> None:
+        decisions = self.decisions_of(tmp_path, self.OLD_DOCUMENT, b"first content")
+        decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+        decisions.save(tmp_path)
+        line_breaks = LineBreakResolver(self.decisions_of(tmp_path, self.OLD_DOCUMENT, b"second content"))
+        line_breaks.to_running_text("IFTSTA", "155", "alle Use-\nCases")
+
+        proposal = propose_decisions({tmp_path / self.OLD_DOCUMENT: line_breaks}, FakeDecider([]), tmp_path)
+
+        assert proposal.carried_over == 1
+        reloaded = load_decisions(tmp_path / self.OLD_DOCUMENT, tmp_path)
+        assert reloaded.sha256 == sha256_of(tmp_path / self.OLD_DOCUMENT) and reloaded.count("join") == 1
+
+    def test_other_versions_are_of_the_same_ahb_and_the_newest_is_first(self, tmp_path: Path) -> None:
+        documents = [
+            "AHB_UTILMD_S2.1_20250606_20260930_20250606_ooox_11157.docx",
+            "AHB_UTILMD_S2.1_20260629_20260930_20260629_xoxx_12271.docx",
+            "AHB_UTILMD_S2.2_20261001_99991231_20260629_xoxx_12273.docx",
+            "AHB_UTILMD_G1.2_20261001_99991231_20260806_xoxx_12303.docx",
+            "AHB_IFTSTA_2.1_20261001_99991231_20261001_ooox_12162.docx",
+        ]
+        for document in documents:
+            self.decisions_of(tmp_path, document).save(tmp_path)
+
+        other_versions = load_decisions_of_other_versions(self.decisions_of(tmp_path, documents[2]), tmp_path)
+
+        assert [decisions.document for decisions in other_versions] == [documents[1], documents[0]]
+
+    def test_the_newest_other_version_with_a_decision_wins(self, tmp_path: Path) -> None:
+        line_break = LineBreak("Use-", "Cases", False)
+        oldest = self.decisions_of(tmp_path, "AHB_IFTSTA_2.0g_20250606_20250930_20250606_ooox_11108.docx")
+        oldest.decide("IFTSTA", "155", line_break, "space")
+        oldest.decide("IFTSTA", "155", LineBreak("Cases", "der", False), "space")
+        older = self.decisions_of(tmp_path, self.OLD_DOCUMENT)
+        older.decide("IFTSTA", "155", line_break, "join")
+        line_breaks = LineBreakResolver(self.decisions_of(tmp_path, self.NEW_DOCUMENT))
+        line_breaks.to_running_text("IFTSTA", "155", "des Use-\nCases\nder Anwendungshilfe")
+
+        assert line_breaks.carry_over([older, oldest]) == 2
+
+        assert line_breaks.to_running_text("IFTSTA", "155", "des Use-\nCases\nder Anwendungshilfe") == (
+            "des Use-Cases der Anwendungshilfe"
+        )
+        assert line_breaks.count_undecided() == 0
+
+
+class TestDeciders:
+    ARGUMENTS = ["linebreaks", "decide", "--format-version", "FV2610", "--model", "claude-agent:claude-opus-5-5"]
+
+    def test_decide_stops_before_the_scrape_if_pydantic_ai_is_missing(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        monkeypatch.setitem(sys.modules, "pydantic_ai", None)  # the import of pydantic_ai fails
+
+        result = CliRunner().invoke(app, [*self.ARGUMENTS, "-eemp", str(tmp_path)])
+
+        assert result.exit_code == 1
+        assert "kohlrahbi[ai]" in result.output
+
+    def test_decide_names_the_package_that_a_model_needs(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        def package_is_missing(_: str) -> None:
+            raise ImportError(
+                'Please install the `claude-agent-sdk` package: `pip install "pydantic-ai-slim[claude-agent]"`'
+            )
+
+        monkeypatch.setattr("kohlrahbi.linebreaks.deciders.PydanticAiDecider", package_is_missing)
+
+        result = CliRunner().invoke(app, [*self.ARGUMENTS, "-eemp", str(tmp_path)])
+
+        assert result.exit_code == 1
+        assert "pydantic-ai-slim[claude-agent]" in result.output
+
+    def test_pydantic_ai_decider_returns_the_typed_answer(self) -> None:
+        messages = pytest.importorskip("pydantic_ai.messages")
+        function = pytest.importorskip("pydantic_ai.models.function")
+        prompts: list[str] = []
+
+        def answer(requests: Any, info: Any) -> Any:
+            prompts.append(requests[-1].parts[-1].content)
+            tool_call = messages.ToolCallPart(info.output_tools[0].name, {"decisions": ["SJ", "S"]})
+            return messages.ModelResponse(parts=[tool_call])
+
+        assert PydanticAiDecider(function.FunctionModel(answer)).decide(["a⟦1⟧b⟦2⟧c", "d⟦1⟧e"]) == ["SJ", "S"]
+        assert prompts[0].endswith("t1 (2 markers): a⟦1⟧b⟦2⟧c\nt2 (1 marker): d⟦1⟧e")
+
+    def test_pydantic_ai_decider_returns_no_answer_if_the_count_of_the_answers_is_wrong(self) -> None:
+        messages = pytest.importorskip("pydantic_ai.messages")
+        function = pytest.importorskip("pydantic_ai.models.function")
+
+        def answer(_: object, info: Any) -> Any:
+            tool_call = messages.ToolCallPart(info.output_tools[0].name, {"decisions": ["SJ"]})
+            return messages.ModelResponse(parts=[tool_call])
+
+        assert PydanticAiDecider(function.FunctionModel(answer)).decide(["a⟦1⟧b⟦2⟧c", "d⟦1⟧e"]) == [None, None]
+
+    def test_pydantic_ai_decider_returns_no_answer_if_the_request_fails(self) -> None:
+        function = pytest.importorskip("pydantic_ai.models.function")
+
+        def failing_request(_: object, __: Any) -> Any:
+            raise ConnectionError("no route to the provider")
+
+        assert PydanticAiDecider(function.FunctionModel(failing_request)).decide(["a⟦1⟧b", "d⟦1⟧e"]) == [None, None]

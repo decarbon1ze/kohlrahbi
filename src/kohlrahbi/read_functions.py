@@ -16,6 +16,7 @@ from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.ahbtable.ahbsubtable import AhbSubTable
 from kohlrahbi.ahbtable.ahbtable import AhbTable
+from kohlrahbi.linebreaks import LineBreakResolver, LineBreaksOfFormat
 from kohlrahbi.logger import logger
 from kohlrahbi.nestedlayout import get_lines_of_outer_row, is_nested_layout_table
 from kohlrahbi.seed import Seed
@@ -103,7 +104,7 @@ def is_item_headless_table(
     return isinstance(item, Table) and ahb_table is not None
 
 
-def get_ahb_table(document: Document, pruefi: str) -> AhbTable | None:
+def get_ahb_table(document: Document, pruefi: str, line_breaks: LineBreaksOfFormat | None = None) -> AhbTable | None:
     """
     Reads a docx file and extracts all information for a given Prüfidentifikator.
     If the Prüfidentifikator is not found or we reach the end of the AHB document
@@ -112,6 +113,8 @@ def get_ahb_table(document: Document, pruefi: str) -> AhbTable | None:
     Args:
         document: AHB word document which is read by python-docx package
         pruefi (str): The Prüfidentifikator to search for
+        line_breaks: The line break decisions of the document for the condition texts of the table.
+            Without them every line break of a condition text becomes a space.
 
     Returns:
         AhbTable or None: The extracted AHB table or None if not found
@@ -137,7 +140,9 @@ def get_ahb_table(document: Document, pruefi: str) -> AhbTable | None:
             log_end_of_ahb_table(pruefi)
             break
 
-        searched_pruefi_is_found, ahb_table = process_table(item, pruefi, searched_pruefi_is_found, ahb_table, seed)
+        searched_pruefi_is_found, ahb_table = process_table(
+            item, pruefi, searched_pruefi_is_found, ahb_table, seed, line_breaks
+        )
 
     if ahb_table is not None:
         ahb_table.sanitize()
@@ -177,6 +182,7 @@ def process_table(
     searched_pruefi_is_found: bool,
     ahb_table: AhbTable | None,
     seed: Seed | None = None,
+    line_breaks: LineBreaksOfFormat | None = None,
 ) -> tuple[bool, AhbTable]:
     """Processes tables to find and build the AHB table."""
     if is_item_table_with_pruefidentifikatoren(item):
@@ -184,7 +190,7 @@ def process_table(
         # pylint:disable=unsupported-membership-test
         if pruefi in seed.pruefidentifikatoren and not searched_pruefi_is_found:
             log_found_pruefi(pruefi)
-            ahb_sub_table = AhbSubTable.from_table_with_header(docx_table=item)
+            ahb_sub_table = AhbSubTable.from_table_with_header(docx_table=item, line_breaks=line_breaks)
             ahb_table = AhbTable.from_ahb_sub_table(ahb_sub_table=ahb_sub_table)
             searched_pruefi_is_found = True
 
@@ -192,7 +198,7 @@ def process_table(
         assert ahb_table is not None
         assert isinstance(item, Table)
         assert seed is not None
-        ahb_sub_table = AhbSubTable.from_headless_table(docx_table=item, tmd=seed)
+        ahb_sub_table = AhbSubTable.from_headless_table(docx_table=item, tmd=seed, line_breaks=line_breaks)
         ahb_table.append_ahb_sub_table(ahb_sub_table=ahb_sub_table)
     # actually, the ahb_table is none here (see test_kohlrahbi_cli_with_valid_arguments)
     return searched_pruefi_is_found, ahb_table  # type: ignore[return-value]
@@ -228,10 +234,11 @@ def log_pruefi_not_found(pruefi: str) -> None:
 
 
 def get_all_conditions_from_doc(
-    document: Document, edifact_format: EdifactFormat
+    document: Document, edifact_format: EdifactFormat, line_breaks: LineBreakResolver | None = None
 ) -> tuple[AhbPackageTable | None, AhbConditions]:
     """
     Go through a given document and grasp all conditions and package tables for a given format.
+    ``line_breaks`` holds the line break decisions of the document and collects the undecided line breaks.
     """
     package_table: AhbPackageTable | None = None
     conditions_table = AhbConditions()
@@ -271,7 +278,7 @@ def get_all_conditions_from_doc(
         if is_last_row_end_of_message(item):
             seed = None
     if len(conditions_tables) > 0:
-        conditions_table = AhbConditions.from_docx_table(conditions_tables, edifact_format)
+        conditions_table = AhbConditions.from_docx_table(conditions_tables, edifact_format, line_breaks)
     else:
         logger.warning("⛔️ No conditions found in the provided file.\n")
 

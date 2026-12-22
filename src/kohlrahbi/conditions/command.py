@@ -59,6 +59,16 @@ def conditions(
             help="Confirm all prompts automatically.",
         ),
     ] = False,
+    line_break_decisions_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--line-break-decisions-path",
+            help="The directory with the line break decisions. The default is the directory inside the package.",
+            file_okay=False,
+            dir_okay=True,
+            resolve_path=True,
+        ),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -76,6 +86,7 @@ def conditions(
     )
 
     from kohlrahbi.conditions import scrape_conditions
+    from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH
 
     with bar_progress(console) as progress:
         task = progress.add_task("Loading pruefi mapping...", total=None)
@@ -93,6 +104,7 @@ def conditions(
             format_version=efv,
             on_start=on_start,
             on_file=on_file,
+            line_break_decisions_path=line_break_decisions_path or DEFAULT_DECISIONS_PATH,
         )
 
     console.print(

@@ -5,10 +5,13 @@ This module contains all tests regarding the AhbSubTable class
 from pathlib import Path
 
 import docx
+import pandas as pd
 import pytest
 from docx.table import Table
 
 from kohlrahbi.ahbtable.ahbsubtable import AhbSubTable
+from kohlrahbi.docxtablecells import BedingungCell
+from kohlrahbi.linebreaks import LineBreak, LineBreakDecisions, LineBreakResolver, LineBreaksOfFormat
 from kohlrahbi.read_functions import get_ahb_table, get_all_paragraphs_and_tables
 from kohlrahbi.unfoldedahb import UnfoldedAhb
 
@@ -92,3 +95,24 @@ class TestAhbSubTable:
         assert any(
             line for line in flat_ahb.lines if line.segment_id == segment_id and line.segment_code == segment_code
         )
+
+
+def test_condition_text_that_continues_after_a_page_break_gets_the_line_break_decisions() -> None:
+    dataframe = pd.DataFrame(
+        {"Bedingung": ["[931] Format: ZZZ = +00", "[493] Wenn MP-ID in NAD+MR (Nachrichtenempfäng"]}
+    )
+    cell = docx.Document().add_table(rows=1, cols=1).cell(0, 0)
+    cell.text = "er) aus Sparte\nGas\n\n[492] Wenn MP-ID in NAD+MR aus Sparte Strom"
+    decisions = LineBreakDecisions(document="AHB_INVOIC_1.0a.docx", sha256="abc")
+    decisions.decide("INVOIC", "493", LineBreak("(Nachrichtenempfäng", "er)", True), "join")
+    line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "INVOIC")
+
+    combined_text = AhbSubTable.combine_condition_text(dataframe, cell)
+
+    assert list(dataframe["Bedingung"]) == ["[931] Format: ZZZ = +00", ""]
+    assert BedingungCell.beautify_bedingungen(combined_text, line_breaks) == (
+        "[493] Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas\n[492] Wenn MP-ID in NAD+MR aus Sparte Strom"
+    )
+    # without a decision the row break gets its default, a space
+    text_without_decisions = BedingungCell.beautify_bedingungen(combined_text)
+    assert text_without_decisions.startswith("[493] Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus")
