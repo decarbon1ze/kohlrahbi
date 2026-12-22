@@ -1,0 +1,335 @@
+{
+ "document": "AHB_PARTIN_1.0d_20240403_20250605_20240311_xoxx_9817.docx",
+ "sha256": "4ca6c5048de5e9d4f3effa2773655a7008441fea13991cd9310b5f895c8fc118",
+ "conditions": {
+  "PARTIN": {
+   "1": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "\"X\"⏎enthält",
+     "Codeliste⏎der",
+     "der⏎\"EDI@Energy",
+     "der⏎Spalte",
+     "der⏎europäischen",
+     "europäischen⏎Ländercodes\"",
+     "im⏎DE3207",
+     "in⏎der",
+     "vorhanden\"⏎ein"
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "Vorgängerversion⏎vorhanden",
+     "Wenn⏎Vorgängerversion"
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "der⏎Code",
+     "im⏎demselben"
+    ]
+   },
+   "7": {
+    "join": [],
+    "space": [
+     "AL⏎vorhanden",
+     "FX⏎/",
+     "der⏎Code",
+     "im⏎demselben"
+    ]
+   },
+   "8": {
+    "join": [],
+    "space": [
+     "FX⏎vorhanden",
+     "der⏎Code",
+     "im⏎demselben",
+     "vorhanden⏎ist"
+    ]
+   },
+   "9": {
+    "join": [],
+    "space": [
+     "Kommunikationsdaten⏎vom",
+     "die⏎Kommunikationsdaten",
+     "nicht⏎mehr",
+     "vom⏎Absender"
+    ]
+   },
+   "10": {
+    "join": [],
+    "space": [
+     "11⏎(Dokument",
+     "DE1373⏎=",
+     "nicht⏎verfügbar)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "19": {
+    "join": [
+     "LF/MSB/⏎NB/ÜNB"
+    ],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "20": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "21": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "24": {
+    "join": [
+     "NB/LF/⏎MSB/ESA"
+    ],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "26": {
+    "join": [
+     "NB/LF/BKV/⏎BIKO"
+    ],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "35": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum",
+     "wurde,⏎oder"
+    ]
+   },
+   "500": {
+    "join": [],
+    "space": [
+     "/⏎DEB",
+     "/⏎Z36",
+     "Dienstleisters⏎oder",
+     "SG4⏎NAD+SU",
+     "Z34⏎/",
+     "aus⏎SG4",
+     "der⏎Firmenname",
+     "die⏎identische",
+     "eines⏎Dienstleisters",
+     "identische⏎Firmenbezeichnung",
+     "kann⏎der"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "Einheit⏎im",
+     "Name⏎einer",
+     "Person⏎übermittelt",
+     "darf⏎kein",
+     "die⏎organisatorische",
+     "einer⏎natürlichen",
+     "im⏎Unternehmen",
+     "stattdessen⏎ist",
+     "werden,⏎stattdessen",
+     "zu⏎nennen."
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "darf⏎nur",
+     "eine⏎Information",
+     "im⏎DE3148",
+     "übermittelt⏎werden"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Angabe⏎erfolgt",
+     "gesetzlicher⏎deutscher",
+     "in⏎gesetzlicher"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "bzw.⏎Steuernummer",
+     "der⏎INVOIC",
+     "die⏎Umsatzsteuer-",
+     "ist⏎mindestens",
+     "zu⏎nennen,"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "(RFF+ACW)⏎angegeben",
+     "DE1056⏎mindestens",
+     "Vorgängerversion⏎(RFF+ACW)",
+     "Vorgängerversion⏎(RFF+ACW).",
+     "Wert⏎in",
+     "angegeben⏎ist,",
+     "aus⏎DE1056",
+     "der⏎Vorgängerversion",
+     "eine⏎Vorgängerversion",
+     "höher⏎sein,",
+     "in⏎diesem",
+     "um⏎1"
+    ]
+   },
+   "506": {
+    "join": [
+     "USt.-⏎Gesetzes"
+    ],
+    "space": [
+     "Das⏎Datenelement",
+     "Datenelement⏎ist",
+     "Empfänger⏎diese",
+     "INVOIC⏎nutzen",
+     "Inhalt⏎den",
+     "USt.-Gesetzes⏎genügt,",
+     "dass⏎der",
+     "diese⏎Daten",
+     "zu⏎füllen,"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "Empfang⏎der",
+     "die⏎erfolgreiche",
+     "eines⏎Steuerbefehls"
+    ]
+   },
+   "908": {
+    "join": [],
+    "space": [
+     "1⏎bis",
+     "Mögliche⏎Werte:"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "die⏎Zeichen"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "mit⏎dem",
+     "noch⏎Ziffern",
+     "nur⏎noch"
+    ]
+   },
+   "967": {
+    "join": [],
+    "space": [
+     "Zertifikatskörper⏎gemäß"
+    ]
+   }
+  }
+ }
+}

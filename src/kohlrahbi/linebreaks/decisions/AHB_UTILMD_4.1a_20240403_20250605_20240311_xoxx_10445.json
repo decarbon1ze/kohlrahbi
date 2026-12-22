@@ -1,0 +1,1177 @@
+{
+ "document": "AHB_UTILMD_4.1a_20240403_20250605_20240311_xoxx_10445.docx",
+ "sha256": "2d0db9ea09de99332d66d0589d091758d0b05d58ed65a9608c4f96c5f33ade8d",
+ "conditions": {
+  "UTILMDS": {
+   "1": {
+    "join": [],
+    "space": [
+     "Aufteilung⏎vorhanden"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "(Übermittlungsfolgenummer)⏎mit",
+     "DE0070⏎(Übermittlungsfolgenummer)"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "der⏎Nachricht",
+     "höchsten⏎Übermittlungsfolgenummer"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR",
+     "in⏎der"
+    ]
+   },
+   "19": {
+    "join": [],
+    "space": [
+     "Marktlokation)⏎SG10",
+     "SEQ+Z01⏎(Daten",
+     "auf⏎Basis"
+    ]
+   },
+   "20": {
+    "join": [],
+    "space": [
+     "CCI+Z30++Z07⏎(Verbrauch)",
+     "Marktlokation)⏎SG10",
+     "SEQ+Z01⏎(Daten"
+    ]
+   },
+   "21": {
+    "join": [],
+    "space": [
+     "CCI+++ZA6⏎(Prognose",
+     "SG8⏎vorhanden",
+     "von⏎Profilen)"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "auf⏎Aktivierung",
+     "übermittelt⏎wird"
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "Korrektur⏎erfolgt"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "Deaktivierung⏎übermittelt",
+     "auf⏎Deaktivierung"
+    ]
+   },
+   "37": {
+    "join": [
+     "Anmeldung/⏎Änderung"
+    ],
+    "space": []
+   },
+   "47": {
+    "join": [],
+    "space": [
+     "(Summenzeitreihentyp)⏎CAV+DBA/",
+     "BIP/⏎BIT/",
+     "CCI+15++Z21⏎(Summenzeitreihentyp)",
+     "GEL/⏎GEP/",
+     "LGS/⏎SLS/",
+     "SOT/⏎WFL/",
+     "WNP/⏎WNT"
+    ]
+   },
+   "48": {
+    "join": [],
+    "space": [
+     "A99⏎(Status",
+     "Antwort:⏎Ablehnung",
+     "SG4⏎das",
+     "Sonstiges)⏎vorhanden"
+    ]
+   },
+   "52": {
+    "join": [
+     "CCI+Z07++Z55/⏎Z56"
+    ],
+    "space": [
+     "/⏎sonstige",
+     "erzeugende⏎Marktlokation)",
+     "sonstige⏎verbrauchende"
+    ]
+   },
+   "53": {
+    "join": [],
+    "space": [
+     "(Profiltyp)⏎möglich",
+     "Präzisierungen⏎als"
+    ]
+   },
+   "54": {
+    "join": [],
+    "space": [
+     "CCI+Z30++Z06⏎(Lieferrichtung:",
+     "Erzeugung)⏎vorhanden",
+     "Marktlokation)⏎SG10",
+     "SEQ+Z01⏎(Daten"
+    ]
+   },
+   "58": {
+    "join": [],
+    "space": [
+     "293⏎vorhanden",
+     "das⏎DE3055"
+    ]
+   },
+   "71": {
+    "join": [],
+    "space": [
+     "auf⏎Zuordnung",
+     "übermittelt⏎wird"
+    ]
+   },
+   "72": {
+    "join": [],
+    "space": [
+     "auf⏎Beendigung",
+     "der⏎Zuordnung",
+     "übermittelt⏎wird"
+    ]
+   },
+   "76": {
+    "join": [],
+    "space": [
+     "auf⏎Ebene"
+    ]
+   },
+   "94": {
+    "join": [],
+    "space": [
+     "Segment⏎innerhalb"
+    ]
+   },
+   "98": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtenabsender)",
+     "SG2⏎NAD+MS",
+     "der⏎Rolle",
+     "in⏎der"
+    ]
+   },
+   "99": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtenabsender)",
+     "der⏎Rolle"
+    ]
+   },
+   "100": {
+    "join": [],
+    "space": [
+     "CAV+TLS/⏎TES/",
+     "SOT/⏎WNT/"
+    ]
+   },
+   "103": {
+    "join": [],
+    "space": [
+     "QTY+265⏎(Arbeit",
+     "Veranschlagte⏎Jahresmenge",
+     "e⏎Marktlokation:",
+     "für⏎tagesparameterabhängig",
+     "in⏎dieser"
+    ]
+   },
+   "104": {
+    "join": [],
+    "space": [
+     "QTY+Z08⏎(Arbeit",
+     "SG8⏎vorhanden",
+     "angepasste⏎elektrische",
+     "für⏎tagesparameterabhängige",
+     "nach⏎Anhang",
+     "tagesparameterabhängige⏎Marktlokation:"
+    ]
+   },
+   "105": {
+    "join": [],
+    "space": [
+     "QTY+Z10⏎(Arbeit",
+     "SG8⏎vorhanden",
+     "der⏎Marktlokation)",
+     "für⏎tagesparameterabhängige",
+     "tagesparameterabhängige⏎Marktlokation:"
+    ]
+   },
+   "106": {
+    "join": [],
+    "space": [
+     "CAV+E02⏎(SLP/SEP)",
+     "CCI+++ZA6⏎(Prognosegrundlage",
+     "SG8⏎SEQ+Z01",
+     "auf⏎Basis",
+     "der⏎Marktlokation:"
+    ]
+   },
+   "107": {
+    "join": [],
+    "space": [
+     "BIP/⏎GEP/",
+     "SG8⏎das",
+     "WFP/⏎WAP"
+    ]
+   },
+   "110": {
+    "join": [],
+    "space": [
+     "CAV+LGS/⏎EGS/",
+     "SOL/⏎WNL/"
+    ]
+   },
+   "119": {
+    "join": [],
+    "space": [
+     "CAV+E02⏎(SLP/SEP)",
+     "CCI+++ZA6⏎(Prognosegrundlage",
+     "SG8⏎SEQ+Z01",
+     "auf⏎Basis",
+     "der⏎Marktlokation:"
+    ]
+   },
+   "142": {
+    "join": [
+     "PIA+Z01+:Z04/⏎Z05"
+    ],
+    "space": [
+     "(Berechnung⏎Tagesmitteltemperatur:",
+     "-⏎/",
+     "Tagesmitteltemperatur)⏎vorhanden",
+     "vom⏎Anbieter",
+     "Äquivalente⏎Tagesmitteltemperatur)"
+    ]
+   },
+   "147": {
+    "join": [],
+    "space": [
+     "Anfrage⏎vorhanden"
+    ]
+   },
+   "167": {
+    "join": [],
+    "space": [
+     "LOC+Z21⏎(Tranche)"
+    ]
+   },
+   "191": {
+    "join": [],
+    "space": [
+     "Antwort⏎der",
+     "IDE+Z01⏎(Identifikation",
+     "Liste)⏎STS+E01"
+    ]
+   },
+   "193": {
+    "join": [],
+    "space": [
+     "(Spannungsebene⏎der",
+     "CCI⏎ZB5",
+     "E06⏎(Niederspannung)",
+     "Summenzeitreihe)⏎CAV",
+     "in⏎dieser"
+    ]
+   },
+   "194": {
+    "join": [],
+    "space": [
+     "(Spannungsebene⏎der",
+     "CCI⏎ZB5",
+     "E05⏎(Mittelspannung)",
+     "Summenzeitreihe)⏎CAV",
+     "in⏎dieser"
+    ]
+   },
+   "195": {
+    "join": [],
+    "space": [
+     "(Spannungsebene⏎der",
+     "CCI⏎ZB5",
+     "E04⏎(Hochspannung)",
+     "Summenzeitreihe)⏎CAV",
+     "in⏎dieser"
+    ]
+   },
+   "201": {
+    "join": [],
+    "space": [
+     "Bilanzkreis,⏎Zeitreihentyp,",
+     "Marktlokation⏎/",
+     "Zeitreihentyp,⏎Spannungsebene",
+     "dem⏎gleichen",
+     "ganzen⏎Bilanzierungsmonat",
+     "und⏎Lieferant"
+    ]
+   },
+   "233": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR",
+     "in⏎SG2",
+     "in⏎der"
+    ]
+   },
+   "238": {
+    "join": [],
+    "space": [
+     "(Vorgang)⏎nicht",
+     "IDE+24⏎(Vorgang)"
+    ]
+   },
+   "249": {
+    "join": [],
+    "space": [
+     "IDE⏎müssen",
+     "SG4⏎STS+E01",
+     "STS+E01⏎den",
+     "Wert⏎enthalten",
+     "alle⏎DE1131",
+     "eines⏎SG4"
+    ]
+   },
+   "251": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtensender)",
+     "in⏎SG2",
+     "in⏎der"
+    ]
+   },
+   "252": {
+    "join": [],
+    "space": [
+     "DE0068⏎vorhanden"
+    ]
+   },
+   "254": {
+    "join": [],
+    "space": [
+     "\"AUA\"⏎einzutragen",
+     "Code⏎\"AUA\""
+    ]
+   },
+   "267": {
+    "join": [],
+    "space": [
+     "SEQ+Z38⏎(Referenzprofildaten)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "269": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "EDI@Energy⏎Codeliste",
+     "Kap.3⏎anzugeben",
+     "OBIS-Kennzahlen⏎und",
+     "der⏎Tranche",
+     "deutschen⏎Energiemarkt"
+    ]
+   },
+   "280": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom",
+     "aus⏎Sparte"
+    ]
+   },
+   "295": {
+    "join": [],
+    "space": [
+     "LOC+Z15⏎(MaBiS-Zählpunkt)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "300": {
+    "join": [],
+    "space": [
+     "SEQ+Z15⏎(Daten",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "302": {
+    "join": [],
+    "space": [
+     "SEQ+Z08⏎(Profilschardaten)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "303": {
+    "join": [],
+    "space": [
+     "SEQ+Z21⏎(Profildaten)"
+    ]
+   },
+   "304": {
+    "join": [],
+    "space": [
+     "SEQ+Z22⏎(Daten",
+     "Summenzeitreihe)⏎vorhanden"
+    ]
+   },
+   "305": {
+    "join": [],
+    "space": [
+     "SEQ+Z24⏎(Daten",
+     "der⏎Überführungszeitreihe)",
+     "Überführungszeitreihe)⏎vorhanden"
+    ]
+   },
+   "321": {
+    "join": [],
+    "space": [
+     "DE3155⏎in",
+     "EM⏎vorhanden",
+     "der⏎Code",
+     "in⏎demselben"
+    ]
+   },
+   "322": {
+    "join": [],
+    "space": [
+     "/⏎FX",
+     "AL⏎vorhanden",
+     "DE3155⏎in",
+     "FX⏎/",
+     "der⏎Code",
+     "in⏎demselben"
+    ]
+   },
+   "329": {
+    "join": [
+     "STS+E01++A03:⏎E_0096"
+    ],
+    "space": [
+     "SG4⏎IDE+24",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "337": {
+    "join": [],
+    "space": [
+     "(Bezeichnung⏎der",
+     "SG10⏎CCI+++ZB4",
+     "Summenzeitreihe)⏎CAV+Z95/",
+     "Z96⏎vorhanden"
+    ]
+   },
+   "338": {
+    "join": [],
+    "space": [
+     "CCI+++ZB4⏎(Bezeichnung",
+     "Summenzeitreihe)⏎CAV+Z95/",
+     "Z97/⏎Z99/",
+     "ZA4/ZG7⏎vorhanden",
+     "der⏎Summenzeitreihe)"
+    ]
+   },
+   "339": {
+    "join": [],
+    "space": [
+     "CCI+++ZB4⏎(Bezeichnung",
+     "Summenzeitreihe)⏎CAV+Z97/",
+     "Z99/⏎ZA0/",
+     "ZA3/⏎ZA6/",
+     "der⏎Summenzeitreihe)"
+    ]
+   },
+   "340": {
+    "join": [],
+    "space": [
+     "CCI+++ZB4⏎(Bezeichnung",
+     "Summenzeitreihe)⏎CAV+Z95/",
+     "Z98/⏎Z99/",
+     "ZA3/⏎ZA4/",
+     "ZA6⏎vorhanden",
+     "der⏎Summenzeitreihe)"
+    ]
+   },
+   "341": {
+    "join": [],
+    "space": [
+     "CCI+++ZB4⏎(Bezeichnung",
+     "Summenzeitreihe)⏎CAV+Z96/",
+     "ZG7⏎vorhanden",
+     "der⏎Summenzeitreihe)"
+    ]
+   },
+   "342": {
+    "join": [],
+    "space": [
+     "Betrachtungszeitraum⏎vorhanden",
+     "für⏎den"
+    ]
+   },
+   "344": {
+    "join": [],
+    "space": [
+     "(Netzgangzeitreihe⏎(NGZ))",
+     "CAV+ZF1⏎(Netzgangzeitreihe",
+     "CCI+++ZB4⏎(Bezeichnung",
+     "SG8⏎das",
+     "Summenzeitreihe)⏎CAV+ZF1",
+     "der⏎Summenzeitreihe)"
+    ]
+   },
+   "347": {
+    "join": [],
+    "space": [
+     "LOC+Z16⏎(Marktlokation)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "348": {
+    "join": [],
+    "space": [
+     "LOC+Z21⏎(Tranche)"
+    ]
+   },
+   "365": {
+    "join": [
+     "A03:⏎E_0049/E_0004",
+     "STS+E01++A04:⏎E_0047/E_0014"
+    ],
+    "space": [
+     "SG4⏎IDE+24",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "370": {
+    "join": [
+     "CAV+TLS/⏎TES/BIT/GET/GAT/SOT/",
+     "TES/BIT/GET/GAT/SOT/⏎WNT/WFT/WAT"
+    ],
+    "space": []
+   },
+   "371": {
+    "join": [],
+    "space": [
+     "SEQ+Z38⏎(Referenzprofildaten)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "372": {
+    "join": [
+     "BIT/GET/GAT/SOT/WNT/⏎WFT/WAT",
+     "CAV+TES/⏎BIT/GET/GAT/SOT/WNT/"
+    ],
+    "space": []
+   },
+   "373": {
+    "join": [],
+    "space": [
+     "Marktlokation⏎vorhanden",
+     "Referenzprofil⏎an"
+    ]
+   },
+   "375": {
+    "join": [],
+    "space": [
+     "(MaBiS-Zählpunkt)⏎DE3225,",
+     "SG5⏎LOC+Z15",
+     "SG8+Z24⏎(Daten",
+     "der⏎Überführungszeitreihe)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "376": {
+    "join": [],
+    "space": [
+     "(MaBiS-Zählpunkt)⏎DE3225,",
+     "SG5⏎LOC+Z15",
+     "SG8+Z22⏎(Daten",
+     "Summenzeitreihe)⏎nicht"
+    ]
+   },
+   "377": {
+    "join": [],
+    "space": [
+     "(Überführungszeitreihentyp)⏎CAV+AUS",
+     "CCI+15++Z21⏎(Überführungszeitreihentyp)",
+     "SG10⏎CCI+15++Z21"
+    ]
+   },
+   "378": {
+    "join": [],
+    "space": [
+     "(Überführungszeitreihentyp)⏎CAV+AUS",
+     "CCI+15++Z21⏎(Überführungszeitreihentyp)",
+     "SG10⏎CCI+15++Z21"
+    ]
+   },
+   "379": {
+    "join": [
+     "EEG-⏎Überführungszeitreihen"
+    ],
+    "space": [
+     "(Überführungszeitreihentyp)⏎CAV+",
+     "AU1)⏎vorhanden",
+     "CCI+15++Z21⏎(Überführungszeitreihentyp)",
+     "SG10⏎CCI+15++Z21",
+     "Überführungszeitreihen⏎(ausgenommen"
+    ]
+   },
+   "380": {
+    "join": [],
+    "space": [
+     "(Überführungszeitreihentyp)⏎CAV+AUS/AU1",
+     "CCI+15++Z21⏎(Überführungszeitreihentyp)",
+     "SG10⏎CCI+15++Z21"
+    ]
+   },
+   "449": {
+    "join": [],
+    "space": [
+     "(Aggreg.verantw.⏎ÜNB",
+     "CCI+6++ZA9⏎CAV=ZG3",
+     "SG8⏎das",
+     "im⏎Regelbetrieb)"
+    ]
+   },
+   "454": {
+    "join": [],
+    "space": [
+     "Bilanzierungsbeginn⏎Datum",
+     "Datum⏎in",
+     "Energiemenge⏎DZÜ",
+     "als⏎das",
+     "des⏎ÜNB“,"
+    ]
+   },
+   "455": {
+    "join": [
+     "Bilanzierungsende-⏎Datum"
+    ],
+    "space": [
+     "Bilanzierungsbeginn⏎Datum",
+     "Energiemenge⏎DZÜ",
+     "als⏎das",
+     "„Datenstand⏎des"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum",
+     "wurde,⏎oder"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "DZR⏎bzw.",
+     "der⏎Betrachtungsmonat"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004",
+     "des⏎BGM"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "Vorgang⏎erforderlich",
+     "inkl.⏎Profilschar)"
+    ]
+   },
+   "505": {
+    "join": [
+     "EEG-⏎Überführungszeitreihe"
+    ],
+    "space": [
+     "Je⏎zugeordneter",
+     "ein⏎Vorgang"
+    ]
+   },
+   "511": {
+    "join": [],
+    "space": [
+     "alle⏎Bilanzierungsgebiete",
+     "in⏎denen"
+    ]
+   },
+   "514": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "darf⏎nur",
+     "eine⏎Information",
+     "im⏎DE3148",
+     "übermittelt⏎werden"
+    ]
+   },
+   "515": {
+    "join": [],
+    "space": [
+     "der⏎LieferantensummenZR"
+    ]
+   },
+   "528": {
+    "join": [],
+    "space": [
+     "Anfrage⏎zu",
+     "das⏎Datum/"
+    ]
+   },
+   "533": {
+    "join": [],
+    "space": [
+     "MP-ID⏎des"
+    ]
+   },
+   "563": {
+    "join": [],
+    "space": [
+     "der⏎LieferantensummenZR"
+    ]
+   },
+   "568": {
+    "join": [],
+    "space": [
+     "der⏎LieferantensummenZR"
+    ]
+   },
+   "594": {
+    "join": [],
+    "space": [
+     "NZR⏎anzugeben",
+     "der⏎ZPB",
+     "und⏎die"
+    ]
+   },
+   "606": {
+    "join": [],
+    "space": [
+     "NB⏎anzugeben",
+     "diesem⏎Segment",
+     "die⏎Daten"
+    ]
+   },
+   "609": {
+    "join": [],
+    "space": [
+     "Marktkommunikation⏎ausgetauschten",
+     "der⏎Marktkommunikation",
+     "der⏎Sicht",
+     "diesem⏎Segment",
+     "die⏎zwischen",
+     "im⏎Rahmen"
+    ]
+   },
+   "611": {
+    "join": [],
+    "space": [
+     "LF⏎wahrnimmt,",
+     "das⏎Unternehmen",
+     "der⏎Marktrolle",
+     "des⏎Unternehmens",
+     "die⏎Aufgaben"
+    ]
+   },
+   "614": {
+    "join": [],
+    "space": [
+     "Kennzahlen⏎übermittelt",
+     "die⏎Bilanzierung",
+     "nur⏎die"
+    ]
+   },
+   "617": {
+    "join": [],
+    "space": [
+     "Mehrere⏎Vorgänge",
+     "Wechsel⏎bilanzierungsrelevanter",
+     "bilanzierungsrelevanter⏎Stammdaten",
+     "des⏎Bilanzierungsmonats",
+     "eine⏎Marktlokation"
+    ]
+   },
+   "630": {
+    "join": [],
+    "space": [
+     "Liste⏎abgelehnt",
+     "kein⏎Vorgang"
+    ]
+   },
+   "631": {
+    "join": [
+     "Bilanzierungsgebietsclearinglis⏎te"
+    ],
+    "space": [
+     "bzw.⏎Bilanzierungsgebietsclearinglis",
+     "der⏎Lieferanten-",
+     "die⏎Listennummer"
+    ]
+   },
+   "632": {
+    "join": [
+     "Lieferanten-ausfallarbeits-⏎clearingliste"
+    ],
+    "space": [
+     "der⏎Lieferanten-ausfallarbeits-",
+     "die⏎Listennummer"
+    ]
+   },
+   "639": {
+    "join": [],
+    "space": [
+     "Wenn⏎Antwort",
+     "auf⏎Deaktivierung"
+    ]
+   },
+   "640": {
+    "join": [],
+    "space": [
+     "Wenn⏎Antwort"
+    ]
+   },
+   "641": {
+    "join": [],
+    "space": [
+     "Wenn⏎Einzelanforderung"
+    ]
+   },
+   "642": {
+    "join": [],
+    "space": [
+     "Abo⏎vorliegt"
+    ]
+   },
+   "645": {
+    "join": [],
+    "space": [
+     "LF⏎anzugeben",
+     "der⏎Bilanzkreis"
+    ]
+   },
+   "646": {
+    "join": [],
+    "space": [
+     "ANB⏎anzugeben",
+     "der⏎RD-Bilanzkreis"
+    ]
+   },
+   "647": {
+    "join": [],
+    "space": [
+     "anfNB⏎anzugeben",
+     "der⏎RD-Bilanzkreis"
+    ]
+   },
+   "655": {
+    "join": [],
+    "space": [
+     "DZÜ⏎Liste",
+     "die⏎Listennummer"
+    ]
+   },
+   "659": {
+    "join": [],
+    "space": [
+     "Tranchen⏎ist",
+     "der⏎Tranche"
+    ]
+   },
+   "660": {
+    "join": [],
+    "space": [
+     "BG⏎anzugeben",
+     "BK-Summenzeitreihe⏎Aggregationsebene",
+     "der⏎BK-Summenzeitreihe"
+    ]
+   },
+   "662": {
+    "join": [],
+    "space": [
+     "NZR⏎anzugeben",
+     "die⏎Daten"
+    ]
+   },
+   "667": {
+    "join": [],
+    "space": [
+     "Aggregationsverantwortung⏎beim",
+     "CCI+6=ZA8⏎oder",
+     "SG9⏎QTY+Z45",
+     "ZA9⏎CAV=ZG4",
+     "aber⏎inzwischen",
+     "die⏎bilanziert",
+     "eine⏎SG8",
+     "keine⏎Aggregationsverantwortung"
+    ]
+   },
+   "693": {
+    "join": [],
+    "space": [
+     "die⏎Daten"
+    ]
+   },
+   "902": {
+    "join": [],
+    "space": [
+     "Wert:⏎≥"
+    ]
+   },
+   "910": {
+    "join": [],
+    "space": [
+     "Wert:⏎<"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "937": {
+    "join": [],
+    "space": [
+     "keine⏎Nachkommastelle"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "Zeichen⏎@",
+     "die⏎Zeichen"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "dem⏎Zeichen",
+     "mit⏎dem",
+     "noch⏎Ziffern",
+     "nur⏎noch",
+     "und⏎danach"
+    ]
+   },
+   "950": {
+    "join": [],
+    "space": [
+     "Format:⏎Marktlokations-ID"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "2056": {
+    "join": [],
+    "space": [
+     "Tranche,⏎für",
+     "die⏎gemeldete",
+     "jede⏎Marktlokation"
+    ]
+   },
+   "2060": {
+    "join": [],
+    "space": [
+     "IDE+24⏎anzugeben",
+     "SG10⏎CAV+NZR",
+     "die⏎Segmentgruppe",
+     "genau⏎zwei"
+    ]
+   },
+   "2061": {
+    "join": [],
+    "space": [
+     "(Vorgang)⏎anzugeben",
+     "IDE⏎(Vorgang)",
+     "bzw.⏎Segmentgruppe",
+     "einmal⏎je",
+     "genau⏎einmal",
+     "ist⏎genau"
+    ]
+   },
+   "2071": {
+    "join": [],
+    "space": [
+     "der⏎LieferantensummenZR",
+     "je⏎SG4"
+    ]
+   },
+   "2073": {
+    "join": [],
+    "space": [
+     "der⏎BilanzkreissummenZR",
+     "je⏎SG4"
+    ]
+   },
+   "2075": {
+    "join": [],
+    "space": [
+     "EEG-EUZ⏎und",
+     "SG4⏎IDE+24",
+     "der⏎Clearingliste",
+     "der⏎Zeitreihen"
+    ]
+   },
+   "2080": {
+    "join": [],
+    "space": [
+     "(Vorgang)⏎anzugeben",
+     "IDE+24⏎(Vorgang)",
+     "SG4⏎IDE+24",
+     "Segmentgruppe⏎ist",
+     "ist⏎max.",
+     "max.⏎zweimal"
+    ]
+   },
+   "2095": {
+    "join": [],
+    "space": [
+     "LOC+Z15⏎(MaBiS-Zählpunkt)",
+     "Segmentgruppe⏎anzugeben",
+     "genau⏎einmal"
+    ]
+   },
+   "2096": {
+    "join": [],
+    "space": [
+     "SG4⏎IDE",
+     "Segmentgruppe⏎ist"
+    ]
+   },
+   "2140": {
+    "join": [],
+    "space": [
+     "der⏎LieferantensummenZR",
+     "einmal⏎je"
+    ]
+   },
+   "2182": {
+    "join": [],
+    "space": [
+     "Marktlokation)⏎anzugeben",
+     "SEQ+Z01⏎(Daten",
+     "ist⏎genau"
+    ]
+   },
+   "2207": {
+    "join": [
+     "Lieferanten-ausfall-arbeits-⏎summen-zeitreihe"
+    ],
+    "space": [
+     "der⏎Lieferanten-ausfall-arbeits-",
+     "je⏎SG4"
+    ]
+   },
+   "2225": {
+    "join": [],
+    "space": [
+     "Tranche⏎für",
+     "die⏎gemeldete",
+     "jede⏎Marktlokation"
+    ]
+   },
+   "2252": {
+    "join": [
+     "Lieferantenausfallarbeits-⏎summenzeitreihe"
+    ],
+    "space": [
+     "Tranche,⏎die",
+     "der⏎Lieferantenausfallarbeits-",
+     "jede⏎Marktlokation",
+     "summenzeitreihe⏎berücksichtigt"
+    ]
+   },
+   "2288": {
+    "join": [],
+    "space": [
+     "DZR⏎berücksichtigt",
+     "jede⏎Zeitreihe,"
+    ]
+   },
+   "2307": {
+    "join": [],
+    "space": [
+     "DE3225⏎genau",
+     "SG5⏎LOC+Z21"
+    ]
+   },
+   "2311": {
+    "join": [],
+    "space": [
+     "DE3225,⏎mindestens",
+     "SG5⏎LOC+Z21"
+    ]
+   },
+   "2344": {
+    "join": [
+     "LF-⏎SZR"
+    ],
+    "space": [
+     "Tranche,⏎die",
+     "jede⏎Marktlokation"
+    ]
+   },
+   "2351": {
+    "join": [
+     "BK-⏎SZR,"
+    ],
+    "space": [
+     "Marktlokation⏎in",
+     "Summenzeitreihe⏎aufgenommen",
+     "abgerechneten⏎Summenzeitreihe",
+     "der⏎abgerechneten"
+    ]
+   },
+   "2352": {
+    "join": [
+     "BG-⏎SZR,",
+     "aufge-⏎nommen"
+    ],
+    "space": [
+     "Marktlokation⏎in",
+     "abgerechneten⏎Summenzeitreihe",
+     "der⏎abgerechneten"
+    ]
+   }
+  }
+ }
+}
