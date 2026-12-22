@@ -308,8 +308,8 @@ class LineBreakResolver:
         condition key, the names by NAMES or SECTION_NAMES and an empty key.
         """
         self._differing_from_default: set[tuple[str, str, str]] = set()
-        self._raw_texts: dict[tuple[str, str], str] = {}
-        """The raw text of each name and section name that has a line break, by scope and running text."""
+        self._raw_texts: dict[tuple[str, str, str], str] = {}
+        """The raw text of each text that has a line break, by scope, condition key and running text."""
 
     def to_running_text(self, scope: str, condition_key: str, raw_text: str) -> str:
         """
@@ -333,17 +333,18 @@ class LineBreakResolver:
                 running_text.append(piece)
         if has_undecided_break:
             self.undecided.setdefault((scope, condition_key), {})[raw_text.strip()] = None
-        if has_line_break_in_text and kind_of(scope) != "conditions":
-            self._raw_texts[(scope, "".join(running_text))] = raw_text.strip()
+        if has_line_break_in_text:
+            self._raw_texts[(scope, condition_key, "".join(running_text))] = raw_text.strip()
         return "".join(running_text)
 
-    def raw_text_of(self, scope: str, running_text: str) -> str:
+    def raw_text_of(self, scope: str, condition_key: str, running_text: str) -> str:
         """
-        Returns the raw text of a name or a section name that ``to_running_text`` returned, with its line breaks.
-        A text that continues it then has the same line breaks, whatever their decisions are.
+        Returns the raw text of a text that ``to_running_text`` returned, with its line breaks.
+        A text that holds it as one of its parts then has the same line breaks, whatever their decisions are:
+        the name of a line break never depends on the decision for another one.
         Returns the running text itself if it has no line break.
         """
-        return self._raw_texts.get((scope, running_text), running_text)
+        return self._raw_texts.get((scope, condition_key, running_text), running_text)
 
     def mark_undecided(self, scope: str, condition_key: str, raw_text: str) -> tuple[str, list[LineBreak]]:
         """
@@ -424,6 +425,10 @@ class LineBreaksOfFormat:
         """Returns the condition as running text: each line break becomes a space or nothing."""
         return self.line_breaks.to_running_text(self.edifact_format, condition_key, raw_text)
 
+    def raw_condition_text(self, condition_key: str, running_text: str) -> str:
+        """Returns the raw text of a condition that ``to_running_text`` returned, with its line breaks."""
+        return self.line_breaks.raw_text_of(self.edifact_format, condition_key, running_text)
+
     def name_to_running_text(self, raw_text: str) -> str:
         """Returns the name of a data element, a code or a segment group as running text."""
         return self.line_breaks.to_running_text(NAMES, "", raw_text)
@@ -431,11 +436,12 @@ class LineBreaksOfFormat:
     def continue_name(self, name: str, next_line: str, joins_by_default: bool = False) -> str:
         """
         Returns a name together with the line that continues it in the next table row, as running text.
-        ``name`` is a text that ``name_to_running_text`` or this method returned.
+        ``name`` and ``next_line`` are texts that ``name_to_running_text`` or this method returned.
         ``joins_by_default`` tells whether the line break in front of the line joins if it has no decision.
         """
         line_break = JOINED_BREAK if joins_by_default else "\n"
-        return self.name_to_running_text(self.line_breaks.raw_text_of(NAMES, name) + line_break + next_line)
+        raw_name, raw_next_line = (self.line_breaks.raw_text_of(NAMES, "", text) for text in (name, next_line))
+        return self.name_to_running_text(raw_name + line_break + raw_next_line)
 
     def section_name_to_running_text(self, raw_text: str) -> str:
         """Returns the section name as running text."""
@@ -444,7 +450,9 @@ class LineBreaksOfFormat:
     def continue_section_name(self, section_name: str, next_line: str) -> str:
         """
         Returns a section name together with the line that continues it in the next table row, as running text.
-        ``section_name`` is a text that ``section_name_to_running_text`` or this method returned.
+        ``section_name`` and ``next_line`` are texts that ``section_name_to_running_text`` or this method returned.
         """
-        raw_text = self.line_breaks.raw_text_of(SECTION_NAMES, section_name)
-        return self.section_name_to_running_text(f"{raw_text}\n{next_line}")
+        raw_section_name, raw_next_line = (
+            self.line_breaks.raw_text_of(SECTION_NAMES, "", text) for text in (section_name, next_line)
+        )
+        return self.section_name_to_running_text(f"{raw_section_name}\n{raw_next_line}")

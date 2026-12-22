@@ -13,6 +13,7 @@ from docx.text.paragraph import Paragraph
 from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict
 
+from kohlrahbi.ahbtable.ahbcondtions import split_into_definitions
 from kohlrahbi.ahbtable.ahbtablerow import AhbTableRow
 from kohlrahbi.docxtablecells.bodycell import (
     INDEX_OF_CODES_AND_QUALIFIER_COLUMN,
@@ -91,7 +92,9 @@ class AhbSubTable(BaseModel):
                 # add condition texts
                 bedingung_text: str | None = None
                 if contains_condition_texts:
-                    bedingung_text = AhbSubTable.combine_condition_text(ahb_table_dataframe, bedingung_cell)
+                    bedingung_text = AhbSubTable.combine_condition_text(
+                        ahb_table_dataframe, bedingung_cell, line_breaks
+                    )
 
                 # add new row regularly
                 ahb_table_row = AhbTableRow(
@@ -236,17 +239,26 @@ class AhbSubTable(BaseModel):
             )
 
     @staticmethod
-    def combine_condition_text(ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell) -> str:
+    def combine_condition_text(
+        ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell, line_breaks: LineBreaksOfFormat | None = None
+    ) -> str:
         """
         Takes the condition text of the last row out of the dataframe and returns it together with the text of the
         Bedingung cell, which continues it after a page break.
         The returned text marks the place where the row breaks and keeps the line breaks of the cell, so that the
         line break decisions apply to it as they do for the conditions.json. The cell starts a new line: a condition
         key at its start opens a condition.
+        The last condition of the row is the one that the cell continues. With ``line_breaks`` the returned text
+        holds it with its line breaks too, so the row break has the same name as in the conditions.json.
         """
         last_valid_row = ahb_table_dataframe["Bedingung"].last_valid_index()
         text_of_last_row = cast(str, ahb_table_dataframe.at[last_valid_row, "Bedingung"])
         ahb_table_dataframe.at[last_valid_row, "Bedingung"] = ""
+        _, definitions = split_into_definitions(text_of_last_row)
+        if line_breaks is not None and definitions:
+            key, running_text = definitions[-1]
+            raw_text = line_breaks.raw_condition_text(key, running_text.strip())
+            text_of_last_row = f"{text_of_last_row.removesuffix(running_text)} {raw_text}"
         text_of_cell = "\n".join(paragraph.text for paragraph in bedingung_cell.paragraphs if paragraph.text != "")
         return f"{text_of_last_row}{ROW_BREAK}\n{text_of_cell}"
 

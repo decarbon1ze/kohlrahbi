@@ -276,6 +276,27 @@ class TestNames:
             "Messlokationsänderung vom NB"
         )
 
+    def test_the_name_of_a_line_break_does_not_depend_on_the_decisions_in_the_next_row(self) -> None:
+        """The first run of ``decide`` sees both line breaks, so its decisions leave none undecided."""
+        decisions = LineBreakDecisions(document="AHB_QUOTES_1.1.docx", sha256="abc")
+        decisions.decide(SECTION_NAMES, "", LineBreak("Leistungskurvendefinitione", "n", False), "join")
+        decisions.decide(SECTION_NAMES, "", LineBreak("Produkt", "Leistungskurvendefinitione", False), "space")
+        decisions.decide(NAMES, "", LineBreak("Messlokationsänderu", "ng", False), "join")
+        decisions.decide(NAMES, "", LineBreak("der", "Messlokationsänderu", False), "space")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "QUOTES")
+        next_row_of_section_name = line_breaks.section_name_to_running_text("Leistungskurvendefinitione\nn")
+        next_row_of_name = line_breaks.name_to_running_text("Messlokationsänderu\nng")
+        assert next_row_of_section_name == "Leistungskurvendefinitionen"
+        assert next_row_of_name == "Messlokationsänderung"
+
+        # the names of the line breaks are Produkt⏎Leistungskurvendefinitione and der⏎Messlokationsänderu,
+        # also after the joins behind them
+        assert line_breaks.continue_section_name("Produkt", next_row_of_section_name) == (
+            "Produkt Leistungskurvendefinitionen"
+        )
+        assert line_breaks.continue_name("Grund der", next_row_of_name) == "Grund der Messlokationsänderung"
+        assert line_breaks.line_breaks.count_undecided() == 0
+
     def test_decisions_file_states_names_and_section_names(self, tmp_path: Path) -> None:
         document_path = tmp_path / "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx"
         document_path.write_bytes(b"content")

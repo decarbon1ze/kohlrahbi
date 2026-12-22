@@ -118,6 +118,29 @@ def test_condition_text_that_continues_after_a_page_break_gets_the_line_break_de
     assert text_without_decisions.startswith("[493] Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus")
 
 
+def test_row_break_of_a_condition_has_the_same_name_as_in_the_conditions_json() -> None:
+    """The name of the row break does not depend on the decision for the line break in front of it."""
+    decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+    decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+    decisions.decide("IFTSTA", "155", LineBreak("Cases", "der", True), "space")
+    line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+    text_of_last_row = BedingungCell.beautify_bedingungen(
+        "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-\nCases", line_breaks
+    )
+    assert text_of_last_row == "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-Cases"
+    dataframe = pd.DataFrame({"Bedingung": [text_of_last_row]})
+    cell = docx.Document().add_table(rows=1, cols=1).cell(0, 0)
+    cell.text = "der Messlokation vorhanden"
+
+    combined_text = AhbSubTable.combine_condition_text(dataframe, cell, line_breaks)
+
+    # the name of the row break is Cases⏎der, also after the join in front of it
+    assert BedingungCell.beautify_bedingungen(combined_text, line_breaks) == (
+        "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-Cases der Messlokation vorhanden"
+    )
+    assert line_breaks.line_breaks.count_undecided() == 0
+
+
 class TestRowThatContinuesAfterAPageBreak:
     COLUMNS = ("Segment Gruppe", "Segment", "Datenelement", "Segment ID", "Codes und Qualifier", "Beschreibung")
 
