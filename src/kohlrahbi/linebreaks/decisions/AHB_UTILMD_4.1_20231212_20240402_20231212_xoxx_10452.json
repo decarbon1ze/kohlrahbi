@@ -1,7 +1,6 @@
 {
  "document": "AHB_UTILMD_4.1_20231212_20240402_20231212_xoxx_10452.docx",
  "sha256": "ab95c6b6579e292f121d6824717e515565ae20acc292c87d692fa02888eeafc2",
- "undecided": 1,
  "conditions": {
   "UTILMDS": {
    "1": {
@@ -1156,6 +1155,7 @@
    "(für⏎allgemeine",
    "/⏎Bilanzierungsgebietsclear",
    "/⏎Bilanzkreiszuordnungsliste",
+   "/⏎Deaktivierung",
    "/⏎Korrekturliste",
    "/⏎Lieferantenclearingliste",
    "/⏎Temperaturmessstelle",

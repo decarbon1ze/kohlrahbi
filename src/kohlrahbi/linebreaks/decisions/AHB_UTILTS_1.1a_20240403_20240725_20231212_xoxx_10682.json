@@ -550,9 +550,78 @@
  },
  "names": {
   "join": [
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Fertigstellungsdatum/-⏎zeit",
    "Leistungskurvendefinitio⏎n",
-   "Nachrichtenbeschreibun⏎g"
+   "Leistungskurvendefinitio⏎nen",
+   "Leistungskurvenänderun⏎gszeitpunkt",
+   "Nachrichtenbeschreibun⏎g",
+   "Netznutzungszeiten-⏎Nachricht",
+   "Schaltzeitänderungszeitp⏎unkt",
+   "Zählzeitänderungszeitpu⏎nkt"
   ],
-  "space": []
+  "space": [
+   "Ausgerollte⏎Leistungskurvendefinitio",
+   "Ausgerollte⏎Schaltzeitdefinition",
+   "Ausgerollte⏎Zählzeitdefinition",
+   "BDEW⏎(Bundesverband",
+   "Beschreibung⏎Zählzeitdefinitionstyp",
+   "Gültigkeitszeitraum⏎(Wenn",
+   "Lokation⏎an",
+   "Lokation⏎aus",
+   "Nachrichtenaussteller⏎bzw.",
+   "bei⏎atypischer",
+   "der⏎Energie-",
+   "der⏎Leistungskurvendefinitio",
+   "der⏎Leistungskurvendefinition",
+   "der⏎Schaltzeitdefinition",
+   "der⏎Zählzeitdefinition",
+   "der⏎ausgerollten",
+   "der⏎zugrundeliegenden",
+   "der⏎Übermittlung",
+   "des⏎Hochlastzeitfensters",
+   "des⏎Leistungsmaximums",
+   "des⏎Zählzeitregisters",
+   "einer⏎Nachricht",
+   "elektronisch⏎übermittelbar",
+   "ist⏎bestellbar",
+   "ist⏎nicht",
+   "nicht⏎übermittelbar",
+   "oder⏎Zeitspanne,",
+   "sonstiger⏎Zählzeitdefinitionstyp",
+   "und⏎Wasserwirtschaft",
+   "von⏎Definitionen",
+   "werden⏎nicht",
+   "werden⏎verwendet",
+   "zugrundeliegenden⏎BDEW-",
+   "zu⏎übermittelnde",
+   "zählenden⏎Registers",
+   "Übersicht⏎Leistungskurvendefinitio",
+   "Übersicht⏎Schaltzeitdefinitionen",
+   "Übersicht⏎Zählzeitdefinitionen",
+   "übermittelnde⏎ausgerollte"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Leistungskurvenänderungsz⏎eitpunkt",
+   "Schaltzeitänderungszeitpun⏎kt"
+  ],
+  "space": [
+   "ausgerollten⏎Leistungskurvendefinition",
+   "ausgerollten⏎Schaltzeitdefinition",
+   "ausgerollten⏎Zählzeitdefinition",
+   "bei⏎atypischer",
+   "der⏎Leistungskurvendefinition",
+   "der⏎Lokation",
+   "der⏎Schaltzeitdefinition",
+   "der⏎Zählzeitdefinition",
+   "der⏎ausgerollten",
+   "des⏎Leistungsmaximums",
+   "eine⏎Zählzeitdefinition",
+   "von⏎Definitionen"
+  ]
  }
 }
