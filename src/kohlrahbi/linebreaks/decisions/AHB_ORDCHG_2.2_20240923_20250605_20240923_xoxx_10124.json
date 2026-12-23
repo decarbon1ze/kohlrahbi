@@ -3293,5 +3293,21 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "E_025⏎7",
+   "E_048⏎8",
+   "E_100⏎1",
+   "Kommunikationseinrichtun⏎g",
+   "Leistungskurvendefinitione⏎n",
+   "Nachrichtenbeschreibun⏎g",
+   "ORDCH⏎G",
+   "ORDER⏎S",
+   "ORDRS⏎P",
+   "QUOTE⏎S",
+   "REQOT⏎E"
+  ],
+  "space": []
  }
 }

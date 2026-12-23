@@ -1379,5 +1379,18 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "Einspeisevergütungsinter⏎vall",
+   "Kommunikationseinrichtun⏎g",
+   "Lieferantenrahmenvertra⏎g",
+   "Nachrichtenbeschreibun⏎g",
+   "Netznutzungsabrechnun⏎g",
+   "Netznutzungsabrechnun⏎gs-",
+   "Transaktionsgrundergänz⏎ung",
+   "Zuordnungsermächtigun⏎g"
+  ],
+  "space": []
  }
 }

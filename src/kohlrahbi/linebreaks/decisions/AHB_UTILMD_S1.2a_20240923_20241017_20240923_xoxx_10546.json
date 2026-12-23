@@ -5444,5 +5444,28 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "Aggregationsverantwort⏎ung",
+   "Dreipunktaufhängun⏎g",
+   "Einspeisevergütungsinter⏎vall",
+   "Kommunikationseinrichtun⏎g",
+   "Leistungskurvendefinitio⏎n",
+   "Lieferantenrahmenvertra⏎g",
+   "Messstellenbetreibe⏎r",
+   "Nachrichtenbeschreibun⏎g",
+   "Netznutzungsabrechnun⏎g",
+   "Netznutzungsabrechnun⏎gs-",
+   "Produktidentifikatio⏎n",
+   "Schwachlastfähigkei⏎t",
+   "Transaktionsgrundergänz⏎ung",
+   "Verbrauchseinrichtungen⏎\"",
+   "Zuordnungsermächtigun⏎g",
+   "Änderungsmeldunge⏎n"
+  ],
+  "space": [
+   "in⏎%"
+  ]
  }
 }

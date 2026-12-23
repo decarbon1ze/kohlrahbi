@@ -1680,5 +1680,16 @@
     ]
    }
   }
+ },
+ "names": {
+  "join": [
+   "Abrechnungszeitrau⏎m",
+   "Leistungsempfänger⏎s",
+   "Meldeinformatione⏎n",
+   "Nachrichtenbeschreibun⏎g",
+   "Netzentgeltreduzier⏎ung",
+   "REMAD⏎V"
+  ],
+  "space": []
  }
 }
