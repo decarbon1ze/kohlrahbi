@@ -11,6 +11,12 @@ document by its SHA-256. kohlrahbi applies the decisions of the file and uses a 
 decision, so its output never depends on a model. A model only proposes decisions for the breaks that have
 none (``kohlrahbi linebreaks decide``); a person reviews the changed file before it is committed.
 
+A decision is "join" or "space". Most "space" decisions agree with the default: such a decision records that
+the line break was checked and that the default is right. An undecided line break is another case: it has no
+entry in the file, so nobody checked it. Its default can be wrong. A line break is undecided if no run asked
+for it (e.g. a newer kohlrahbi finds it in the same document), if the run was stopped, or if its answer was
+rejected.
+
 A decision for a condition holds for the condition with this key in this EDIFACT format. A decision for a name
 (the columns "Codes und Qualifier" and "Beschreibung") or for a section name (the free text of the column
 "EDIFACT Struktur") holds for the whole document: the same break occurs in many tables, with the same answer.
@@ -96,6 +102,8 @@ class LineBreak:
         """
         The decision for a break that no decisions file covers: a space.
         Only a row break after a hyphen joins, e.g. "Messprodukt-" and "Position-Codes".
+        The default is a guess and not a checked decision. A break whose default was checked and found right
+        has a "space" (or "join") decision in the file.
         """
         if self.is_row_break and self.left.endswith("-"):
             return "join"
@@ -146,6 +154,7 @@ class LineBreakDecisions(BaseModel):
     """
     The number of line breaks of the document that had no decision when a run wrote the file, e.g. because the
     run was stopped or an answer did not fit its text. A file with undecided line breaks is incomplete.
+    Undecided does not mean that the default was confirmed: a confirmed default is a decision of the file.
     """
     conditions: dict[str, dict[str, DecidedLineBreaks]] = Field(default_factory=dict)
     """The decisions for the condition texts, by EDIFACT format and condition key."""
@@ -462,7 +471,10 @@ class LineBreakResolver:
         return self.decisions.save(decisions_path)
 
     def count_undecided(self, kind: Kind | None = None) -> int:
-        """Returns the number of distinct line breaks without a decision, in the texts of one kind or in all texts."""
+        """
+        Returns the number of distinct line breaks without a decision, in the texts of one kind or in all texts.
+        Nobody checked these line breaks. A line break whose default was confirmed has a decision and does not count.
+        """
         return sum(1 for scope, _, _ in self._undecided_line_breaks() if kind in (None, kind_of(scope)))
 
     def count_differing_from_default(self, kind: Kind | None = None) -> int:
