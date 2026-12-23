@@ -21,13 +21,13 @@
   16,Nachrichtenkopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   17,Nachrichtenkopfsegment,,UNH,0054,,04B,,Ausgabe 2004 - B,X,
   18,Nachrichtenkopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  19,Nachrichtenkopfsegment,,UNH,0057,,2.4c,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  19,Nachrichtenkopfsegment,,UNH,0057,,2.4c,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   20,Beginn der Nachricht,,BGM,,,,,,Muss,
   21,Beginn der Nachricht,,BGM,1001,,7,,Prozessdatenbericht,X,
   22,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   23,Beginn der Nachricht,,BGM,1225,,9,,Original,X,
   24,Nachrichtendatum,,DTM,,,,,,Muss,
-  25,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  25,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   26,Nachrichtendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   27,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
@@ -52,7 +52,7 @@
   39,Prüfidentifikator,SG1,RFF,1154,,13002,,Messw. Zählerstand (Gas),X,
   40,MP-ID Absender,SG2,,,,,,,Muss,
   41,MP-ID Absender,SG2,NAD,,,,,,Muss,
-  42,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  42,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   43,MP-ID Absender,SG2,NAD,3039,,,,"Beteiligter, Identifikation",X [118],[118] Nur MP-ID aus Sparte Gas
   44,MP-ID Absender,SG2,NAD,3055,,9,,GS1,X,
   45,MP-ID Absender,SG2,NAD,3055,,332,,"DE, DVGW Service & Consult GmbH",X,
@@ -144,7 +144,7 @@
   99,Ablesedatum,SG10,DTM,,,,,,Soll [12] ∧ [93] ∧ [128],"[12] Wenn nicht SG9 PIA+5+7-0?:52.0.22/7-0?:54.0.16/7-0?:54.0.20/7-0?:54.0.22
   [93] Wenn SG10 QTY DE6063 mit Wert 220 vorhanden
   [128] Wenn es sich um eine Ablesung handelt, welche keine Ablesung aufgrund der Änderung an der Messtechnik oder deren Konfiguration ist (z.B. Kundenablesung)."
-  100,Ablesedatum,SG10,DTM,2005,,9,,Bearbeitungs-/ Verarbeitungsdatum/- zeit,X,
+  100,Ablesedatum,SG10,DTM,2005,,9,,Bearbeitungs-/Verarbeitungsdatum/-zeit,X,
   101,Ablesedatum,SG10,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X ([931] [111] ∧ [495]) ⊻ ([134] ∧ [135]) ,"[111] Wenn SG10 DTM+9 DE2379 in demselben Segment mit Wert 303 vorhanden
   [134] Wenn SG10 DTM+9 DE2379 in demselben Segment mit Wert 102 vorhanden
   [135] Der Wert an der Stelle CCYYMMDD muss ≤ dem Wert an der Stelle CCYYMMDD im DE2380 des DTM+137 sein
@@ -160,7 +160,7 @@
   107,Nutzungszeitpunkt,SG10,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   108,Ausführungs- / Änderungszeitpunkt,SG10,DTM,,,,,,Soll [12] ∧ [129],"[12] Wenn nicht SG9 PIA+5+7-0?:52.0.22/7-0?:54.0.16/7-0?:54.0.20/7-0?:54.0.22
   [129] Wenn es sich um eine Ablesung aufgrund der Änderung an der Messtechnik oder deren Konfiguration handelt (z.B. Gerätewechsel)."
-  109,Ausführungs- / Änderungszeitpunkt,SG10,DTM,2005,,60,,Konstruktionsänderungs datum,X,
+  109,Ausführungs- / Änderungszeitpunkt,SG10,DTM,2005,,60,,Konstruktionsänderungsdatum,X,
   110,Ausführungs- / Änderungszeitpunkt,SG10,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [495],"[495] Der Zeitpunkt muss ≤ dem Wert im DE2380 des DTM+137 sein
   [931] Format: ZZZ = +00"
   111,Ausführungs- / Änderungszeitpunkt,SG10,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
@@ -176,19 +176,19 @@
   118,Plausibilisierungshinweis,SG10,STS,9013,,Z87,,Plausibel wg. Kundenhinweis,X [4P0..1] ⊻ [5P0..1] ⊻ [6P0..1] ,
   119,Plausibilisierungshinweis,SG10,STS,9013,,ZC3,,Austausch des Ersatzwertes,X [5P0..1] ,
   120,Plausibilisierungshinweis,SG10,STS,9013,,ZR5,,Rechenwert,X [4P0..1] ⊻ [5P0..1] ⊻ [6P0..1] ,
-  121,Ersatzwertbildungsverfahre n,SG10,STS,,,,,,Muss [92] ⊻ [94],"[92] Wenn SG10 QTY DE6063 mit Wert 67 vorhanden
+  121,Ersatzwertbildungsverfahren,SG10,STS,,,,,,Muss [92] ⊻ [94],"[92] Wenn SG10 QTY DE6063 mit Wert 67 vorhanden
   [94] Wenn SG10 QTY DE6063 mit Wert 201 vorhanden"
-  122,Ersatzwertbildungsverfahre n,SG10,STS,9015,,Z32,,Ersatzwertbildungsverfa hren,X,
-  123,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z89,,Vergleichsmessung (nicht geeicht),X [4P0..1] ⊻ [6P0..1],
-  124,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z90,,Messwertnachbildung aus geeichten Werten,X [4P0..1] ⊻ [6P0..1],
-  125,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z91,,Messwertnachbildung aus nicht geeichten Werten,X [4P0..1] ⊻ [6P0..1],
-  126,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z92,,Interpolation,X [4P0..1] ⊻ [6P0..1],
-  127,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z93,,Haltewert,X [4P0..1] ⊻ [6P0..1],
-  128,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z94,,Bilanzierung Netzabschnitt,X [4P0..1] ⊻ [6P0..1],
-  129,Ersatzwertbildungsverfahre n,SG10,STS,9013,,Z95,,Historische Messwerte,X [4P0..1] ⊻ [6P0..1],
-  130,Ersatzwertbildungsverfahre n,SG10,STS,9013,,ZQ8,,Aufteilung,X [4P0..1] ⊻ [6P0..1],
-  131,Ersatzwertbildungsverfahre n,SG10,STS,9013,,ZQ9,,Verwendung von Werten des Störmengenzählwerks,X [4P0..1] ⊻ [6P0..1],
-  132,Ersatzwertbildungsverfahre n,SG10,STS,9013,,ZR0,,Umgangs- und Korrekturmengen,X [4P0..1] ⊻ [6P0..1],
+  122,Ersatzwertbildungsverfahren,SG10,STS,9015,,Z32,,Ersatzwertbildungsverfahren,X,
+  123,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z89,,Vergleichsmessung (nicht geeicht),X [4P0..1] ⊻ [6P0..1],
+  124,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z90,,Messwertnachbildung aus geeichten Werten,X [4P0..1] ⊻ [6P0..1],
+  125,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z91,,Messwertnachbildung aus nicht geeichten Werten,X [4P0..1] ⊻ [6P0..1],
+  126,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z92,,Interpolation,X [4P0..1] ⊻ [6P0..1],
+  127,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z93,,Haltewert,X [4P0..1] ⊻ [6P0..1],
+  128,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z94,,Bilanzierung Netzabschnitt,X [4P0..1] ⊻ [6P0..1],
+  129,Ersatzwertbildungsverfahren,SG10,STS,9013,,Z95,,Historische Messwerte,X [4P0..1] ⊻ [6P0..1],
+  130,Ersatzwertbildungsverfahren,SG10,STS,9013,,ZQ8,,Aufteilung,X [4P0..1] ⊻ [6P0..1],
+  131,Ersatzwertbildungsverfahren,SG10,STS,9013,,ZQ9,,Verwendung von Werten des Störmengenzählwerks,X [4P0..1] ⊻ [6P0..1],
+  132,Ersatzwertbildungsverfahren,SG10,STS,9013,,ZR0,,Umgangs- und Korrekturmengen,X [4P0..1] ⊻ [6P0..1],
   133,Korrekturgrund,SG10,STS,,,,,,Soll [127] ∧ [559],"[127] wenn ein Korrekturgrund anzugeben ist
   [559] Hinweis: Ein Korrekturgrund ist anzugeben, wenn: 1. ein bereits an den MP übermittelter vorläufiger Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 2. ein bereits an den MP übermittelter Ersatzwert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 3. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 4. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen wahren Wert ersetzt wird."
   134,Korrekturgrund,SG10,STS,9015,,Z34,,Korrekturgrund,X,
@@ -261,12 +261,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,10A,,Ausgabe 2010 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,Z29,,Abrechnung des Messstellenbetriebs vom MSB an den LF,X,
   9,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -277,12 +277,12 @@
   18,Beginn zum (nächstmöglichen Termin),,DTM,,00006,,,,Soll [26] ∧ [28] ∧ [29],"[26] Wenn DTM+203 nicht vorhanden
   [28] Wenn RFF+AAV vorhanden
   [29] Wenn DTM+469 in Anfrage (REQOTE) vorhanden war"
-  19,Beginn zum (nächstmöglichen Termin),,DTM,2005,00006,469,,"Startdatum oder - zeitpunkt, frühestes/r",X,
+  19,Beginn zum (nächstmöglichen Termin),,DTM,2005,00006,469,,"Startdatum oder -zeitpunkt, frühestes/r",X,
   20,Beginn zum (nächstmöglichen Termin),,DTM,2380,00006,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB1],
   21,Beginn zum (nächstmöglichen Termin),,DTM,2379,00006,303,,CCYYMMDDHHMMZZZ,X,
-  22,Produkt-/ Leistungsbeschreibung,,IMD,,00009,,,,Muss,
-  23,Produkt-/ Leistungsbeschreibung,,IMD,7081,00009,Z33,,Angebot auf Basis Preisblatt,X,
-  24,Produkt-/ Leistungsbeschreibung,,IMD,7081,,Z34,,Individuelles Angebot,X,
+  22,Produkt-/Leistungsbeschreibung,,IMD,,00009,,,,Muss,
+  23,Produkt-/Leistungsbeschreibung,,IMD,7081,00009,Z33,,Angebot auf Basis Preisblatt,X,
+  24,Produkt-/Leistungsbeschreibung,,IMD,7081,,Z34,,Individuelles Angebot,X,
   25,Nachrichtennummer der Anfrage,SG1,,,,,,,Soll [17],[17] Wenn das Angebot per REQOTE angefragt wurde
   26,Nachrichtennummer der Anfrage,SG1,RFF,,00011,,,,Muss,
   27,Nachrichtennummer der Anfrage,SG1,RFF,1153,00011,AAV,,Nummer der Anfrage,X,
@@ -390,12 +390,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,09B,,Ausgabe 2009 - B,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,Z11,,Weiterverpflichtung zum Betrieb der Messlokation,X,
   9,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -460,12 +460,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,10A,,Ausgabe 2010 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,Z10,,Geräteübernahme,X,
   9,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -473,9 +473,9 @@
   15,Ausführungsdatum,,DTM,2005,00004,203,,Ausführungsdatum/-zeit,X,
   16,Ausführungsdatum,,DTM,2380,00004,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB3],
   17,Ausführungsdatum,,DTM,2379,00004,303,,CCYYMMDDHHMMZZZ,X,
-  18,Produkt-/ Leistungsbeschreibung,,IMD,,00008,,,,Muss,
-  19,Produkt-/ Leistungsbeschreibung,,IMD,7081,00008,Z07,,Kauf,X,
-  20,Produkt-/ Leistungsbeschreibung,,IMD,7081,,Z08,,Nutzungsüberlassung,X,
+  18,Produkt-/Leistungsbeschreibung,,IMD,,00008,,,,Muss,
+  19,Produkt-/Leistungsbeschreibung,,IMD,7081,00008,Z07,,Kauf,X,
+  20,Produkt-/Leistungsbeschreibung,,IMD,7081,,Z08,,Nutzungsüberlassung,X,
   21,Referenz Nachrichtennummer,SG1,,,,,,,Muss,
   22,Referenz Nachrichtennummer,SG1,RFF,,00009,,,,Muss,
   23,Referenz Nachrichtennummer,SG1,RFF,1153,00009,ON,,Auftragsnummer (Einkauf),X,
@@ -491,7 +491,7 @@
   [493] Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas"
   33,MP-ID Absender,SG3,,,,,,,Muss,
   34,MP-ID Absender,SG3,NAD,,00015,,,,Muss,
-  35,MP-ID Absender,SG3,NAD,3035,00015,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  35,MP-ID Absender,SG3,NAD,3035,00015,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   36,MP-ID Absender,SG3,NAD,3039,00015,,,MP-ID,X,
   37,MP-ID Absender,SG3,NAD,3055,00015,9,,GS1,X,
   38,MP-ID Absender,SG3,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -531,12 +531,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,,18A,,Ausgabe 2018 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,,2.0e,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,,2.0e,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,,Z03,,MaBiS Meldung(en),X,
   9,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   10,Dokumentendatum,,DTM,,,,,,Muss,
-  11,Dokumentendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Dokumentendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Dokumentendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt
   [931] Format: ZZZ = +00"
   13,Dokumentendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
@@ -609,22 +609,22 @@
   ,Segmentname,Segmentgruppe,Segment,Datenelement,Segment ID,Code,Qualifier,Beschreibung,Bedingungsausdruck,Bedingung
   0,Nachrichten-Kopfsegment,,UNH,,,,,,Muss,
   1,Nachrichten-Kopfsegment,,UNH,0062,,,,Nachrichten-Referenznummer,X,
-  2,Nachrichten-Kopfsegment,,UNH,0065,,UTILTS,,Netznutzungszeiten- Nachricht,X,
+  2,Nachrichten-Kopfsegment,,UNH,0065,,UTILTS,,Netznutzungszeiten-Nachricht,X,
   3,Nachrichten-Kopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,,18A,,Ausgabe 2018 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,,1.1c,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,,1.1c,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,,Z60,,Übersicht Zählzeitdefinitionen,X,
   9,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931][494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   14,MP-ID Absender,SG2,,,,,,,Muss,
   15,MP-ID Absender,SG2,NAD,,,,,,Muss,
-  16,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  16,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   17,MP-ID Absender,SG2,NAD,3039,,,,MP-ID,X [1],[1] Nur MP-ID aus Sparte Strom
   18,MP-ID Absender,SG2,NAD,3055,,9,,GS1,X,
   19,MP-ID Absender,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -657,7 +657,7 @@
   [931] Format: ZZZ = +00"
   44,Gültig ab,SG5,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   45,Versionsangabe,SG5,DTM,,,,,,Muss,
-  46,Versionsangabe,SG5,DTM,2005,,293,,Fertigstellungsdatum/- zeit,X,
+  46,Versionsangabe,SG5,DTM,2005,,293,,Fertigstellungsdatum/-zeit,X,
   47,Versionsangabe,SG5,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
   48,Versionsangabe,SG5,DTM,2379,,304,,CCYYMMDDHHMMSSZZZ,X,
   49,Status der Nutzung von Definitionen,SG5,STS,,,,,,Muss,
@@ -737,16 +737,16 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,,20B,,Ausgabe 2020 - B,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,,2.0c,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,x,
+  6,Nachrichten-Kopfsegment,,UNH,0057,,2.0c,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,x,
   7,Beginn der Nachricht,,BGM,,,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,,Z04,,Ausgleichsenergiepreis,X,
   9,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   10,Betrachtungszeitintervall,,DTM,,,,,,Muss,
-  11,Betrachtungszeitintervall,,DTM,2005,,492,,"Bilanzierungsdatum, - zeit, -periode",X,
+  11,Betrachtungszeitintervall,,DTM,2005,,492,,"Bilanzierungsdatum, -zeit, -periode",X,
   12,Betrachtungszeitintervall,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X,
   13,Betrachtungszeitintervall,,DTM,2379,,610,,CCYYMM,X,
   14,Nachrichtendatum,,DTM,,,,,,Muss,
-  15,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  15,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   16,Nachrichtendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt
   [931] Format: ZZZ = +00"
   17,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
@@ -762,7 +762,7 @@
   27,Empfänger-ID,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
   28,Sender-ID,SG2,,,,,,,Muss,
   29,Sender-ID,SG2,NAD,,,,,,Muss,
-  30,Sender-ID,SG2,NAD,3035,,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  30,Sender-ID,SG2,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   31,Sender-ID,SG2,NAD,3039,,,,"Beteiligter, Identifikation",X [19],[19] Nur MP-ID aus Sparte Strom
   32,Sender-ID,SG2,NAD,3055,,9,,GS1,X,
   33,Sender-ID,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -789,9 +789,9 @@
   50,Währungsangaben,SG6,CUX,6347,,2,,Referenzwährung,X,
   51,Währungsangaben,SG6,CUX,6345,,EUR,,Euro,X,
   52,Währungsangaben,SG6,CUX,6343,,8,,Währung der Preisliste,X,
-  53,Produktgruppen- Information,SG17,,,,,,,Muss,[9] Wenn BGM DE1373 =11 nicht vorhanden
-  54,Produktgruppen- Information,SG17,PGI,,,,,,Muss,
-  55,Produktgruppen- Information,SG17,PGI,5379,,9,,keine Gruppe genutzt,X,
+  53,Produktgruppen-Information,SG17,,,,,,,Muss,[9] Wenn BGM DE1373 =11 nicht vorhanden
+  54,Produktgruppen-Information,SG17,PGI,,,,,,Muss,
+  55,Produktgruppen-Information,SG17,PGI,5379,,9,,keine Gruppe genutzt,X,
   56,Positionsdaten,SG36,,,,,,,Muss,
   57,Positionsdaten,SG36,LIN,,,,,,Muss,
   58,Positionsdaten,SG36,LIN,1082,,,,Positionsnummer,X [911],"[911] Format: Mögliche Werte: 1 bis n, je Nachricht oder Segmentgruppe bei 1 beginnend und fortlaufend aufsteigend"
@@ -831,45 +831,45 @@
   '''
   ,Segmentname,Segmentgruppe,Segment,Datenelement,Segment ID,Code,Qualifier,Beschreibung,Bedingungsausdruck,Bedingung
   0,Nachrichtenanfang,,UNH,,,,,,Muss,
-  1,Nachrichtenanfang,,UNH,0062,,,,Nachrichten- Referenznummer,X,
+  1,Nachrichtenanfang,,UNH,0062,,,,Nachrichten-Referenznummer,X,
   2,Nachrichtenanfang,,UNH,0065,,INVOIC,,Rechnung,X,
   3,Nachrichtenanfang,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichtenanfang,,UNH,0054,,06A,,Ausgabe 2006 - A,X,
   5,Nachrichtenanfang,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichtenanfang,,UNH,0057,,2.8c,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschrei bung,X,
+  6,Nachrichtenanfang,,UNH,0057,,2.8c,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Rechnungsnummer,,BGM,,,,,,Muss,
   8,Rechnungsnummer,,BGM,1001,,380,,Handelsrechnung,X,
   9,Rechnungsnummer,,BGM,1004,,,,Dokumentennummer,X,
   10,Rechnungsnummer,,BGM,1225,,7,,Duplikat,X,
   11,Rechnungsnummer,,BGM,1225,,9,,Original,X,
   12,Nachrichtendatum,,DTM,,,,,,Muss,
-  13,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/- zeit,X,
+  13,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   14,Nachrichtendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
-  15,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
-  16,Bearbeitungs-/ Verarbeitungsdatum,,DTM,,,,,,Muss,
-  17,Bearbeitungs-/ Verarbeitungsdatum,,DTM,2005,,9,,Bearbeitungs-/ Verarbeitungsdatum /-zeit,X,
-  18,Bearbeitungs-/ Verarbeitungsdatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
-  19,Bearbeitungs-/ Verarbeitungsdatum,,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  15,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
+  16,Bearbeitungs-/Verarbeitungsdatum,,DTM,,,,,,Muss,
+  17,Bearbeitungs-/Verarbeitungsdatum,,DTM,2005,,9,,Bearbeitungs-/Verarbeitungsdatum/-zeit,X,
+  18,Bearbeitungs-/Verarbeitungsdatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
+  19,Bearbeitungs-/Verarbeitungsdatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   20,vorläufiger Abrechnungszeitraum Beginn,,DTM,,,,,,Muss,
   21,vorläufiger Abrechnungszeitraum Beginn,,DTM,2005,,Z42,,vorläufiger Abrechnungszeitraum Beginn,X,
   22,vorläufiger Abrechnungszeitraum Beginn,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB3],
-  23,vorläufiger Abrechnungszeitraum Beginn,,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  23,vorläufiger Abrechnungszeitraum Beginn,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   24,vorläufiger Abrechnungszeitraum Ende,,DTM,,,,,,Muss,
   25,vorläufiger Abrechnungszeitraum Ende,,DTM,2005,,Z43,,vorläufiger Abrechnungszeitraum Ende,X,
   26,vorläufiger Abrechnungszeitraum Ende,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB3],
-  27,vorläufiger Abrechnungszeitraum Ende,,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  27,vorläufiger Abrechnungszeitraum Ende,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   28,Rechnungstyp,,IMD,,,,,,Muss,
   29,Rechnungstyp,,IMD,7081,,ABS,,Abschlagsrechnung,X,
   30,Meldeinformationen,,FTX,,,,,,Soll [4],[4] Wenn Steuerschuldnerschaft des Leistungsempfängers vorliegt
   31,Meldeinformationen,,FTX,4451,,REG,,Meldeinformationen,X,
-  32,Meldeinformationen,,FTX,4441,,RCH,,Reverse Charge gemäß §13b UStG / Steuerschuldnerscha ft des Leistungsempfängers,X,
+  32,Meldeinformationen,,FTX,4441,,RCH,,Reverse Charge gemäß §13b UStG / Steuerschuldnerschaft des Leistungsempfängers,X,
   33,Prüfidentifikator,SG1,,,,,,,Muss,
   34,Prüfidentifikator,SG1,RFF,,,,,,Muss,
   35,Prüfidentifikator,SG1,RFF,1153,,Z13,,Prüfidentifikator,X,
   36,Prüfidentifikator,SG1,RFF,1154,,31001,,Abschlagsrechnung,X,
   37,Name und Anschrift des Nachrichtensenders,SG2,,,,,,,Muss,
   38,Name und Anschrift des Nachrichtensenders,SG2,NAD,,,,,,Muss,
-  39,Name und Anschrift des Nachrichtensenders,SG2,NAD,3035,,MS,,Dokumenten-/ Nachrichtenausstell er bzw. -absender,X,
+  39,Name und Anschrift des Nachrichtensenders,SG2,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   40,Name und Anschrift des Nachrichtensenders,SG2,NAD,3039,,,,MP-ID,X,[45] Nur MP-ID aus Sparte Strom
   41,Name und Anschrift des Nachrichtensenders,SG2,NAD,3055,,9,,GS1,X,
   42,Name und Anschrift des Nachrichtensenders,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -883,27 +883,27 @@
   50,Name und Anschrift des Nachrichtensenders,SG2,NAD,3207,,,,"Ländername, Code",X,
   51,"Steuernummer, Umsatzsteuernummer",SG3,,,,,,,Muss,
   52,"Steuernummer, Umsatzsteuernummer",SG3,RFF,,,,,,Muss,
-  53,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,VA,,Umsatzsteuernumm er,X,
+  53,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,VA,,Umsatzsteuernummer,X,
   54,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,FC,,Steuernummer,X [6],[6] Wenn NAD+MR DE3207 = „DE“
   55,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1154,,,,"Referenz, Identifikation",X,
   56,Ansprechpartner,SG5,,,,,,,Kann,
   57,Ansprechpartner,SG5,CTA,,,,,,Muss,
   58,Ansprechpartner,SG5,CTA,3139,,IC,,Informationskontakt,X,
   59,Ansprechpartner,SG5,CTA,3412,,,,Kontakt,X,
-  60,Kommunikationsverbindu ng,SG5,COM,,,,,,Muss,
-  61,Kommunikationsverbindu ng,SG5,COM,3148,,,,"Kommunikationsadresse, Identifikation",X (([939] [74]) ∨ ([940][75])) ∧ [524],"[74] wenn im DE3155 in demselben COM der Code EM vorhanden ist
+  60,Kommunikationsverbindung,SG5,COM,,,,,,Muss,
+  61,Kommunikationsverbindung,SG5,COM,3148,,,,"Kommunikationsadresse, Identifikation",X (([939] [74]) ∨ ([940][75])) ∧ [524],"[74] wenn im DE3155 in demselben COM der Code EM vorhanden ist
   [75] wenn im DE3155 in demselben COM der Code TE / FX / AJ / AL vorhanden ist
   [524] Hinweis: Es darf nur eine Information im DE3148 übermittelt werden
   [939] Format: Die Zeichenkette muss die Zeichen @ und . enthalten
   [940] Format: Die Zeichenkette muss mit dem Zeichen + beginnen und danach dürfen nur noch Ziffern folgen"
-  62,Kommunikationsverbindu ng,SG5,COM,3155,,EM,,Elektronische Post,X [1P0..1],
-  63,Kommunikationsverbindu ng,SG5,COM,3155,,FX,,Telefax,X [1P0..1],
-  64,Kommunikationsverbindu ng,SG5,COM,3155,,TE,,Telefon,X [1P0..1],
-  65,Kommunikationsverbindu ng,SG5,COM,3155,,AJ,,weiteres Telefon,X [1P0..1],
-  66,Kommunikationsverbindu ng,SG5,COM,3155,,AL,,Handy,X [1P0..1],
+  62,Kommunikationsverbindung,SG5,COM,3155,,EM,,Elektronische Post,X [1P0..1],
+  63,Kommunikationsverbindung,SG5,COM,3155,,FX,,Telefax,X [1P0..1],
+  64,Kommunikationsverbindung,SG5,COM,3155,,TE,,Telefon,X [1P0..1],
+  65,Kommunikationsverbindung,SG5,COM,3155,,AJ,,weiteres Telefon,X [1P0..1],
+  66,Kommunikationsverbindung,SG5,COM,3155,,AL,,Handy,X [1P0..1],
   67,Name und Anschrift des Nachrichtenempfängers,SG2,,,,,,,Muss,
   68,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,,,,,,Muss,
-  69,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,3035,,MR,,Nachrichtenempfän ger,X,
+  69,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,3035,,MR,,Nachrichtenempfänger,X,
   70,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,3039,,,,MP-ID,X,[45] Nur MP-ID aus Sparte Strom
   71,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,3055,,9,,GS1,X,
   72,Name und Anschrift des Nachrichtenempfängers,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -918,7 +918,7 @@
   81,"Steuernummer, Umsatzsteuernummer",SG3,,,,,,,Muss [5] Soll [4],"[4] Wenn Steuerschuldnerschaft des Leistungsempfängers vorliegt
   [5] Wenn NAD+MR DE3207 <> „DE“"
   82,"Steuernummer, Umsatzsteuernummer",SG3,RFF,,,,,,Muss,
-  83,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,VA,,Umsatzsteuernumm er,X,
+  83,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,VA,,Umsatzsteuernummer,X,
   84,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1153,,FC,,Steuernummer,X [6],[6] Wenn NAD+MR DE3207 = „DE“
   85,"Steuernummer, Umsatzsteuernummer",SG3,RFF,1154,,,,"Referenz, Identifikation",X,
   86,Adresse der Leistungserbringung,SG2,,,,,,,Muss,
@@ -956,7 +956,7 @@
   [25] Wert darf maximal 10 WT nach Wert aus DTM+137 DE2380 liegen
   [492] Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Strom
   [493] Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas"
-  108,Fälligkeitsdatum,SG8,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  108,Fälligkeitsdatum,SG8,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   109,Positionsdaten,SG26,,,,,,,Muss,
   110,Positionsdaten,SG26,LIN,,,,,,Muss,
   111,Positionsdaten,SG26,LIN,1082,,,,Positionsnummer,X [911],"[911] Format: Mögliche Werte: 1 bis n, je Nachricht oder Segmentgruppe bei 1 beginnend und fortlaufend aufsteigend"
@@ -977,11 +977,11 @@
   118,Positionsbezogener Abrechnungszeitraum Beginn,SG26,DTM,,,,,,Muss,[9] Wenn SG26 DTM+203 nicht vorhanden
   119,Positionsbezogener Abrechnungszeitraum Beginn,SG26,DTM,2005,,155,,"Rechnungsperiode, Beginndatum",X,
   120,Positionsbezogener Abrechnungszeitraum Beginn,SG26,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB3],
-  121,Positionsbezogener Abrechnungszeitraum Beginn,SG26,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  121,Positionsbezogener Abrechnungszeitraum Beginn,SG26,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   122,Positionsbezogener Abrechnungszeitraum Ende,SG26,DTM,,,,,,Muss,[9] Wenn SG26 DTM+203 nicht vorhanden
   123,Positionsbezogener Abrechnungszeitraum Ende,SG26,DTM,2005,,156,,"Rechnungsperiode, Endedatum",X,
   124,Positionsbezogener Abrechnungszeitraum Ende,SG26,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [UB3],
-  125,Positionsbezogener Abrechnungszeitraum Ende,SG26,DTM,2379,,303,,CCYYMMDDHHMMZ ZZ,X,
+  125,Positionsbezogener Abrechnungszeitraum Ende,SG26,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   126,Positionsnettobetrag,SG27,,,,,,,Muss,
   127,Positionsnettobetrag,SG27,MOA,,,,,,Muss,
   128,Positionsnettobetrag,SG27,MOA,5025,,203,,Positionsbetrag (ohne USt.),X,
@@ -999,9 +999,9 @@
   [930] Format: max. 2 Nachkommastellen"
   139,Umsatzsteuer der Position,SG34,TAX,5305,,S,,Einheitssatz (Standard),X,
   140,Umsatzsteuer der Position,SG34,TAX,5305,,O,,nicht steuerbar,X,
-  141,Umsatzsteuer der Position,SG34,TAX,5305,,AE,,Reverse Charge / Steuerschuldnerscha ft des Leistungsempfängers,X,
-  142,Abschnitts- Kontrollsegment,,UNS,,,,,,Muss,
-  143,Abschnitts- Kontrollsegment,,UNS,0081,,S,,Trennung von Positions- und Summenteil,X,
+  141,Umsatzsteuer der Position,SG34,TAX,5305,,AE,,Reverse Charge / Steuerschuldnerschaft des Leistungsempfängers,X,
+  142,Abschnitts-Kontrollsegment,,UNS,,,,,,Muss,
+  143,Abschnitts-Kontrollsegment,,UNS,0081,,S,,Trennung von Positions- und Summenteil,X,
   144,Rechnungsbetrag,SG50,,,,,,,Muss,
   145,Rechnungsbetrag,SG50,MOA,,,,,,Muss,
   146,Rechnungsbetrag,SG50,MOA,5025,,77,,Rechnungsbetrag,X,
@@ -1018,16 +1018,16 @@
   [930] Format: max. 2 Nachkommastellen"
   157,Umsatzsteuer der Rechnung,SG52,TAX,5305,,S,,Einheitssatz (Standard),X,
   158,Umsatzsteuer der Rechnung,SG52,TAX,5305,,O,,nicht steuerbar,X,
-  159,Umsatzsteuer der Rechnung,SG52,TAX,5305,,AE,,Reverse Charge / Steuerschuldnerscha ft des Leistungsempfängers,X,
+  159,Umsatzsteuer der Rechnung,SG52,TAX,5305,,AE,,Reverse Charge / Steuerschuldnerschaft des Leistungsempfängers,X,
   160,Besteuerungsgrundlage (steuersatzbezogen),SG52,MOA,,,,,,Muss,
-  161,Besteuerungsgrundlage (steuersatzbezogen),SG52,MOA,5025,,125,,Besteuerungsgrundl age,X,
+  161,Besteuerungsgrundlage (steuersatzbezogen),SG52,MOA,5025,,125,,Besteuerungsgrundlage,X,
   162,Besteuerungsgrundlage (steuersatzbezogen),SG52,MOA,5004,,,,Geldbetrag,X [930],[930] Format: max. 2 Nachkommastellen
   163,Steuerbetrag (steuersatzbezogen),SG52,MOA,,,,,,Muss,
-  164,Steuerbetrag (steuersatzbezogen),SG52,MOA,5025,,161,,Steuer-/ Gebühren-/ Abgabebetrag,X,
+  164,Steuerbetrag (steuersatzbezogen),SG52,MOA,5025,,161,,Steuer-/Gebühren-/Abgabebetrag,X,
   165,Steuerbetrag (steuersatzbezogen),SG52,MOA,5004,,,,Geldbetrag,X [930],[930] Format: max. 2 Nachkommastellen
   166,Nachrichtenende,,UNT,,,,,,Muss,
   167,Nachrichtenende,,UNT,0074,,,,Anzahl der Segmente in einer Nachricht,X,
-  168,Nachrichtenende,,UNT,0062,,,,Nachrichten- Referenznummer,X,
+  168,Nachrichtenende,,UNT,0062,,,,Nachrichten-Referenznummer,X,
   
   '''
 # ---
@@ -1040,12 +1040,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,,05A,,Ausgabe 2005 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,,2.9c,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,,2.9c,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,,239,,Abgelehnte Forderung (Nicht-Zahlungsavis),X,
   9,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   10,Dokumentendatum,,DTM,,,,,,Muss,
-  11,Dokumentendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Dokumentendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Dokumentendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
   13,Dokumentendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   14,Prüfidentifikator,,RFF,,,,,,Muss,
@@ -1053,7 +1053,7 @@
   16,Prüfidentifikator,,RFF,1154,,33004,,Abweisung Position,X,
   17,MP-ID Absender,SG1,,,,,,,Muss,
   18,MP-ID Absender,SG1,NAD,,,,,,Muss,
-  19,MP-ID Absender,SG1,NAD,3035,,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  19,MP-ID Absender,SG1,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   20,MP-ID Absender,SG1,NAD,3039,,,,MP-ID,X [45],[45] Nur MP-ID aus Sparte Strom
   21,MP-ID Absender,SG1,NAD,3055,,9,,GS1,X,
   22,MP-ID Absender,SG1,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -1083,13 +1083,13 @@
   42,Währungsangaben,SG4,CUX,6347,,2,,Referenzwährung,X,
   43,Währungsangaben,SG4,CUX,6345,,EUR,,Euro,X,
   44,Währungsangaben,SG4,CUX,6343,,11,,Zahlungswährung,X,
-  45,Dokument-/Nachrichten- Einzelheiten,SG5,,,,,,,Muss,
-  46,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,,,,,,Muss,
-  47,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,1001,,380,,Handelsrechnung,X,
-  48,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,1001,,389,,"Selbst ausgestellte Rechnung (engl.: ""Self- billed invoice"")",X,
-  49,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,1001,,457,,Storno einer Belastung.,X,
-  50,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,1001,,Z25,,Storno für selbst ausgestellte Rechnung (Gutschrift im Gutschriftsverfahren),X,
-  51,Dokument-/Nachrichten- Einzelheiten,SG5,DOC,1004,,,,Dokumentennummer,X [511],[511] Hinweis: BGM DE1004 aus der abgelehnten INVOIC-Nachricht
+  45,Dokument-/Nachrichten-Einzelheiten,SG5,,,,,,,Muss,
+  46,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,,,,,,Muss,
+  47,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,1001,,380,,Handelsrechnung,X,
+  48,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,1001,,389,,"Selbst ausgestellte Rechnung (engl.: ""Self-billed invoice"")",X,
+  49,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,1001,,457,,Storno einer Belastung.,X,
+  50,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,1001,,Z25,,Storno für selbst ausgestellte Rechnung (Gutschrift im Gutschriftsverfahren),X,
+  51,Dokument-/Nachrichten-Einzelheiten,SG5,DOC,1004,,,,Dokumentennummer,X [511],[511] Hinweis: BGM DE1004 aus der abgelehnten INVOIC-Nachricht
   52,Geforderter Rechnungsbetrag,SG5,MOA,,,,,,Muss,
   53,Geforderter Rechnungsbetrag,SG5,MOA,5025,,9,,Fälliger Betrag (inkl. USt.),X,
   54,Geforderter Rechnungsbetrag,SG5,MOA,5004,,,,Geldbetrag,X [930] [501],"[501] Hinweis: An dieser Stelle ist der Betrag aus SG50 MOA+9 der zugrundeliegenden INVOIC zu übernehmen.
@@ -1098,7 +1098,7 @@
   56,Überweisungsbetrag,SG5,MOA,5025,,12,,Überweisungsbetrag,X,
   57,Überweisungsbetrag,SG5,MOA,5004,,,,Geldbetrag,X [926],[926] Format: Möglicher Wert: 0
   58,Rechnungsdatum,SG5,DTM,,,,,,Muss,
-  59,Rechnungsdatum,SG5,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  59,Rechnungsdatum,SG5,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   60,Rechnungsdatum,SG5,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931],[931] Format: ZZZ = +00
   61,Rechnungsdatum,SG5,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   62,Referenz auf COMDIS,SG5,RFF,,,,,,Muss [98] ⊻ [99],"[42] Wenn in SG7 AJT DE1082 = E_0407/E_0568/E_0521/E_0517/E_0266
@@ -1106,10 +1106,10 @@
   [99] Wenn in SG12 AJT DE1082 = E_0568"
   63,Referenz auf COMDIS,SG5,RFF,1153,,ACW,,Referenznummer einer vorangegangenen Nachricht,X,
   64,Referenz auf COMDIS,SG5,RFF,1154,,,,"Referenz, Identifikation",X [512],[512] Hinweis: BGM DE1004 aus der abgelehnten COMDIS-Nachricht
-  65,Identifikation der Zeile/ Position im Dokument,SG10,,,,,,,Muss [525],"[525] Hinweis: Diese SG10 ist so oft zu wiederholen, bis alle Fehler der Positionsebene genannt sind."
-  66,Identifikation der Zeile/ Position im Dokument,SG10,DLI,,,,,,Muss,
-  67,Identifikation der Zeile/ Position im Dokument,SG10,DLI,1073,,1,,Enthalten in Dokument/Nachricht,X,
-  68,Identifikation der Zeile/ Position im Dokument,SG10,DLI,1082,,,,Positionsnummer,X [526],"[526] Hinweis: Wert aus DE1082 der SG26 in der sich der nachfolgende Fehler in der INVOIC befindet, die in diesem SG5 DOC DE1004 genannt ist."
+  65,Identifikation der Zeile/Position im Dokument,SG10,,,,,,,Muss [525],"[525] Hinweis: Diese SG10 ist so oft zu wiederholen, bis alle Fehler der Positionsebene genannt sind."
+  66,Identifikation der Zeile/Position im Dokument,SG10,DLI,,,,,,Muss,
+  67,Identifikation der Zeile/Position im Dokument,SG10,DLI,1073,,1,,Enthalten in Dokument/Nachricht,X,
+  68,Identifikation der Zeile/Position im Dokument,SG10,DLI,1082,,,,Positionsnummer,X [526],"[526] Hinweis: Wert aus DE1082 der SG26 in der sich der nachfolgende Fehler in der INVOIC befindet, die in diesem SG5 DOC DE1004 genannt ist."
   69,Abweichungsgrund auf Positionsebene,SG12,,,,,,,Muss [533] ⊻  [534],"[533] Hinweis: Wenn in dieser SG12 AJT DE4465 = AA1/AA6/AA7/AB8/AD6, ist diese SG12 so oft mit AJT DE4465 = Code zu wiederholen, bis alle Rechnungsnummern im RFF-Segment dieser SG12 genannt sind.
   [534] Hinweis: Wenn in dieser SG12 AJT DE4465 = A34/A39/AA2/AB2, ist diese SG12 ist so oft mit AJT DE4465 = Code zu wiederholen, bis alle Nummern der Reklamationen im RFF-Segment dieser SG12 genannt sind."
   70,Abweichungsgrund auf Positionsebene,SG12,AJT,,,,,,Muss,
@@ -1204,12 +1204,12 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,10A,,Ausgabe 2010 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.3,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,311,,Aufforderung zur Angebotsabgabe (Anfrage),X,
   9,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -1273,13 +1273,13 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,20B,,Ausgabe 2020 - B,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.0d,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.0d,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,10,,Partnerstammdaten,X,
   9,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   10,Beginn der Nachricht,,BGM,1373,00002,11,,Dokument nicht verfügbar,S [9],[9] Wenn die Kommunikationsdaten vom Absender nicht mehr aktiv sind.
   11,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  12,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  12,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   13,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931][494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   14,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -1289,7 +1289,7 @@
   18,Prüfidentifikator,SG1,RFF,1154,00004,37000,,Übermittlung Kommunikationsdaten des LF,X,
   19,Versionsnummer,SG1,,,,,,,Muss,
   20,Versionsnummer,SG1,RFF,,00005,,,,Muss,
-  21,Versionsnummer,SG1,RFF,1153,00005,AGK,,Anwendungsreferenznu mmer,X,
+  21,Versionsnummer,SG1,RFF,1153,00005,AGK,,Anwendungsreferenznummer,X,
   22,Versionsnummer,SG1,RFF,1056,00005,,,Versionsnummer,X [908][505],"[505] Wenn eine Vorgängerversion (RFF+ACW) angegeben ist, so muss der Wert in diesem DE1056 mindestens um 1 höher sein, als der Wert aus DE1056 der Vorgängerversion (RFF+ACW).
   [908] Format: Mögliche Werte: 1 bis n"
   23,Gültig Ab,SG1,DTM,,00006,,,,Soll [4],[4] Wenn Vorgängerversion vorhanden
@@ -1302,7 +1302,7 @@
   30,Vorgängerversion,SG1,RFF,1056,00007,,,Versionsnummer,X [908],[908] Format: Mögliche Werte: 1 bis n
   31,MP-ID Absender,SG2,,,,,,,Muss,
   32,MP-ID Absender,SG2,NAD,,00008,,,,Muss,
-  33,MP-ID Absender,SG2,NAD,3035,00008,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  33,MP-ID Absender,SG2,NAD,3035,00008,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   34,MP-ID Absender,SG2,NAD,3039,00008,,,MP-ID,X [1],[1] Nur MP-ID aus Sparte Strom
   35,MP-ID Absender,SG2,NAD,3055,00008,9,,GS1,X,
   36,MP-ID Absender,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -1548,18 +1548,18 @@
   222,Kommunikationsverbindung,SG7,COM,3155,00041,EM,,Elektronische Post,X [1P1..1],
   223,Kommunikationsverbindung,SG7,COM,3155,,TE,,Telefon,X [1P1..1],
   224,Kommunikationsverbindung,SG7,COM,3155,,FX,,Telefax,X [1P0..1],
-  225,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,,,,,,,Muss [10] ∧ [17],"[10] Wenn BGM DE1373 = 11 (Dokument nicht verfügbar) nicht vorhanden
+  225,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,,,,,,,Muss [10] ∧ [17],"[10] Wenn BGM DE1373 = 11 (Dokument nicht verfügbar) nicht vorhanden
   [17] Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle LF/NB/MSB
   [20] Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle LF/MSB/ÜNB"
-  226,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,,00042,,,,Muss,
-  227,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3035,00042,Z18,,Ansprechpartner MMMA-Prozesse,X,
-  228,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3036,00042,,,Name,X [500],[500] Hinweis: Es kann der Firmenname eines Dienstleisters oder die identische Firmenbezeichnung aus SG4 NAD+SU / DDM / DEB / Z31 / Z34 / Z35 / Z36 eingetragen werden.
-  229,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3045,00042,Z02,,Struktur der Firmenbezeichnung,X,
-  230,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3042,00042,,,Straße und Hausnummer oder Postfach,X,
-  231,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3164,00042,,,Ort,X,
-  232,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3251,00042,,,Postleitzahl,M [2] S [3],"[2] Wenn der Code im DE3207 in der ""EDI@Energy Codeliste der europäischen Ländercodes"" in der Spalte ""PLZ vorhanden"" ein ""X"" enthält
+  226,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,,00042,,,,Muss,
+  227,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3035,00042,Z18,,Ansprechpartner MMMA-Prozesse,X,
+  228,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3036,00042,,,Name,X [500],[500] Hinweis: Es kann der Firmenname eines Dienstleisters oder die identische Firmenbezeichnung aus SG4 NAD+SU / DDM / DEB / Z31 / Z34 / Z35 / Z36 eingetragen werden.
+  229,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3045,00042,Z02,,Struktur der Firmenbezeichnung,X,
+  230,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3042,00042,,,Straße und Hausnummer oder Postfach,X,
+  231,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3164,00042,,,Ort,X,
+  232,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3251,00042,,,Postleitzahl,M [2] S [3],"[2] Wenn der Code im DE3207 in der ""EDI@Energy Codeliste der europäischen Ländercodes"" in der Spalte ""PLZ vorhanden"" ein ""X"" enthält
   [3] wenn vorhanden"
-  233,Name und Anschrift Ansprechpartner MMMA- Prozesse,SG4,NAD,3207,00042,,,"Ländername, Code",X,
+  233,Name und Anschrift Ansprechpartner MMMA-Prozesse,SG4,NAD,3207,00042,,,"Ländername, Code",X,
   234,Ansprechpartner,SG7,,,,,,,Muss,
   235,Ansprechpartner,SG7,CTA,,00043,,,,Muss,
   236,Ansprechpartner,SG7,CTA,3139,00043,IC,,Informationskontakt,X,
@@ -1660,14 +1660,14 @@
   3,Nachrichten-Kopfsegment,,UNH,0052,00001,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00001,20B,,Ausgabe 2020 - B,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00001,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.1,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00001,1.1,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,X,
   7,Beginn der Nachricht,,BGM,,00002,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00002,Z51,,Sperrung,X,
   9,Beginn der Nachricht,,BGM,1001,,Z52,,Entsperrung,X,
   10,Beginn der Nachricht,,BGM,1004,00002,,,Dokumentennummer,X,
   11,Beginn der Nachricht,,BGM,1225,00002,1,,Aufhebung/Stornierung,X,
   12,Nachrichtendatum,,DTM,,00003,,,,Muss,
-  13,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  13,Nachrichtendatum,,DTM,2005,00003,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   14,Nachrichtendatum,,DTM,2380,00003,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt.
   [931] Format: ZZZ = +00"
   15,Nachrichtendatum,,DTM,2379,00003,303,,CCYYMMDDHHMMZZZ,X,
@@ -1681,10 +1681,10 @@
   20,Prüfidentifikator,SG1,,,,,,,Muss,
   21,Prüfidentifikator,SG1,RFF,,00006,,,,Muss,
   22,Prüfidentifikator,SG1,RFF,1153,00006,Z13,,Prüfidentifikator,X,
-  23,Prüfidentifikator,SG1,RFF,1154,00006,39000,,Stornierung Sperr-/ Entsperrauftrag,X,
+  23,Prüfidentifikator,SG1,RFF,1154,00006,39000,,Stornierung Sperr-/Entsperrauftrag,X,
   24,MP-ID Absender,SG3,,,,,,,Muss,
   25,MP-ID Absender,SG3,NAD,,00007,,,,Muss,
-  26,MP-ID Absender,SG3,NAD,3035,00007,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  26,MP-ID Absender,SG3,NAD,3035,00007,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   27,MP-ID Absender,SG3,NAD,3039,00007,,,MP-ID,X,
   28,MP-ID Absender,SG3,NAD,3055,00007,9,,GS1,X,
   29,MP-ID Absender,SG3,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -1720,22 +1720,22 @@
   ,Segmentname,Segmentgruppe,Segment,Datenelement,Segment ID,Code,Qualifier,Beschreibung,Bedingungsausdruck,Bedingung
   0,Nachrichten-Kopfsegment,,UNH,,,,,,Muss,
   1,Nachrichten-Kopfsegment,,UNH,0062,,,,Nachrichten-Referenznummer,X,
-  2,Nachrichten-Kopfsegment,,UNH,0065,,UTILMD,,Netzanschluss- Stammdaten,X,
+  2,Nachrichten-Kopfsegment,,UNH,0065,,UTILMD,,Netzanschluss-Stammdaten,X,
   3,Nachrichten-Kopfsegment,,UNH,0052,,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,,11A,,Ausgabe 2011 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,,G1.0a,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,,G1.0a,X,
   7,Beginn der Nachricht,,BGM,,,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,,E01,,Anmeldungen,X,
   9,Beginn der Nachricht,,BGM,1004,,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,,303,,CCYYMMDDHHMMZZZ,X,
   14,MP-ID Absender,SG2,,,,,,,Muss,
   15,MP-ID Absender,SG2,NAD,,,,,,Muss,
-  16,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  16,MP-ID Absender,SG2,NAD,3035,,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   17,MP-ID Absender,SG2,NAD,3039,,,,MP-ID,X,
   18,MP-ID Absender,SG2,NAD,3055,,9,,GS1,X,
   19,MP-ID Absender,SG2,NAD,3055,,332,,"DE, DVGW Service & Consult GmbH",X,
@@ -1774,10 +1774,10 @@
   52,Transaktionsgrund,SG4,STS,9013,,E02,,Einzug in Neuanlage,X,
   53,Transaktionsgrund,SG4,STS,9013,,E03,,Wechsel,X,
   54,Transaktionsgrund,SG4,STS,9013,,ZD2,,Lieferbeginn und Abmeldung aus der Ersatzversorgung,X,
-  55,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,,,,,,Soll [37],[37] Wenn Anmeldung/Änderung befristet
-  56,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9015,,Z17,,Transaktionsgrundergänzung für befristete Anmeldung,X,
-  57,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E01,,Ein-/Auszug (Umzug),X,
-  58,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E03,,Wechsel,X,
+  55,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,,,,,,Soll [37],[37] Wenn Anmeldung/Änderung befristet
+  56,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9015,,Z17,,Transaktionsgrundergänzung für befristete Anmeldung,X,
+  57,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E01,,Ein-/Auszug (Umzug),X,
+  58,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E03,,Wechsel,X,
   59,Bemerkung (Feld für allgemeine Hinweise),SG4,FTX,,,,,,Kann,[48] Wenn in dieser SG4 das STS+E01++E14 (Status der Antwort: Ablehnung Sonstiges) vorhanden
   60,Bemerkung (Feld für allgemeine Hinweise),SG4,FTX,4451,,ACB,,Zusätzliche Informationen (für allgemeine Hinweise),X,
   61,Bemerkung (Feld für allgemeine Hinweise),SG4,FTX,4440,,,,Text für allgemeine Information,X,
@@ -1847,8 +1847,8 @@
   108,Fallgruppenzuordnung,SG10,CCI,,,,,,Muss,
   109,Fallgruppenzuordnung,SG10,CCI,7037,,Z17,,Fallgruppenzuordnung nach GABi Gas,X,
   110,Fallgruppenzuordnung,SG10,CCI,1131,,GABi-,,Nominierungsersatzverfa,X,
-  111,Fallgruppenzuordnung,SG10,CCI,1131,,GABi- RLMmT,,RLM-Kunde in Tagesregime - Exit,X,
-  112,Fallgruppenzuordnung,SG10,CCI,1131,,GABi- RLMoT,,RLM-Kunde im Stundenregime - Exit,X,
+  111,Fallgruppenzuordnung,SG10,CCI,1131,,GABi-RLMmT,,RLM-Kunde in Tagesregime - Exit,X,
+  112,Fallgruppenzuordnung,SG10,CCI,1131,,GABi-RLMoT,,RLM-Kunde im Stundenregime - Exit,X,
   113,Netznutzung,SG10,,,,,,,Muss,
   114,Netznutzung,SG10,CCI,,,,,,Muss,
   115,Netznutzung,SG10,CCI,7037,,Z88,,Netznutzung,X,
@@ -1969,22 +1969,22 @@
   ,Segmentname,Segmentgruppe,Segment,Datenelement,Segment ID,Code,Qualifier,Beschreibung,Bedingungsausdruck,Bedingung
   0,Nachrichten-Kopfsegment,,UNH,,00003,,,,Muss,
   1,Nachrichten-Kopfsegment,,UNH,0062,00003,,,Nachrichten-Referenznummer,X,
-  2,Nachrichten-Kopfsegment,,UNH,0065,00003,UTILMD,,Netzanschluss- Stammdaten,X,
+  2,Nachrichten-Kopfsegment,,UNH,0065,00003,UTILMD,,Netzanschluss-Stammdaten,X,
   3,Nachrichten-Kopfsegment,,UNH,0052,00003,D,,Entwurfs-Version,X,
   4,Nachrichten-Kopfsegment,,UNH,0054,00003,11A,,Ausgabe 2011 - A,X,
   5,Nachrichten-Kopfsegment,,UNH,0051,00003,UN,,UN/CEFACT,X,
-  6,Nachrichten-Kopfsegment,,UNH,0057,00003,Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschreibung,,S1.1a,X,
+  6,Nachrichten-Kopfsegment,,UNH,0057,00003,Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung,,S1.1a,X,
   7,Beginn der Nachricht,,BGM,,00004,,,,Muss,
   8,Beginn der Nachricht,,BGM,1001,00004,E01,,Anmeldungen,X,
   9,Beginn der Nachricht,,BGM,1004,00004,,,Dokumentennummer,X,
   10,Nachrichtendatum,,DTM,,00005,,,,Muss,
-  11,Nachrichtendatum,,DTM,2005,00005,137,,Dokumenten-/ Nachrichtendatum/-zeit,X,
+  11,Nachrichtendatum,,DTM,2005,00005,137,,Dokumenten-/Nachrichtendatum/-zeit,X,
   12,Nachrichtendatum,,DTM,2380,00005,,,"Datum oder Uhrzeit oder Zeitspanne, Wert",X [931] [494],"[494] Das hier genannte Datum muss der Zeitpunkt sein, zu dem das Dokument erstellt wurde, oder ein Zeitpunkt, der davor liegt
   [931] Format: ZZZ = +00"
   13,Nachrichtendatum,,DTM,2379,00005,303,,CCYYMMDDHHMMZZZ,X,
   14,MP-ID Absender,SG2,,,,,,,Muss,
   15,MP-ID Absender,SG2,NAD,,00008,,,,Muss,
-  16,MP-ID Absender,SG2,NAD,3035,00008,MS,,Dokumenten-/ Nachrichtenaussteller bzw. -absender,X,
+  16,MP-ID Absender,SG2,NAD,3035,00008,MS,,Dokumenten-/Nachrichtenaussteller bzw. -absender,X,
   17,MP-ID Absender,SG2,NAD,3039,00008,,,MP-ID,X,
   18,MP-ID Absender,SG2,NAD,3055,00008,9,,GS1,X,
   19,MP-ID Absender,SG2,NAD,3055,,293,,"DE, BDEW (Bundesverband der Energie- und Wasserwirtschaft e.V.)",X,
@@ -2027,10 +2027,10 @@
   52,Transaktionsgrund,SG4,STS,9013,,E02,,Einzug in Neuanlage,X,
   53,Transaktionsgrund,SG4,STS,9013,,E03,,Wechsel,X,
   54,Transaktionsgrund,SG4,STS,9013,,ZD2,,Lieferbeginn und Abmeldung aus der Ersatzversorgung,X,
-  55,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,,00038,,,,Soll [37],[37] Wenn Anmeldung/Änderung befristet
-  56,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9015,00038,Z17,,Transaktionsgrundergänzung für befristete Anmeldung,X,
-  57,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9013,00038,E01,,Ein-/Auszug (Umzug),X,
-  58,Transaktionsgrundergänzun g für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E03,,Wechsel,X,
+  55,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,,00038,,,,Soll [37],[37] Wenn Anmeldung/Änderung befristet
+  56,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9015,00038,Z17,,Transaktionsgrundergänzung für befristete Anmeldung,X,
+  57,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9013,00038,E01,,Ein-/Auszug (Umzug),X,
+  58,Transaktionsgrundergänzung für Lieferende bei befristeter Anmeldung,SG4,STS,9013,,E03,,Wechsel,X,
   59,Status der Antwort,SG4,STS,,00039,,,,Muss [249],[249] Innerhalb eines SG4 IDE müssen alle DE1131 der SG4 STS+E01 den identischen Wert enthalten
   60,Status der Antwort,SG4,STS,9015,00039,E01,,Status der Antwort,X,
   61,Status der Antwort,SG4,STS,9013,00039,,,Code des Prüfschritts,X [359],"[359] Es sind nur Antwortcodes aus dem Cluster Ablehnung erlaubt
@@ -2058,7 +2058,7 @@
   78,Prüfidentifikator,SG6,RFF,1154,,55003,,GPKE / Ablehnung Anmeldung,X,
   79,Referenz Vorgangsnummer (aus Anfragenachricht),SG6,,,,,,,Muss,
   80,Referenz Vorgangsnummer (aus Anfragenachricht),SG6,RFF,,00058,,,,Muss,
-  81,Referenz Vorgangsnummer (aus Anfragenachricht),SG6,RFF,1153,00058,TN,,Transaktions- Referenznummer,X,
+  81,Referenz Vorgangsnummer (aus Anfragenachricht),SG6,RFF,1153,00058,TN,,Transaktions-Referenznummer,X,
   82,Referenz Vorgangsnummer (aus Anfragenachricht),SG6,RFF,1154,00058,,,Vorgangsnummer,X,
   83,Daten der Marktlokation,SG8,,,,,,,Muss [2061] ∧ [25],"[25] Wenn SG5 LOC+Z16 (Marktlokation) vorhanden
   [2061] Segment bzw. Segmentgruppe ist genau einmal je SG4 IDE (Vorgang) anzugeben"
