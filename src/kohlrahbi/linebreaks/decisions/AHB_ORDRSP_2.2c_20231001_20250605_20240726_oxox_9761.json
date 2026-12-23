@@ -1,0 +1,232 @@
+{
+ "document": "AHB_ORDRSP_2.2c_20231001_20250605_20240726_oxox_9761.docx",
+ "sha256": "e20f660e413d5f2427ffc1e20b7eff06fe0417f647e4fdbae707aaee823cea0d",
+ "conditions": {
+  "ORDERS": {
+   "1": {
+    "join": [],
+    "space": [
+     "IMD+Z03⏎vorhanden"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎mit"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎mit"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "IMD+Z01⏎vorhanden"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "IMD+Z02⏎vorhanden"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "in⏎SG2",
+     "mit⏎Rolle",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "61": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Zeitpunkt⏎sein,",
+     "das⏎Dokument",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum",
+     "hier⏎genannte",
+     "wurde,⏎oder"
+    ]
+   },
+   "500": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Zählpunkt"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Zählpunkt",
+     "Zählpunkt⏎der"
+    ]
+   },
+   "517": {
+    "join": [
+     "LF-⏎AASZR"
+    ],
+    "space": []
+   },
+   "525": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004"
+    ]
+   },
+   "527": {
+    "join": [],
+    "space": [
+     "Zählpunkt⏎der"
+    ]
+   },
+   "903": {
+    "join": [],
+    "space": [
+     "Format:⏎Möglicher",
+     "Möglicher⏎Wert:"
+    ]
+   },
+   "931": {
+    "join": [],
+    "space": [
+     "=⏎+00"
+    ]
+   },
+   "951": {
+    "join": [
+     "Zählpunktbezeichnu⏎ng"
+    ],
+    "space": [
+     "Format:⏎Zählpunktbezeichnu",
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "2050": {
+    "join": [],
+    "space": [
+     "Nachricht⏎ist",
+     "SG29⏎genau",
+     "einmal⏎anzugeben",
+     "genau⏎einmal",
+     "ist⏎die"
+    ]
+   }
+  },
+  "ORDRSP": {
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "wurde,⏎oder"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "Anwendungsreferenznum⏎mer",
+   "Ausführungsdatum⏎/-zeit",
+   "BDEW-⏎Nachrichtenbeschr",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Bilanzierungsgebiet/⏎Regelzone",
+   "Bilanzierungsgebietsclear⏎ingliste",
+   "Bilanzierungsgebie⏎t",
+   "Bilanzkreiszuordnu⏎ngsliste",
+   "CCYYMMDDHHM⏎MZZZ",
+   "Dokumenten-/⏎Nachrichtenausstel",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Gültigkeitszeitspan⏎ne",
+   "Informationskonta⏎kt",
+   "Lieferantenausfallarbeitscle⏎aringliste",
+   "Lieferantenclearin⏎gliste",
+   "Nachrichten-⏎Referenznummer",
+   "Nachrichtenausstel⏎ler",
+   "Nachrichtenbeschreibun⏎g",
+   "Nachrichtenbeschr⏎eibung",
+   "Nachrichtendatum⏎/-zeit",
+   "Nachrichtenempfä⏎nger",
+   "ORDER⏎S",
+   "ORDRS⏎P",
+   "Profil/⏎Profilschar",
+   "Profile/⏎Profilscharen",
+   "Standardeinspeise⏎profil",
+   "tagesparameterab⏎hängiges"
+  ],
+  "space": [
+   "(Bundesverband⏎der",
+   "Ab-/Bestellung⏎der",
+   "Aggregationsebene⏎RZ",
+   "Anforderung⏎Bilanzierungsgebietsclear",
+   "Anforderung⏎Bilanzkreiszuordnu",
+   "Anforderung⏎Clearingliste",
+   "Anforderung⏎Lieferantenausfallarbeitscle",
+   "Anforderung⏎Lieferantenclearin",
+   "Anforderung⏎normierter",
+   "BDEW⏎(Bundesverband",
+   "BK-SZR⏎auf",
+   "Einzelzeitreihe⏎Ausfallarbeit",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Positions-⏎und",
+   "Rahmen⏎der",
+   "Verarbeitung,⏎Beginndatum/-zeit",
+   "Verarbeitung,⏎Endedatum/-zeit",
+   "Versionsnummer⏎der",
+   "Wasserwirtschaft⏎e.V.)",
+   "bzw.⏎-absender",
+   "bzw.⏎Profilscharen",
+   "der⏎Bilanzkreisabrechnung",
+   "der⏎Energie-",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "eine⏎Zeitreihe",
+   "hängiges⏎Einspeiseprofil",
+   "in⏎einer",
+   "normierter⏎Profile/",
+   "oder⏎Zeitspanne,",
+   "und⏎Summenteil",
+   "und⏎Wasserwirtschaft",
+   "von⏎Positions-",
+   "vorangegangenen⏎Nachricht",
+   "zugrundeliegenden⏎BDEW-"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Abschnitts-⏎Kontrollsegment",
+   "Bilanzierungsgebiet/⏎Regelzone",
+   "Kommunikationsverbindu⏎ng",
+   "Nachrichten-⏎Endesegment",
+   "Redispatch-⏎Maßnahme"
+  ],
+  "space": [
+   "Referenz⏎Nachrichtennummer",
+   "bzw.⏎Profilscharen",
+   "der⏎Summenzeitreihe",
+   "einer⏎Anpassung/Änderung",
+   "für⏎Wertanfrage",
+   "von⏎normierten"
+  ]
+ }
+}

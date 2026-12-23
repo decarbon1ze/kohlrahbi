@@ -5,10 +5,13 @@ This module contains all tests regarding the AhbSubTable class
 from pathlib import Path
 
 import docx
+import pandas as pd
 import pytest
 from docx.table import Table
 
 from kohlrahbi.ahbtable.ahbsubtable import AhbSubTable
+from kohlrahbi.docxtablecells import BedingungCell
+from kohlrahbi.linebreaks import NAMES, LineBreak, LineBreakDecisions, LineBreakResolver, LineBreaksOfFormat
 from kohlrahbi.read_functions import get_ahb_table, get_all_paragraphs_and_tables
 from kohlrahbi.unfoldedahb import UnfoldedAhb
 
@@ -92,3 +95,85 @@ class TestAhbSubTable:
         assert any(
             line for line in flat_ahb.lines if line.segment_id == segment_id and line.segment_code == segment_code
         )
+
+
+def test_condition_text_that_continues_after_a_page_break_gets_the_line_break_decisions() -> None:
+    dataframe = pd.DataFrame(
+        {"Bedingung": ["[931] Format: ZZZ = +00", "[493] Wenn MP-ID in NAD+MR (Nachrichtenempfäng"]}
+    )
+    cell = docx.Document().add_table(rows=1, cols=1).cell(0, 0)
+    cell.text = "er) aus Sparte\nGas\n\n[492] Wenn MP-ID in NAD+MR aus Sparte Strom"
+    decisions = LineBreakDecisions(document="AHB_INVOIC_1.0a.docx", sha256="abc")
+    decisions.decide("INVOIC", "493", LineBreak("(Nachrichtenempfäng", "er)", True), "join")
+    line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "INVOIC")
+
+    combined_text = AhbSubTable.combine_condition_text(dataframe, cell)
+
+    assert list(dataframe["Bedingung"]) == ["[931] Format: ZZZ = +00", ""]
+    assert BedingungCell.beautify_bedingungen(combined_text, line_breaks) == (
+        "[493] Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas\n[492] Wenn MP-ID in NAD+MR aus Sparte Strom"
+    )
+    # without a decision the row break gets its default, a space
+    text_without_decisions = BedingungCell.beautify_bedingungen(combined_text)
+    assert text_without_decisions.startswith("[493] Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus")
+
+
+def test_row_break_of_a_condition_has_the_same_name_as_in_the_conditions_json() -> None:
+    """The name of the row break does not depend on the decision for the line break in front of it."""
+    decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+    decisions.decide("IFTSTA", "155", LineBreak("Use-", "Cases", False), "join")
+    decisions.decide("IFTSTA", "155", LineBreak("Cases", "der", True), "space")
+    line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+    text_of_last_row = BedingungCell.beautify_bedingungen(
+        "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-\nCases", line_breaks
+    )
+    assert text_of_last_row == "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-Cases"
+    dataframe = pd.DataFrame({"Bedingung": [text_of_last_row]})
+    cell = docx.Document().add_table(rows=1, cols=1).cell(0, 0)
+    cell.text = "der Messlokation vorhanden"
+
+    combined_text = AhbSubTable.combine_condition_text(dataframe, cell, line_breaks)
+
+    # the name of the row break is Cases⏎der, also after the join in front of it
+    assert BedingungCell.beautify_bedingungen(combined_text, line_breaks) == (
+        "[931] Format: ZZZ = +00\n[155] Wenn im Rahmen des Use-Cases der Messlokation vorhanden"
+    )
+    assert line_breaks.line_breaks.count_undecided() == 0
+
+
+class TestRowThatContinuesAfterAPageBreak:
+    COLUMNS = ("Segment Gruppe", "Segment", "Datenelement", "Segment ID", "Codes und Qualifier", "Beschreibung")
+
+    def table_and_broken_line(self, beschreibung: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+        table = pd.DataFrame({column: [""] for column in [*self.COLUMNS, "17001", "Bedingung"]})
+        table.loc[0, ["Codes und Qualifier", "Beschreibung", "17001"]] = ["Z38", "Messlokationsänderu", "X [1]"]
+        broken_line = pd.DataFrame({column: [""] for column in table.columns})
+        broken_line.loc[0, ["Beschreibung", "17001"]] = [beschreibung, "∧ [2]"]
+        return table, broken_line
+
+    @pytest.mark.parametrize(
+        "beschreibung, expected",
+        [
+            pytest.param("vom NB an MSB", "Messlokationsänderu vom NB an MSB", id="space"),
+            pytest.param("ng vom NB", "Messlokationsänderu ng vom NB", id="word that continues"),
+        ],
+    )
+    def test_line_break_of_a_name_gets_its_default_without_a_decision(self, beschreibung: str, expected: str) -> None:
+        table, broken_line = self.table_and_broken_line(beschreibung)
+
+        AhbSubTable.add_broken_line(table, broken_line)
+
+        assert table.at[0, "Beschreibung"] == expected
+        assert table.at[0, "Codes und Qualifier"] == "Z38"
+        assert table.at[0, "17001"] == "X [1] ∧ [2]"  # an expression has no line break decisions
+
+    def test_line_break_of_a_name_gets_its_decision(self) -> None:
+        table, broken_line = self.table_and_broken_line("ng vom NB")
+        decisions = LineBreakDecisions(document="AHB_ORDERS_1.1a.docx", sha256="abc")
+        decisions.decide(NAMES, "", LineBreak("Messlokationsänderu", "ng", False), "join")
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "ORDERS")
+
+        AhbSubTable.add_broken_line(table, broken_line, line_breaks)
+
+        assert table.at[0, "Beschreibung"] == "Messlokationsänderung vom NB"
+        assert not line_breaks.line_breaks.undecided

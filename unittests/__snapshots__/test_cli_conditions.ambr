@@ -31,7 +31,7 @@
     }),
     dict({
       'condition_key': '7',
-      'condition_text': 'Wenn derDatenstatus "Abgerechnete Daten" bzw. "Abgerechnete Daten Korrektur-BKA" nicht vorhanden.',
+      'condition_text': 'Wenn der Datenstatus "Abgerechnete Daten" bzw. "Abgerechnete Daten Korrektur-BKA" nicht vorhanden.',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -216,7 +216,7 @@
     }),
     dict({
       'condition_key': '63',
-      'condition_text': 'Wenn STS+Z27+Z32 vorhanden, dann sind nurCodes aus dem EBD-Cluster Ablehnung möglich.',
+      'condition_text': 'Wenn STS+Z27+Z32 vorhanden, dann sind nur Codes aus dem EBD-Cluster Ablehnung möglich.',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -291,17 +291,17 @@
     }),
     dict({
       'condition_key': '83',
-      'condition_text': 'Wenn STS+Z37+Z13+A04/ A05/A06:E_0472 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z37+Z13+A04/A05/A06:E_0472 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
       'condition_key': '84',
-      'condition_text': 'Wenn STS+Z38+Z13+A02: E_0499 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z38+Z13+A02:E_0499 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
       'condition_key': '85',
-      'condition_text': 'Wenn STS+Z37+Z32+A01: E_0501 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z37+Z32+A01:E_0501 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -401,12 +401,12 @@
     }),
     dict({
       'condition_key': '131',
-      'condition_text': 'Wenn STS+Z37+Z13+A04/ A05/A06:E_1003 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z37+Z13+A04/A05/A06:E_1003 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
       'condition_key': '132',
-      'condition_text': 'Wenn STS+Z37+Z32+A01: E_1002 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z37+Z32+A01:E_1002 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -426,7 +426,7 @@
     }),
     dict({
       'condition_key': '136',
-      'condition_text': 'Wenn STS+Z38+Z13+A02: E_1005 in dieser SG14 vorhanden',
+      'condition_text': 'Wenn STS+Z38+Z13+A02:E_1005 in dieser SG14 vorhanden',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -599,7 +599,7 @@
     }),
     dict({
       'condition_key': '531',
-      'condition_text': 'Vom MSBN in Schritt 1 des SD verwendete Vorgangsnummer, damit der LF diese bei der Bestellung einer Konfigurationbeim MSBN, unter dem Vorbehalt, dass der MSB-Wechsel an der Messlokation erfolgreich sein wird, verwenden kann.',
+      'condition_text': 'Vom MSBN in Schritt 1 des SD verwendete Vorgangsnummer, damit der LF diese bei der Bestellung einer Konfiguration beim MSBN, unter dem Vorbehalt, dass der MSB-Wechsel an der Messlokation erfolgreich sein wird, verwenden kann.',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -664,12 +664,12 @@
     }),
     dict({
       'condition_key': '951',
-      'condition_text': 'Format: Zählpunktbezeichnu ng',
+      'condition_text': 'Format: Zählpunktbezeichnung',
       'edifact_format': 'IFTSTA',
     }),
     dict({
       'condition_key': '960',
-      'condition_text': 'Format: Netzlokations- ID',
+      'condition_text': 'Format: Netzlokations-ID',
       'edifact_format': 'IFTSTA',
     }),
     dict({
@@ -719,7 +719,7 @@
     }),
     dict({
       'condition_key': '7',
-      'condition_text': 'Sofern keine Großkundenpostleitza hl verwendet wird',
+      'condition_text': 'Sofern keine Großkundenpostleitzahl verwendet wird',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -754,7 +754,7 @@
     }),
     dict({
       'condition_key': '14',
-      'condition_text': 'Wenn in selben SG26 LIN DE7140 ="9990001000748" (Mehrmenge)',
+      'condition_text': 'Wenn in selben SG26 LIN DE7140 = "9990001000748" (Mehrmenge)',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -874,7 +874,7 @@
     }),
     dict({
       'condition_key': '42',
-      'condition_text': 'Wenn DTM+155 (Abrechnungszeitraum Beginn) ≥ 1.1.2023 0: 00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn DTM+155 (Abrechnungszeitraum Beginn) ≥ 1.1.2023 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -929,12 +929,12 @@
     }),
     dict({
       'condition_key': '56',
-      'condition_text': 'Wenn DTM+137 (Nachrichtendatum ≥ 1.1.2023 0: 00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn DTM+137 (Nachrichtendatum ≥ 1.1.2023 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
       'condition_key': '57',
-      'condition_text': 'Wenn DTM+156 (Abrechnungszeitraum Ende) ≤ 1. 1.2023 0:00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn DTM+156 (Abrechnungszeitraum Ende) ≤ 1.1.2023 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -944,7 +944,7 @@
     }),
     dict({
       'condition_key': '59',
-      'condition_text': 'Wenn SG26 DTM+155 (Positionsbezogener Abrechnungszeitraum Beginn) ≥ 1.1.2023 0: 00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn SG26 DTM+155 (Positionsbezogener Abrechnungszeitraum Beginn) ≥ 1.1.2023 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -959,12 +959,12 @@
     }),
     dict({
       'condition_key': '64',
-      'condition_text': 'Wenn DTM+156 (Abrechnungszeitraum Ende) ≤ 1. 1.2024 0:00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn DTM+156 (Abrechnungszeitraum Ende) ≤ 1.1.2024 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
       'condition_key': '65',
-      'condition_text': 'Wenn SG26 DTM+155 (Positionsbezogener Abrechnungszeitraum Beginn) ≥ 1.1.2024 0: 00 gesetzlicher deutscher Zeit',
+      'condition_text': 'Wenn SG26 DTM+155 (Positionsbezogener Abrechnungszeitraum Beginn) ≥ 1.1.2024 0:00 gesetzlicher deutscher Zeit',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -974,7 +974,7 @@
     }),
     dict({
       'condition_key': '67',
-      'condition_text': 'Es sind nur die Artikelnummern erlaubt, die im Kapitel 2 „Codeliste der Artikelnummer“ in der Codeliste der Artikelnummern und Artikel-ID ein „X“ für den entsprechenden Prüfidentifikatorhaben.',
+      'condition_text': 'Es sind nur die Artikelnummern erlaubt, die im Kapitel 2 „Codeliste der Artikelnummer“ in der Codeliste der Artikelnummern und Artikel-ID ein „X“ für den entsprechenden Prüfidentifikator haben.',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1077,12 +1077,12 @@
     }),
     dict({
       'condition_key': '492',
-      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus Sparte Strom',
+      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Strom',
       'edifact_format': 'INVOIC',
     }),
     dict({
       'condition_key': '493',
-      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus Sparte Gas',
+      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1092,7 +1092,7 @@
     }),
     dict({
       'condition_key': '502',
-      'condition_text': 'Hinweis: Dokumentennummer der Bilanzierungs- MSCONS',
+      'condition_text': 'Hinweis: Dokumentennummer der Bilanzierungs-MSCONS',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1102,7 +1102,7 @@
     }),
     dict({
       'condition_key': '504',
-      'condition_text': 'Hinweis: Ein positiver Betrag ist eine Forderung des Rechnungsempfängers .',
+      'condition_text': 'Hinweis: Ein positiver Betrag ist eine Forderung des Rechnungsempfängers.',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1137,7 +1137,7 @@
     }),
     dict({
       'condition_key': '514',
-      'condition_text': 'Hinweis: Dokumentennummer der Lieferschein- MSCONS',
+      'condition_text': 'Hinweis: Dokumentennummer der Lieferschein-MSCONS',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1147,12 +1147,12 @@
     }),
     dict({
       'condition_key': '516',
-      'condition_text': 'Hinweis: Ein Lieferschein zu einer Rechnung ist für alle Abrechnungszeiträum e, die erstmals nach dem 1.12.2019 abgerechnet werden und für alle Abrechnungszeiträum e, für die sich nach dem 1.12.2019 geänderte Mengen oder Leistungswerte ergeben, nötig.',
+      'condition_text': 'Hinweis: Ein Lieferschein zu einer Rechnung ist für alle Abrechnungszeiträume, die erstmals nach dem 1.12.2019 abgerechnet werden und für alle Abrechnungszeiträume, für die sich nach dem 1.12.2019 geänderte Mengen oder Leistungswerte ergeben, nötig.',
       'edifact_format': 'INVOIC',
     }),
     dict({
       'condition_key': '517',
-      'condition_text': 'Hinweis: Dokumentennummer der PDF- Kapazitätsrechnung',
+      'condition_text': 'Hinweis: Dokumentennummer der PDF-Kapazitätsrechnung',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1167,7 +1167,7 @@
     }),
     dict({
       'condition_key': '520',
-      'condition_text': 'Hinweis: Es sind nur dieArtikel-IDs aus dem Preisblatt erlaubt',
+      'condition_text': 'Hinweis: Es sind nur die Artikel-IDs aus dem Preisblatt erlaubt',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1192,7 +1192,7 @@
     }),
     dict({
       'condition_key': '525',
-      'condition_text': 'Hinweis: Verwendung, sofern Netzentgelte geringer als die Pauschale Netzentgeltreduzierun g',
+      'condition_text': 'Hinweis: Verwendung, sofern Netzentgelte geringer als die Pauschale Netzentgeltreduzierung',
       'edifact_format': 'INVOIC',
     }),
     dict({
@@ -1333,27 +1333,27 @@
     }),
     dict({
       'condition_key': '2',
-      'condition_text': 'Wenn dasZeitintervall zwischen ersten SG10 DTM+163 und letzten SG10 DTM+164 mindestens einen Monat umfasst',
+      'condition_text': 'Wenn das Zeitintervall zwischen ersten SG10 DTM+163 und letzten SG10 DTM+164 mindestens einen Monat umfasst',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '11',
-      'condition_text': 'Wenn SG9 PIA+5+7-0?: 52.0.22/7-0?:54.0.16/7-0?: 54.0.20/7-0?:54.0.22',
+      'condition_text': 'Wenn SG9 PIA+5+7-0?:52.0.22/7-0?:54.0.16/7-0?:54.0.20/7-0?:54.0.22',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '12',
-      'condition_text': 'Wenn nicht SG9 PIA+5+7-0?:52.0.22/7-0?:54. 0.16/7-0?:54.0.20/7-0?:54.0. 22',
+      'condition_text': 'Wenn nicht SG9 PIA+5+7-0?:52.0.22/7-0?:54.0.16/7-0?:54.0.20/7-0?:54.0.22',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '17',
-      'condition_text': 'Wenn nicht SG9 PIA+5+1-b?:9.99.0 (b= Kanal: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien)',
+      'condition_text': 'Wenn nicht SG9 PIA+5+1-b?:9.99.0 (b= Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien)',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '18',
-      'condition_text': 'Wenn SG9 PIA+5+1-b?:9.99.0 (b= Kanal: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien)',
+      'condition_text': 'Wenn SG9 PIA+5+1-b?:9.99.0 (b= Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien)',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1413,7 +1413,7 @@
     }),
     dict({
       'condition_key': '45',
-      'condition_text': 'Wenn SG9 PIA+5+7-b:99.41. 16 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+7-b:99.41.16 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1423,22 +1423,22 @@
     }),
     dict({
       'condition_key': '48',
-      'condition_text': 'Wenn SG9 PIA+5+7-0?: 52.0.22',
+      'condition_text': 'Wenn SG9 PIA+5+7-0?:52.0.22',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '49',
-      'condition_text': 'Wenn SG9 PIA+5+7-b?:70. 16.16/7-b?:70.16.20/7-b?:70.16. 22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+7-b?:70.16.16/7-b?:70.16.20/7-b?:70.16.22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '50',
-      'condition_text': 'Wenn SG9 PIA+5+7-b?:70. 18.16/7-b?:70.18.20/7-b?:70.18. 22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+7-b?:70.18.16/7-b?:70.18.20/7-b?:70.18.22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '51',
-      'condition_text': 'Wenn SG9 PIA+5+7-0?: 33.86.0 vorhanden ist, darf mittels Wiederholung SG9 LIN in derselben Nachricht das SG9 PIA+5+7-0?:52.0.22/7- 0?:54.0.16/7-0?:54.0.20/7- 0?:54.0.22 nicht mehr angegeben werden',
+      'condition_text': 'Wenn SG9 PIA+5+7-0?:33.86.0 vorhanden ist, darf mittels Wiederholung SG9 LIN in derselben Nachricht das SG9 PIA+5+7-0?:52.0.22/7-0?:54.0.16/7-0?:54.0.20/7-0?:54.0.22 nicht mehr angegeben werden',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1473,12 +1473,12 @@
     }),
     dict({
       'condition_key': '72',
-      'condition_text': 'Wenn SG9 PIA+5+1-b?:1.6.0/1-b?: 3.6.0/1-b?:4.6.0/1-66?: 13.6.0/1-66?:14.6.0 (b=Kanal: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien) vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+1-b?:1.6.0/1-b?:3.6.0/1-b?:4.6.0/1-66?:13.6.0/1-66?:14.6.0 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '73',
-      'condition_text': 'Wenn SG9 PIA+5+1-b?:1.9.e/1-b?: 3.9.0/1-b?:4.9.0/1-66?: 13.9.0/1-66?:14.9.0 (b=Kanal: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien, e=Tarif: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien) vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+1-b?:1.9.e/1-b?:3.9.0/1-b?:4.9.0/1-66?:13.9.0/1-66?:14.9.0 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien, e=Tarif: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1488,12 +1488,12 @@
     }),
     dict({
       'condition_key': '78',
-      'condition_text': 'Wenn SG9 PIA+5+1-66?:13.6.0/1- 66?:14.6.0/1-66?:13.9. 0/1-66?:14.9.0 vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+1-66?:13.6.0/1-66?:14.6.0/1-66?:13.9.0/1-66?:14.9.0 vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '79',
-      'condition_text': 'Wenn SG9 PIA+5+1-66?:13.6.0/1- 66?:14.6.0/1-66?:13.9. 0/1-66?:14.9.0 nicht vorhanden',
+      'condition_text': 'Wenn SG9 PIA+5+1-66?:13.6.0/1-66?:14.6.0/1-66?:13.9.0/1-66?:14.9.0 nicht vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1533,7 +1533,7 @@
     }),
     dict({
       'condition_key': '88',
-      'condition_text': 'Wenn der Wert inDTM+164 DE2380 derselben SG6 LOC+172 mit demselben Wert in SG9 PIA+5 DE7140 der späteste angegebene Zeitpunkt ist',
+      'condition_text': 'Wenn der Wert in DTM+164 DE2380 derselben SG6 LOC+172 mit demselben Wert in SG9 PIA+5 DE7140 der späteste angegebene Zeitpunkt ist',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1598,7 +1598,7 @@
     }),
     dict({
       'condition_key': '108',
-      'condition_text': 'wenn SG9 PIA+5+7-b?:99. 41.16/7-b?:99.42.16 (b=Kanal: Wert gemäß Codeliste der OBIS- Kennzahlen und Medien) vorhanden',
+      'condition_text': 'wenn SG9 PIA+5+7-b?:99.41.16/7-b?:99.42.16 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1633,12 +1633,12 @@
     }),
     dict({
       'condition_key': '125',
-      'condition_text': 'wenn SG9 PIA+5+7-0?:52. 0.22/7-b?:53.0.16/7-b?:55.0.16/ 7-b?:55.0.20/7-b?:55.0.22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
+      'condition_text': 'wenn SG9 PIA+5+7-0?:52.0.22/7-b?:53.0.16/7-b?:55.0.16/7-b?:55.0.20/7-b?:55.0.22 (b=Kanal: Wert gemäß Codeliste der OBIS-Kennzahlen und Medien) vorhanden',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '126',
-      'condition_text': 'wenn Plausibilisierungshinweis e vorliegen',
+      'condition_text': 'wenn Plausibilisierungshinweise vorliegen',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1658,7 +1658,7 @@
     }),
     dict({
       'condition_key': '130',
-      'condition_text': 'Wenn innerhalb desselben LIN-Segments neben diesem Segment (SG10 DTM+7 Nutzungszeitpunkt) noch das SG10 DTM+60 (Ausführungs- / Änderungszeitpunkt) oder das SG10 DTM+9 (Ablesedatum) vorhanden, darf der Wert der Differenz zwischen dem größeren und dem kleineren Zeitpunkt der DTM-Segmente ausschließlich < 24 Stunden sein. Findet zwischen den beiden Zeitpunkten die Sommer/Winter-Zeitumschaltung statt, darf der Wert der Differenz ausschließlich < 25 Stunden sein. Findet zwischen den beiden Zeitpunkten die Winter/Sommer- Zeitumschaltung statt, darf der Wert der Differenz ausschließlich < 23 Stunden sein.',
+      'condition_text': 'Wenn innerhalb desselben LIN-Segments neben diesem Segment (SG10 DTM+7 Nutzungszeitpunkt) noch das SG10 DTM+60 (Ausführungs- / Änderungszeitpunkt) oder das SG10 DTM+9 (Ablesedatum) vorhanden, darf der Wert der Differenz zwischen dem größeren und dem kleineren Zeitpunkt der DTM-Segmente ausschließlich < 24 Stunden sein. Findet zwischen den beiden Zeitpunkten die Sommer/Winter-Zeitumschaltung statt, darf der Wert der Differenz ausschließlich < 25 Stunden sein. Findet zwischen den beiden Zeitpunkten die Winter/Sommer-Zeitumschaltung statt, darf der Wert der Differenz ausschließlich < 23 Stunden sein.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1786,7 +1786,7 @@
     }),
     dict({
       'condition_key': '501',
-      'condition_text': 'Hinweis: Es sind nur die Werte erlaubt, die in der EDI@Energy Codeliste der OBIS- Kennzahlen und Medien mit dem entsprechenden Prüfidentifikator versehen sind.',
+      'condition_text': 'Hinweis: Es sind nur die Werte erlaubt, die in der EDI@Energy Codeliste der OBIS-Kennzahlen und Medien mit dem entsprechenden Prüfidentifikator versehen sind.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1861,7 +1861,7 @@
     }),
     dict({
       'condition_key': '523',
-      'condition_text': 'Hinweis: Nur für die Übermittlung der Energiemenge im Zeitintervall zwischen zwei Messwerten vor der Netznutzungsabrechnun g.',
+      'condition_text': 'Hinweis: Nur für die Übermittlung der Energiemenge im Zeitintervall zwischen zwei Messwerten vor der Netznutzungsabrechnung.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1901,12 +1901,12 @@
     }),
     dict({
       'condition_key': '532',
-      'condition_text': 'Hinweis: Wert aus BGM+7/ Z27/Z28/270/Z41/Z42/Z85 DE1004 der MSCONS Nachricht, die storniert wird',
+      'condition_text': 'Hinweis: Wert aus BGM+7/Z27/Z28/270/Z41/Z42/Z85 DE1004 der MSCONS Nachricht, die storniert wird',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '535',
-      'condition_text': 'Hinweis: Verwendung der ID des Netzkoppelpunktes Strom/ Gas',
+      'condition_text': 'Hinweis: Verwendung der ID des Netzkoppelpunktes Strom/Gas',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1946,12 +1946,12 @@
     }),
     dict({
       'condition_key': '547',
-      'condition_text': 'Hinweis: Der Code 270 ist nur zu nutzen, wenn ein Lieferschein, der vor dem 1.4. 2021 erstellt wurde, storniert wird.',
+      'condition_text': 'Hinweis: Der Code 270 ist nur zu nutzen, wenn ein Lieferschein, der vor dem 1.4.2021 erstellt wurde, storniert wird.',
       'edifact_format': 'MSCONS',
     }),
     dict({
       'condition_key': '551',
-      'condition_text': 'Hinweis: Ein Korrekturgrund ist anzugeben, wenn: 1. ein bereits an den MP übermittelter vorläufiger Wertdurch einen Ersatzwert ersetzt wird, oder 2. ein bereits an den MP übermittelter Ersatzwert durch einen Ersatzwert ersetzt wird, oder 3. ein bereits an den MP übermittelter wahrer Wert durch einen Ersatzwert ersetzt wird, oder 4. ein bereits an den MP übermittelter wahrer Wert durch einen wahren Wert ersetzt wird.',
+      'condition_text': 'Hinweis: Ein Korrekturgrund ist anzugeben, wenn: 1. ein bereits an den MP übermittelter vorläufiger Wert durch einen Ersatzwert ersetzt wird, oder 2. ein bereits an den MP übermittelter Ersatzwert durch einen Ersatzwert ersetzt wird, oder 3. ein bereits an den MP übermittelter wahrer Wert durch einen Ersatzwert ersetzt wird, oder 4. ein bereits an den MP übermittelter wahrer Wert durch einen wahren Wert ersetzt wird.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -1981,7 +1981,7 @@
     }),
     dict({
       'condition_key': '559',
-      'condition_text': 'Hinweis: Ein Korrekturgrund ist anzugeben, wenn:1. ein bereits an den MP übermittelter vorläufiger Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 2. ein bereits an den MP übermittelter Ersatzwert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 3. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 4. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen wahren Wert ersetzt wird.',
+      'condition_text': 'Hinweis: Ein Korrekturgrund ist anzugeben, wenn: 1. ein bereits an den MP übermittelter vorläufiger Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 2. ein bereits an den MP übermittelter Ersatzwert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 3. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen Ersatzwert ersetzt wird, oder 4. ein bereits an den MP übermittelter wahrer Wert nach Stornierung durch einen wahren Wert ersetzt wird.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -2001,7 +2001,7 @@
     }),
     dict({
       'condition_key': '568',
-      'condition_text': 'Hinweis: Verwendung ist nur zulässig, wenn es sich um 1:n Beziehung zwischen Markt- und Messlokation handelt und auf Ebene der Messlokation unterschiedliche Ersatzwertbildungsverfa hren verwendet und kommuniziert wurden.',
+      'condition_text': 'Hinweis: Verwendung ist nur zulässig, wenn es sich um 1:n Beziehung zwischen Markt- und Messlokation handelt und auf Ebene der Messlokation unterschiedliche Ersatzwertbildungsverfahren verwendet und kommuniziert wurden.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -2026,7 +2026,7 @@
     }),
     dict({
       'condition_key': '573',
-      'condition_text': 'Hinweis: Eine Energiemenge in der Sparte Gas ist gemäß DVGW G685Arbeitsblatt 4 Kapitel 5.3 auf ganze Kilowattstunden zu runden.',
+      'condition_text': 'Hinweis: Eine Energiemenge in der Sparte Gas ist gemäß DVGW G685 Arbeitsblatt 4 Kapitel 5.3 auf ganze Kilowattstunden zu runden.',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -2156,7 +2156,7 @@
     }),
     dict({
       'condition_key': '960',
-      'condition_text': 'Format: Netzlokations- ID',
+      'condition_text': 'Format: Netzlokations-ID',
       'edifact_format': 'MSCONS',
     }),
     dict({
@@ -2525,7 +2525,7 @@
     }),
     dict({
       'condition_key': '67',
-      'condition_text': 'Wenn DTM+163 nichtvorhanden',
+      'condition_text': 'Wenn DTM+163 nicht vorhanden',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2625,12 +2625,12 @@
     }),
     dict({
       'condition_key': '95',
-      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.1 "Standard- Messprodukte der Marktlokation" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.1 "Standard-Messprodukte der Marktlokation" der Codeliste der Konfigurationen',
       'edifact_format': 'ORDERS',
     }),
     dict({
       'condition_key': '96',
-      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.2 "Standard- Messprodukte der Tranche" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.2 "Standard-Messprodukte der Tranche" der Codeliste der Konfigurationen',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2645,7 +2645,7 @@
     }),
     dict({
       'condition_key': '100',
-      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.3 "Standard- Messprodukte der Messlokation" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.3 "Standard-Messprodukte der Messlokation" der Codeliste der Konfigurationen',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2685,7 +2685,7 @@
     }),
     dict({
       'condition_key': '108',
-      'condition_text': 'Wenn RFF+AGK(Konfigurations-ID) nicht vorhanden',
+      'condition_text': 'Wenn RFF+AGK (Konfigurations-ID) nicht vorhanden',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2730,12 +2730,12 @@
     }),
     dict({
       'condition_key': '118',
-      'condition_text': 'Wenn SG29 LIN++Z65 (Erforderliches ProduktLeistungskurvendefinitionen) vorhanden',
+      'condition_text': 'Wenn SG29 LIN++Z65 (Erforderliches Produkt Leistungskurvendefinitionen) vorhanden',
       'edifact_format': 'ORDERS',
     }),
     dict({
       'condition_key': '119',
-      'condition_text': 'Wenn SG29 LIN++Z66 (Erforderliches Produkt Ad-hoc- Steuerkanal) vorhanden',
+      'condition_text': 'Wenn SG29 LIN++Z66 (Erforderliches Produkt Ad-hoc-Steuerkanal) vorhanden',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2775,7 +2775,7 @@
     }),
     dict({
       'condition_key': '127',
-      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3 „Konfigurationsprodukte Ad- Hoc-Steuerkanal“ enthalten sind.',
+      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3 „Konfigurationsprodukte Ad-Hoc-Steuerkanal“ enthalten sind.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2825,7 +2825,7 @@
     }),
     dict({
       'condition_key': '137',
-      'condition_text': 'Wenn SG29 LIN++Z66 (Erforderliches Produkt Ad-hoc- Steuerkanal) nicht vorhanden',
+      'condition_text': 'Wenn SG29 LIN++Z66 (Erforderliches Produkt Ad-hoc-Steuerkanal) nicht vorhanden',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2840,7 +2840,7 @@
     }),
     dict({
       'condition_key': '140',
-      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.4 "Standard- Messprodukte der Netzlokation" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus dem Kapitel 2.4 "Standard-Messprodukte der Netzlokation" der Codeliste der Konfigurationen',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2850,7 +2850,7 @@
     }),
     dict({
       'condition_key': '142',
-      'condition_text': 'Wenn innerhalb derselben SG29 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Wenn innerhalb derselben SG29 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -2973,7 +2973,7 @@
     }),
     dict({
       'condition_key': '517',
-      'condition_text': 'Hinweis: Zählpunkt der LF- AASZR',
+      'condition_text': 'Hinweis: Zählpunkt der LF-AASZR',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3058,7 +3058,7 @@
     }),
     dict({
       'condition_key': '543',
-      'condition_text': 'Hinweis: Wert ausBGM+Z57 DE1004 der ORDERS mit der die Bestellung der Werte erfolgt ist.',
+      'condition_text': 'Hinweis: Wert aus BGM+Z57 DE1004 der ORDERS mit der die Bestellung der Werte erfolgt ist.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3073,17 +3073,17 @@
     }),
     dict({
       'condition_key': '548',
-      'condition_text': 'Hinweis: Wenn dieÄnderung der Gerätekonfiguration mit einer Zählzeit übermittelt wird, ist hier die MP-ID des Eigentümers der Liste der Zählzeit einzutragen. Wenn anstatt der bisherigen Zählzeit keine Zählzeit mehr verwendet werden soll ist hier die MP-ID des Eigentümers der Liste der Zählzeit einzutragen aus welcher bisher die Zählzeit verwendet wurde.',
+      'condition_text': 'Hinweis: Wenn die Änderung der Gerätekonfiguration mit einer Zählzeit übermittelt wird, ist hier die MP-ID des Eigentümers der Liste der Zählzeit einzutragen. Wenn anstatt der bisherigen Zählzeit keine Zählzeit mehr verwendet werden soll ist hier die MP-ID des Eigentümers der Liste der Zählzeit einzutragen aus welcher bisher die Zählzeit verwendet wurde.',
       'edifact_format': 'ORDERS',
     }),
     dict({
       'condition_key': '549',
-      'condition_text': 'Hinweis: Findet bei der Reklamation von Zählerständen immer Anwendung. Einzige Ausnahme ist, wenn es sich um die Reklamation eines fehlenden Zählerstandes aufgrund einer Turnusablesung handelt, bei welcher der MSB am Objekt der Marktlokation die Information zur "geplanten Turnusablesung des MSB (Strom)" in der UTILMD im SG6 DTM+752 als Ablesezeitraum (DE2379 mit Code 104 MMWW- MMWW) in den vorherigen Stammdaten übermittelt hatte, denn dann ist keine Zeitpunktangabe möglich, sondern das Zeitintervall in der Segmentausprägung DTM+163 / DTM+164 zu verwenden.',
+      'condition_text': 'Hinweis: Findet bei der Reklamation von Zählerständen immer Anwendung. Einzige Ausnahme ist, wenn es sich um die Reklamation eines fehlenden Zählerstandes aufgrund einer Turnusablesung handelt, bei welcher der MSB am Objekt der Marktlokation die Information zur "geplanten Turnusablesung des MSB (Strom)" in der UTILMD im SG6 DTM+752 als Ablesezeitraum (DE2379 mit Code 104 MMWW-MMWW) in den vorherigen Stammdaten übermittelt hatte, denn dann ist keine Zeitpunktangabe möglich, sondern das Zeitintervall in der Segmentausprägung DTM+163 / DTM+164 zu verwenden.',
       'edifact_format': 'ORDERS',
     }),
     dict({
       'condition_key': '550',
-      'condition_text': 'Hinweis: Findet nur dann Anwendung, wenn es sich um die Reklamation eines fehlenden Zählerstandes aufgrund einer Turnusablesung handelt, bei welcher der MSB am Objekt der Marktlokation die Information zur "geplanten Turnusablesung des MSB (Strom)" in der UTILMD im SG6 DTM+752 als Ablesezeitraum (DE2379 mit Code 104 MMWW- MMWW) in den vorherigen Stammdaten übermittelt hatte.',
+      'condition_text': 'Hinweis: Findet nur dann Anwendung, wenn es sich um die Reklamation eines fehlenden Zählerstandes aufgrund einer Turnusablesung handelt, bei welcher der MSB am Objekt der Marktlokation die Information zur "geplanten Turnusablesung des MSB (Strom)" in der UTILMD im SG6 DTM+752 als Ablesezeitraum (DE2379 mit Code 104 MMWW-MMWW) in den vorherigen Stammdaten übermittelt hatte.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3228,7 +3228,7 @@
     }),
     dict({
       'condition_key': '951',
-      'condition_text': 'Format: Zählpunktbezeichnu ng',
+      'condition_text': 'Format: Zählpunktbezeichnung',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3258,7 +3258,7 @@
     }),
     dict({
       'condition_key': '2002',
-      'condition_text': 'Ist mindestens zwei Malanzugeben',
+      'condition_text': 'Ist mindestens zwei Mal anzugeben',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3268,7 +3268,7 @@
     }),
     dict({
       'condition_key': '2004',
-      'condition_text': 'Die SG29 ist so oft zu wiederholen, dass alle Geräte der betroffenen Geräteart die im Rahmen des Gerätewechsels aufgrund MSB-Wechsel getauschtwerden sollen genannt sind.',
+      'condition_text': 'Die SG29 ist so oft zu wiederholen, dass alle Geräte der betroffenen Geräteart die im Rahmen des Gerätewechsels aufgrund MSB-Wechsel getauscht werden sollen genannt sind.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3308,7 +3308,7 @@
     }),
     dict({
       'condition_key': '2063',
-      'condition_text': 'Pro Nachricht ist die SG29LIN++Z67 (Erforderliches Messprodukt für Werte nach Typ 2 aus Backend) maximal einmal anzugeben',
+      'condition_text': 'Pro Nachricht ist die SG29 LIN++Z67 (Erforderliches Messprodukt für Werte nach Typ 2 aus Backend) maximal einmal anzugeben',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3318,7 +3318,7 @@
     }),
     dict({
       'condition_key': '2065',
-      'condition_text': 'Diese SG30 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt- Position-Codes zu dem innerhalb derselben SG29 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Diese SG30 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt-Position-Codes zu dem innerhalb derselben SG29 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'ORDERS',
     }),
     dict({
@@ -3343,7 +3343,7 @@
     }),
     dict({
       'condition_key': '2093',
-      'condition_text': 'Pro SG29 LIN (Erforderliches Modul derNetzentgelte) ist die SG30 (Erforderliches Modul der Netzentgelte) mindestens einmal und maximal zweimal anzugeben.',
+      'condition_text': 'Pro SG29 LIN (Erforderliches Modul der Netzentgelte) ist die SG30 (Erforderliches Modul der Netzentgelte) mindestens einmal und maximal zweimal anzugeben.',
       'edifact_format': 'ORDERS',
     }),
   ])
@@ -3504,7 +3504,7 @@
     }),
     dict({
       'condition_key': '21',
-      'condition_text': 'Wenn IMD++Z01vorhanden',
+      'condition_text': 'Wenn IMD++Z01 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3559,7 +3559,7 @@
     }),
     dict({
       'condition_key': '33',
-      'condition_text': 'Wenn AJT+A02/ A03+E_0488 vorhanden',
+      'condition_text': 'Wenn AJT+A02/A03+E_0488 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3599,12 +3599,12 @@
     }),
     dict({
       'condition_key': '43',
-      'condition_text': 'Wenn AJT+A02/ A03+E_1001 vorhanden',
+      'condition_text': 'Wenn AJT+A02/A03+E_1001 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '44',
-      'condition_text': 'Wenn AJT+A05+E_1000vorhanden',
+      'condition_text': 'Wenn AJT+A05+E_1000 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3654,22 +3654,22 @@
     }),
     dict({
       'condition_key': '56',
-      'condition_text': 'wenn SG2 AJT+A02/A03/ A06/A07/A10/A11+E_0548 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A02/A03/A06/A07/A10/A11+E_0548 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '57',
-      'condition_text': 'wenn SG2 AJT+A02/A03/ A06/A07/A10/A11+E_0549 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A02/A03/A06/A07/A10/A11+E_0549 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '58',
-      'condition_text': 'wenn SG2 AJT+A02/A03/ A06/A07+E_0550 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A02/A03/A06/A07+E_0550 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '59',
-      'condition_text': 'wenn SG2 AJT+A02/A03/ A06/A07/A10/A11+E_0551 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A02/A03/A06/A07/A10/A11+E_0551 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3704,22 +3704,22 @@
     }),
     dict({
       'condition_key': '66',
-      'condition_text': 'wenn SG2 AJT+A01/A02/ A03+E_0544 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A01/A02/A03+E_0544 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '67',
-      'condition_text': 'wenn SG2 AJT+A01/A02/ A03+E_0545 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A01/A02/A03+E_0545 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '68',
-      'condition_text': 'wenn SG2 AJT+A02/ A03+E_0546 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A02/A03+E_0546 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '69',
-      'condition_text': 'wenn SG2 AJT+A01/A02/ A03+E_0547 vorhanden',
+      'condition_text': 'wenn SG2 AJT+A01/A02/A03+E_0547 vorhanden',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3767,12 +3767,12 @@
     }),
     dict({
       'condition_key': '492',
-      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus Sparte Strom',
+      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Strom',
       'edifact_format': 'ORDRSP',
     }),
     dict({
       'condition_key': '493',
-      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfäng er) aus Sparte Gas',
+      'condition_text': 'Wenn MP-ID in NAD+MR (Nachrichtenempfänger) aus Sparte Gas',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3802,7 +3802,7 @@
     }),
     dict({
       'condition_key': '504',
-      'condition_text': 'Hinweis: Ggf. korrigiert bei einer Zeitangabe in der ORDERS, die außerhalb des max. möglichen Weiterverpflichtungszeitraum s ist. Als Antwort wird dann in SG2 AJT Zustimmung mit Terminänderung angegeben.',
+      'condition_text': 'Hinweis: Ggf. korrigiert bei einer Zeitangabe in der ORDERS, die außerhalb des max. möglichen Weiterverpflichtungszeitraums ist. Als Antwort wird dann in SG2 AJT Zustimmung mit Terminänderung angegeben.',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3822,7 +3822,7 @@
     }),
     dict({
       'condition_key': '520',
-      'condition_text': 'Hinweis: Wert aus BGM+Z29 DE1004 derORDERS, mit der die Anfrage zur Beendigung der Rechnungsabwicklung erfolgt ist.',
+      'condition_text': 'Hinweis: Wert aus BGM+Z29 DE1004 der ORDERS, mit der die Anfrage zur Beendigung der Rechnungsabwicklung erfolgt ist.',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -3832,7 +3832,7 @@
     }),
     dict({
       'condition_key': '522',
-      'condition_text': 'Hinweis: Wert aus BGM+7/ Z28/Z48 DE1004 der ORDERS, mit der die Anforderung von Werten erfolgt ist.',
+      'condition_text': 'Hinweis: Wert aus BGM+7/Z28/Z48 DE1004 der ORDERS, mit der die Anforderung von Werten erfolgt ist.',
       'edifact_format': 'ORDRSP',
     }),
     dict({
@@ -4077,7 +4077,7 @@
     }),
     dict({
       'condition_key': '19',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle LF/MSB/ NB/ÜNB',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle LF/MSB/NB/ÜNB',
       'edifact_format': 'PARTIN',
     }),
     dict({
@@ -4102,7 +4102,7 @@
     }),
     dict({
       'condition_key': '24',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle NB/LF/ MSB/ESA',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle NB/LF/MSB/ESA',
       'edifact_format': 'PARTIN',
     }),
     dict({
@@ -4112,7 +4112,7 @@
     }),
     dict({
       'condition_key': '26',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle NB/LF/BKV/ BIKO',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle NB/LF/BKV/BIKO',
       'edifact_format': 'PARTIN',
     }),
     dict({
@@ -4220,7 +4220,7 @@
     }),
     dict({
       'condition_key': '504',
-      'condition_text': 'Hinweis: Es ist mindestens dieUmsatzsteuer- bzw. Steuernummer zu nennen, die in der INVOIC genutzt wird.',
+      'condition_text': 'Hinweis: Es ist mindestens die Umsatzsteuer- bzw. Steuernummer zu nennen, die in der INVOIC genutzt wird.',
       'edifact_format': 'PARTIN',
     }),
     dict({
@@ -4230,7 +4230,7 @@
     }),
     dict({
       'condition_key': '506',
-      'condition_text': 'Hinweis: Das Datenelement ist so zu füllen, dass sein Inhalt den Vorgaben des USt.- Gesetzes genügt, so dass der Empfänger diese Daten in einer INVOIC nutzen kann.',
+      'condition_text': 'Hinweis: Das Datenelement ist so zu füllen, dass sein Inhalt den Vorgaben des USt.-Gesetzes genügt, so dass der Empfänger diese Daten in einer INVOIC nutzen kann.',
       'edifact_format': 'PARTIN',
     }),
     dict({
@@ -4376,7 +4376,7 @@
     }),
     dict({
       'condition_key': '24',
-      'condition_text': 'Wenn in dieser SG36 Wert von LIN DE7140 im Format n1- n2-n1-n8-n2-n1',
+      'condition_text': 'Wenn in dieser SG36 Wert von LIN DE7140 im Format n1-n2-n1-n8-n2-n1',
       'edifact_format': 'PRICAT',
     }),
     dict({
@@ -4391,12 +4391,12 @@
     }),
     dict({
       'condition_key': '28',
-      'condition_text': 'Wenn die zugehörige Artikel- ID in der letzten Stelle eine 1 ist',
+      'condition_text': 'Wenn die zugehörige Artikel-ID in der letzten Stelle eine 1 ist',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '29',
-      'condition_text': 'Wenn die zugehörige Artikel- ID in der letzten Stelle > 1 ist',
+      'condition_text': 'Wenn die zugehörige Artikel-ID in der letzten Stelle > 1 ist',
       'edifact_format': 'PRICAT',
     }),
     dict({
@@ -4411,12 +4411,12 @@
     }),
     dict({
       'condition_key': '32',
-      'condition_text': 'wenn der Zeitpunkt im DTM+157 DE2380 < 01.01. 2024 00:00 Uhr gesetzlicher deutscher Zeit',
+      'condition_text': 'wenn der Zeitpunkt im DTM+157 DE2380 < 01.01.2024 00:00 Uhr gesetzlicher deutscher Zeit',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '33',
-      'condition_text': 'wenn der Zeitpunkt im DTM+157 DE2380 ≥ 01.01. 2024 00:00 Uhr gesetzlicher deutscher Zeit',
+      'condition_text': 'wenn der Zeitpunkt im DTM+157 DE2380 ≥ 01.01.2024 00:00 Uhr gesetzlicher deutscher Zeit',
       'edifact_format': 'PRICAT',
     }),
     dict({
@@ -4466,12 +4466,12 @@
     }),
     dict({
       'condition_key': '43',
-      'condition_text': 'Wenn BGM DE1001 = Z32 und LIN DE7140 im Format n1-n2-n1-n3, dann muss der hier genannte Zeitpunkt ≥ 01. 01.2024 00:00 Uhr gesetzlicher deutscher Zeit sein',
+      'condition_text': 'Wenn BGM DE1001 = Z32 und LIN DE7140 im Format n1-n2-n1-n3, dann muss der hier genannte Zeitpunkt ≥ 01.01.2024 00:00 Uhr gesetzlicher deutscher Zeit sein',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '44',
-      'condition_text': 'Wenn BGM DE1001 = Z77, dann muss der hier genannte Zeitpunkt ≥ 01.10. 2023 00:00 Uhr gesetzlicher deutscher Zeit sein.',
+      'condition_text': 'Wenn BGM DE1001 = Z77, dann muss der hier genannte Zeitpunkt ≥ 01.10.2023 00:00 Uhr gesetzlicher deutscher Zeit sein.',
       'edifact_format': 'PRICAT',
     }),
     dict({
@@ -4481,22 +4481,22 @@
     }),
     dict({
       'condition_key': '46',
-      'condition_text': 'Es sind nur Werte aus der EDI@Energy Codeliste der Artikelnummern und Artikel-ID erlaubt, die in dieser in Kapitel "Artikel-ID für den Universalbestellprozess für dieSparte Strom" genannt sind',
+      'condition_text': 'Es sind nur Werte aus der EDI@Energy Codeliste der Artikelnummern und Artikel-ID erlaubt, die in dieser in Kapitel "Artikel-ID für den Universalbestellprozess für die Sparte Strom" genannt sind',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '47',
-      'condition_text': 'Wenn BGM DE1001 = Z32 und LIN DE7140 im Format n13, dann muss der hier genannte Zeitpunkt < 01.01. 2024 00:00 Uhr gesetzlicher deutscher Zeit sein',
+      'condition_text': 'Wenn BGM DE1001 = Z32 und LIN DE7140 im Format n13, dann muss der hier genannte Zeitpunkt < 01.01.2024 00:00 Uhr gesetzlicher deutscher Zeit sein',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '48',
-      'condition_text': 'Wenn in dieser SG36 LIN in DE7140 einer der Codes 1-01-6- 005 / 1-01-9-001 / 1-01-9-002 / 1-02-0-015 / 1-03-8-001 / 1-03- 8-002 / 1-03-8-003 / 1-03-8-004 / 1-03-9-001 / 1-03-9-002 / 1-03-9-003 / 1-03-9-004 / 1-07-4-001 vorhanden',
+      'condition_text': 'Wenn in dieser SG36 LIN in DE7140 einer der Codes 1-01-6-005 / 1-01-9-001 / 1-01-9-002 / 1-02-0-015 / 1-03-8-001 / 1-03-8-002 / 1-03-8-003 / 1-03-8-004 / 1-03-9-001 / 1-03-9-002 / 1-03-9-003 / 1-03-9-004 / 1-07-4-001 vorhanden',
       'edifact_format': 'PRICAT',
     }),
     dict({
       'condition_key': '49',
-      'condition_text': 'Wenn in dieser SG36 LIN in DE7140 keiner der Codes 1-01-6- 005 / 1-01-9-001 / 1-01-9-002 / 1-02-0-015 / 1-03-8-001 / 1-03- 8-002 / 1-03-8-003 / 1-03-8-004 / 1-03-9-001 / 1-03-9-002 / 1-03- 9-003 / 1-03-9-004 / 1-07-4-001 vorhanden',
+      'condition_text': 'Wenn in dieser SG36 LIN in DE7140 keiner der Codes 1-01-6-005 / 1-01-9-001 / 1-01-9-002 / 1-02-0-015 / 1-03-8-001 / 1-03-8-002 / 1-03-8-003 / 1-03-8-004 / 1-03-9-001 / 1-03-9-002 / 1-03-9-003 / 1-03-9-004 / 1-07-4-001 vorhanden',
       'edifact_format': 'PRICAT',
     }),
     dict({
@@ -4724,7 +4724,7 @@
     }),
     dict({
       'condition_key': '10',
-      'condition_text': 'Wenn SG28 CAV+MIW/ MPW/MBW vorhanden',
+      'condition_text': 'Wenn SG28 CAV+MIW/MPW/MBW vorhanden',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -4844,7 +4844,7 @@
     }),
     dict({
       'condition_key': '42',
-      'condition_text': 'In derselben Nachricht muss immer derselbe Messprodukt- Code angegeben werden.',
+      'condition_text': 'In derselben Nachricht muss immer derselbe Messprodukt-Code angegeben werden.',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -4884,12 +4884,12 @@
     }),
     dict({
       'condition_key': '51',
-      'condition_text': 'Wenn SG27 LIN++Z66 (Erforderliches Produkt Ad-hoc- Steuerkanal) vorhanden',
+      'condition_text': 'Wenn SG27 LIN++Z66 (Erforderliches Produkt Ad-hoc-Steuerkanal) vorhanden',
       'edifact_format': 'QUOTES',
     }),
     dict({
       'condition_key': '52',
-      'condition_text': 'Wenn SG27 LIN++Z67 (Erforderliches Messprodukt für Werte nach Typ 2 aus Backend)vorhanden',
+      'condition_text': 'Wenn SG27 LIN++Z67 (Erforderliches Messprodukt für Werte nach Typ 2 aus Backend) vorhanden',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -4934,12 +4934,12 @@
     }),
     dict({
       'condition_key': '61',
-      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3„Konfigurationsprodukte Ad-hoc- Steuerkanal“ enthalten sind.',
+      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3 „Konfigurationsprodukte Ad-hoc-Steuerkanal“ enthalten sind.',
       'edifact_format': 'QUOTES',
     }),
     dict({
       'condition_key': '62',
-      'condition_text': 'Es sind nur die Messprodukte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.5 „Messprodukte für Werte nachTyp 2 aus Backend für LF und NB“ enthalten sind.',
+      'condition_text': 'Es sind nur die Messprodukte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.5 „Messprodukte für Werte nach Typ 2 aus Backend für LF und NB“ enthalten sind.',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -4974,7 +4974,7 @@
     }),
     dict({
       'condition_key': '69',
-      'condition_text': 'Es sind nur Werte aus der EDI@Energy Codeliste der Artikelnummern und Artikel-ID erlaubt, die im Kapitel 3.5"Abrechnung Messstellenbetrieb für die Sparte Strom" genannt sind.',
+      'condition_text': 'Es sind nur Werte aus der EDI@Energy Codeliste der Artikelnummern und Artikel-ID erlaubt, die im Kapitel 3.5 "Abrechnung Messstellenbetrieb für die Sparte Strom" genannt sind.',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -4984,7 +4984,7 @@
     }),
     dict({
       'condition_key': '71',
-      'condition_text': 'Wenn innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Wenn innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -5177,7 +5177,7 @@
     }),
     dict({
       'condition_key': '2042',
-      'condition_text': 'Innerhalb dieser LIN- Position muss das PIA+Z02 (Artikel-ID) mindestens ein Mal angegeben werden und kann bis zu drei Mal angegeben werden.',
+      'condition_text': 'Innerhalb dieser LIN-Position muss das PIA+Z02 (Artikel-ID) mindestens ein Mal angegeben werden und kann bis zu drei Mal angegeben werden.',
       'edifact_format': 'QUOTES',
     }),
     dict({
@@ -5212,7 +5212,7 @@
     }),
     dict({
       'condition_key': '2066',
-      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt- Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in derCodeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt-Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'QUOTES',
     }),
   ])
@@ -5242,12 +5242,12 @@
     }),
     dict({
       'condition_key': '8',
-      'condition_text': 'Wenn SG7 AJT+A01/ A02+E_0505 vorhanden',
+      'condition_text': 'Wenn SG7 AJT+A01/A02+E_0505 vorhanden',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '9',
-      'condition_text': 'Wenn SG7 AJT+A32/ A99+E_0503 vorhanden',
+      'condition_text': 'Wenn SG7 AJT+A32/A99+E_0503 vorhanden',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5282,17 +5282,17 @@
     }),
     dict({
       'condition_key': '22',
-      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A02/A06/A16/ A66/A67/A68/A69/A78/A90/ A95/A96/AC3/AC4',
+      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A02/A06/A16/A66/A67/A68/A69/A78/A90/A95/A96/AC3/AC4',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '26',
-      'condition_text': 'Wenn in dieser SG12 AJT DE4465 = A51/A62/A82/ AA1/AA6/AA7/AB8/AD6',
+      'condition_text': 'Wenn in dieser SG12 AJT DE4465 = A51/A62/A82/AA1/AA6/AA7/AB8/AD6',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '28',
-      'condition_text': 'Wenn in dieser SG12 AJT DE4465 = A23/A26/A35/ A36/A38/A46/A47/A48/A50/ A58/A59/A61/A77/A84/A99',
+      'condition_text': 'Wenn in dieser SG12 AJT DE4465 = A23/A26/A35/A36/A38/A46/A47/A48/A50/A58/A59/A61/A77/A84/A99',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5332,7 +5332,7 @@
     }),
     dict({
       'condition_key': '42',
-      'condition_text': 'Wenn in SG7 AJT DE1082 = E_0407/E_0568/E_0521/ E_0517/E_0266',
+      'condition_text': 'Wenn in SG7 AJT DE1082 = E_0407/E_0568/E_0521/E_0517/E_0266',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5357,12 +5357,12 @@
     }),
     dict({
       'condition_key': '49',
-      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A22/A23/ A90/A96',
+      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A22/A23/A90/A96',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '50',
-      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A18/A19/ A20/A90/A96',
+      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A18/A19/A20/A90/A96',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5427,7 +5427,7 @@
     }),
     dict({
       'condition_key': '63',
-      'condition_text': 'Wenn SG7 AJT+A01/ A02+E_1009 vorhanden',
+      'condition_text': 'Wenn SG7 AJT+A01/A02+E_1009 vorhanden',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5547,7 +5547,7 @@
     }),
     dict({
       'condition_key': '87',
-      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A21/A22/ A23/A90/A96/AE7',
+      'condition_text': 'Wenn in dieser SG7 AJT DE4465 = A05/A21/A22/A23/A90/A96/AE7',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5655,7 +5655,7 @@
     }),
     dict({
       'condition_key': '511',
-      'condition_text': 'Hinweis: BGM DE1004 aus der abgelehnten INVOIC- Nachricht',
+      'condition_text': 'Hinweis: BGM DE1004 aus der abgelehnten INVOIC-Nachricht',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5665,7 +5665,7 @@
     }),
     dict({
       'condition_key': '515',
-      'condition_text': 'Hinweis: BGM DE1004 aus der bestätigten INVOIC- Nachricht',
+      'condition_text': 'Hinweis: BGM DE1004 aus der bestätigten INVOIC-Nachricht',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5680,7 +5680,7 @@
     }),
     dict({
       'condition_key': '519',
-      'condition_text': 'Hinweis: Diese SG7 ist so oft mit AJT DE4465 = A74 zu wiederholen, bis alle Rechnungsnummern im RFF- Segment dieser SG7 genannt sind, die in der INVOIC fehlen, die in diesem SG5 DOC DE1004 genannt ist',
+      'condition_text': 'Hinweis: Diese SG7 ist so oft mit AJT DE4465 = A74 zu wiederholen, bis alle Rechnungsnummern im RFF-Segment dieser SG7 genannt sind, die in der INVOIC fehlen, die in diesem SG5 DOC DE1004 genannt ist',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5710,22 +5710,22 @@
     }),
     dict({
       'condition_key': '529',
-      'condition_text': 'Hinweis: Wenn in dieser SG7 AJT DE4465 = A75 vorhanden, dann dürfen in den DE4440 dieses FTX- Segments nur Abschlagsrechnungsnummern genannt sein, welche in der Rechnung enthalten sind, deren Nummer in dieser SG7 in SG7 RFF+AFL angegeben ist.',
+      'condition_text': 'Hinweis: Wenn in dieser SG7 AJT DE4465 = A75 vorhanden, dann dürfen in den DE4440 dieses FTX-Segments nur Abschlagsrechnungsnummern genannt sein, welche in der Rechnung enthalten sind, deren Nummer in dieser SG7 in SG7 RFF+AFL angegeben ist.',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '533',
-      'condition_text': 'Hinweis: Wenn in dieser SG12 AJT DE4465 = AA1/ AA6/AA7/AB8/AD6, ist diese SG12 so oft mit AJT DE4465 = Code zu wiederholen, bis alle Rechnungsnummern im RFF- Segment dieser SG12 genannt sind.',
+      'condition_text': 'Hinweis: Wenn in dieser SG12 AJT DE4465 = AA1/AA6/AA7/AB8/AD6, ist diese SG12 so oft mit AJT DE4465 = Code zu wiederholen, bis alle Rechnungsnummern im RFF-Segment dieser SG12 genannt sind.',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '534',
-      'condition_text': 'Hinweis: Wenn in dieser SG12 AJT DE4465 = A34/ A39/AA2/AB2, ist diese SG12 ist so oft mit AJT DE4465 = Code zu wiederholen, bis alleNummern der Reklamationen im RFF-Segment dieser SG12 genannt sind.',
+      'condition_text': 'Hinweis: Wenn in dieser SG12 AJT DE4465 = A34/A39/AA2/AB2, ist diese SG12 ist so oft mit AJT DE4465 = Code zu wiederholen, bis alle Nummern der Reklamationen im RFF-Segment dieser SG12 genannt sind.',
       'edifact_format': 'REMADV',
     }),
     dict({
       'condition_key': '535',
-      'condition_text': 'Hinweis: Diese SG7 ist so oft mit AJT DE4465 = A80 zu wiederholen, bis die Rechnungsnummern der nicht stornierten Sonderrechnungen mit derselben Sonderrechnungsart wie sie in Sonderrechnung genannt ist die in diesem SG5 DOCDE1004 genannt ist, und sich auf dieselbe Rechnung beziehen, die die in diesem SG5 DOC DE1004 genannt ist.',
+      'condition_text': 'Hinweis: Diese SG7 ist so oft mit AJT DE4465 = A80 zu wiederholen, bis die Rechnungsnummern der nicht stornierten Sonderrechnungen mit derselben Sonderrechnungsart wie sie in Sonderrechnung genannt ist die in diesem SG5 DOC DE1004 genannt ist, und sich auf dieselbe Rechnung beziehen, die die in diesem SG5 DOC DE1004 genannt ist.',
       'edifact_format': 'REMADV',
     }),
     dict({
@@ -5901,7 +5901,7 @@
     }),
     dict({
       'condition_key': '21',
-      'condition_text': 'Wenn SG27 LIN++Z66 (Erforderliches Produkt Ad-hoc- Steuerkanal) vorhanden',
+      'condition_text': 'Wenn SG27 LIN++Z66 (Erforderliches Produkt Ad-hoc-Steuerkanal) vorhanden',
       'edifact_format': 'REQOTE',
     }),
     dict({
@@ -5951,7 +5951,7 @@
     }),
     dict({
       'condition_key': '31',
-      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3 „Konfigurationsprodukte Ad- Hoc-Steuerkanal“ enthalten sind.',
+      'condition_text': 'Es sind nur die Konfigurations-Produkte erlaubt, die in der Codeliste der Konfigurationen im Kapitel 4.3 „Konfigurationsprodukte Ad-Hoc-Steuerkanal“ enthalten sind.',
       'edifact_format': 'REQOTE',
     }),
     dict({
@@ -5986,7 +5986,7 @@
     }),
     dict({
       'condition_key': '38',
-      'condition_text': 'Wenn innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Wenn innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'REQOTE',
     }),
     dict({
@@ -6189,7 +6189,7 @@
     }),
     dict({
       'condition_key': '2065',
-      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt- Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / - überschreitung" gekennzeichnet ist.',
+      'condition_text': 'Diese SG28 ist so oft zu wiederholen, wie zu den unterschiedlichen Messprodukt-Position-Codes zu dem innerhalb derselben SG27 LIN im PIA+5 DE7140 (Erforderliches Produkt Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW) angegebenen Produkt ein Produkt angegeben ist, das in der Codeliste der Konfigurationen im Kapitel 4.4 „Messprodukte mit Konfigurationserlaubnis für Werte nach Typ 2 aus SMGW“ in der Spalte "Auslöser" mit dem Wert "Bei Schwellwertunter- / -überschreitung" gekennzeichnet ist.',
       'edifact_format': 'REQOTE',
     }),
   ])
@@ -6198,7 +6198,7 @@
   None
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS]
-  False
+  True
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS].1
   list([
@@ -6209,17 +6209,17 @@
     }),
     dict({
       'condition_key': '2',
-      'condition_text': 'Wenn UNH DE0070 (Übermittlungsfolgenum mer) mit 1 vorhanden',
+      'condition_text': 'Wenn UNH DE0070 (Übermittlungsfolgenummer) mit 1 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '3',
-      'condition_text': 'Bei Aufteilung, in der Nachricht mit der höchsten Übermittlungsfolgenum mer',
+      'condition_text': 'Bei Aufteilung, in der Nachricht mit der höchsten Übermittlungsfolgenummer',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '4',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfäng er) in der Rolle LF',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle LF',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6259,7 +6259,7 @@
     }),
     dict({
       'condition_key': '13',
-      'condition_text': 'Wenn SG4 STS+E01++Z01 (Status der Antwort: Zustimmung mitTerminänderung) nicht vorhanden',
+      'condition_text': 'Wenn SG4 STS+E01++Z01 (Status der Antwort: Zustimmung mit Terminänderung) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6304,7 +6304,7 @@
     }),
     dict({
       'condition_key': '24',
-      'condition_text': 'Wenn SG6 DTM+Z21 (Termin der Netznutzungsabrechnun g) vorhanden',
+      'condition_text': 'Wenn SG6 DTM+Z21 (Termin der Netznutzungsabrechnung) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6339,7 +6339,7 @@
     }),
     dict({
       'condition_key': '32',
-      'condition_text': 'Wenn mehr als ein SG8 SEQ+Z78 (Referenz auf die Lokationsbündelstrukt ur) vorhanden',
+      'condition_text': 'Wenn mehr als ein SG8 SEQ+Z78 (Referenz auf die Lokationsbündelstruktur) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6364,7 +6364,7 @@
     }),
     dict({
       'condition_key': '37',
-      'condition_text': 'Wenn Anmeldung/ Änderung befristet',
+      'condition_text': 'Wenn Anmeldung/Änderung befristet',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6399,7 +6399,7 @@
     }),
     dict({
       'condition_key': '52',
-      'condition_text': 'Wenn SG10 CCI+Z07++Z55/ Z56 (Profiltyp: sonstige verbrauchende Marktlokation / sonstige erzeugende Marktlokation) vorhanden',
+      'condition_text': 'Wenn SG10 CCI+Z07++Z55/Z56 (Profiltyp: sonstige verbrauchende Marktlokation / sonstige erzeugende Marktlokation) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6434,7 +6434,7 @@
     }),
     dict({
       'condition_key': '59',
-      'condition_text': 'Wenn mehr als eine SG8 SEQ+Z45 (Netznutzungsabrechnungsdat en der Marktlokation) mit einer Gruppen-/Artikel-ID im SG8 PIA+Z02 (Gruppenartikel- ID / Artikel-ID), welche mit 1- 08-1/2/3/4/5 beginnt, vorhanden',
+      'condition_text': 'Wenn mehr als eine SG8 SEQ+Z45 (Netznutzungsabrechnungsdaten der Marktlokation) mit einer Gruppen-/Artikel-ID im SG8 PIA+Z02 (Gruppenartikel-ID / Artikel-ID), welche mit 1-08-1/2/3/4/5 beginnt, vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6444,7 +6444,7 @@
     }),
     dict({
       'condition_key': '71',
-      'condition_text': 'Wenn Antwort aufZuordnung übermittelt wird',
+      'condition_text': 'Wenn Antwort auf Zuordnung übermittelt wird',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6539,27 +6539,27 @@
     }),
     dict({
       'condition_key': '101',
-      'condition_text': 'Wenn SG10 CCI+++ZA6 (Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+E14/ Z36 (TLP/ TEP/ TEP mit Ref. messung) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG10 CCI+++ZA6 (Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+E14/ Z36 (TLP/ TEP/ TEP mit Ref.messung) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '102',
-      'condition_text': 'Wenn SG10 CCI+++ZA6 (Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+Z36 (TEP mit Ref. messung) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG10 CCI+++ZA6 (Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+Z36 (TEP mit Ref.messung) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '103',
-      'condition_text': 'Wenn SG9 QTY+265 (Arbeit / Leistung für tagesparameterabhän gig e Marktlokation: Veranschlagte Jahresmenge Gesamt) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG9 QTY+265 (Arbeit / Leistung für tagesparameterabhängig e Marktlokation: Veranschlagte Jahresmenge Gesamt) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '104',
-      'condition_text': 'Wenn SG9 QTY+Z08 (Arbeit / Leistung für tagesparameterabhängig e Marktlokation: angepasste elektrische Arbeit nach Anhang D) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG9 QTY+Z08 (Arbeit / Leistung für tagesparameterabhängige Marktlokation: angepasste elektrische Arbeit nach Anhang D) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '105',
-      'condition_text': 'Wenn SG9 QTY+Z10 (Arbeit / Leistung für tagesparameterabhängig e Marktlokation: Leistung der Marktlokation) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG9 QTY+Z10 (Arbeit / Leistung für tagesparameterabhängige Marktlokation: Leistung der Marktlokation) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6574,7 +6574,7 @@
     }),
     dict({
       'condition_key': '108',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z45 (Netznutzungsabrechnungsdat en der Marktlokation) eine Gruppen-/Artikel-ID im SG8 PIA+Z02 (Gruppenartikel-ID / Artikel-ID), welche mit 1-08- 1/2/3/4/5 beginnt, vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z45 (Netznutzungsabrechnungsdaten der Marktlokation) eine Gruppen-/Artikel-ID im SG8 PIA+Z02 (Gruppenartikel-ID / Artikel-ID), welche mit 1-08-1/2/3/4/5 beginnt, vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6629,22 +6629,22 @@
     }),
     dict({
       'condition_key': '121',
-      'condition_text': 'Wenn in dem SEQ+Z03 (Zähleinrichtungsdate n) das SG8 RFF+Z14 (Referenz auf das Smartmeter-Gateway) nicht vorhanden',
+      'condition_text': 'Wenn in dem SEQ+Z03 (Zähleinrichtungsdaten) das SG8 RFF+Z14 (Referenz auf das Smartmeter-Gateway) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '123',
-      'condition_text': 'Wenn noch mindestens eine weitere SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung Smartmeter-Gateway) mit dem SG8 RFF+MG (Gerätenummer des Zählers) auf die gleiche Identifikation/ Nummer des Gerätes referenziert',
+      'condition_text': 'Wenn noch mindestens eine weitere SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung Smartmeter-Gateway) mit dem SG8 RFF+MG (Gerätenummer des Zählers) auf die gleiche Identifikation/Nummer des Gerätes referenziert',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '124',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z15 (Daten der Tranche) das RFF+Z20 (Referenz auf die ID der Tranche) nichtvorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z15 (Daten der Tranche) das RFF+Z20 (Referenz auf die ID der Tranche) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '125',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z76 (Messstellenbetriebsabrechnu ngsdaten der Marktlokation) im DE4347 des PIA Z02 (Gruppenartikel-ID / Artikel- ID) vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z76 (Messstellenbetriebsabrechnungsdaten der Marktlokation) im DE4347 des PIA Z02 (Gruppenartikel-ID / Artikel-ID) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6679,7 +6679,7 @@
     }),
     dict({
       'condition_key': '135',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MS (Nachrichtenabsender) in der Rolle MSBBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MS (Nachrichtenabsender) in der Rolle MSB',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6704,7 +6704,7 @@
     }),
     dict({
       'condition_key': '140',
-      'condition_text': 'Wenn im selben QTY im DE6063 Z34/Z35 (Zuschlag/ Abschlag) vorhanden',
+      'condition_text': 'Wenn im selben QTY im DE6063 Z34/Z35 (Zuschlag/Abschlag) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6714,7 +6714,7 @@
     }),
     dict({
       'condition_key': '142',
-      'condition_text': 'Wenn SG8 PIA+Z01+:Z04/ Z05 (Berechnung Tagesmitteltemperatur: vom Anbieter zur Verfügung gestellte - / Äquivalente Tagesmitteltemperatur) vorhanden',
+      'condition_text': 'Wenn SG8 PIA+Z01+:Z04/Z05 (Berechnung Tagesmitteltemperatur: vom Anbieter zur Verfügung gestellte - / Äquivalente Tagesmitteltemperatur) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6728,18 +6728,23 @@
       'edifact_format': 'UTILMDS',
     }),
     dict({
+      'condition_key': '146',
+      'condition_text': 'Wenn SG10 CCI+Z31++ZA9 (bereits ausg. Aggreg.verantw. in MaBiS: ÜNB) vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
       'condition_key': '147',
       'condition_text': 'Wenn in Anfrage vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '148',
-      'condition_text': 'Möglich wenn SG10 CCI+Z31++ZA9 (bereits ausg. Aggreg.verantw. in MaBiS: ÜNB) nicht vorhanden',
+      'condition_text': 'Möglich wenn SG10 CCI+Z31++ZA9 (bereits ausg. Aggreg. verantw. in MaBiS: ÜNB) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '156',
-      'condition_text': 'Wenn SG4 STS+7++ZP1/ ZR6 (Transaktionsgrund: Stammdatensynchronisa tion / -Stärkung der Bilanzkreistreue) vorhanden',
+      'condition_text': 'Wenn SG4 STS+7++ZP1/ ZR6 (Transaktionsgrund: Stammdatensynchronisation / -Stärkung der Bilanzkreistreue) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6779,7 +6784,7 @@
     }),
     dict({
       'condition_key': '179',
-      'condition_text': 'Wenn SG10 CCI+++ZB1 (Bereits ausgetauschte Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+E14/ Z36 (TLP/TEP / TEP mit Referenzmessung) vorhanden',
+      'condition_text': 'Wenn SG10 CCI+++ZB1 (Bereits ausgetauschte Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+E14/Z36 (TLP/TEP / TEP mit Referenzmessung) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6819,7 +6824,7 @@
     }),
     dict({
       'condition_key': '190',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt- Daten der Netzlokation) PIA+5+999100000072 1:Z12 vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt-Daten der Netzlokation) PIA+5+9991000000721:Z12 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6854,17 +6859,17 @@
     }),
     dict({
       'condition_key': '198',
-      'condition_text': 'Wenn SG4 STS+7++E03(Transaktion sgrund: Wechsel) vorhanden',
+      'condition_text': 'Wenn SG4 STS+7++E03(Transaktionsgrund: Wechsel) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '201',
-      'condition_text': 'Wenn die Marktlokation / Tranche nicht den ganzen Bilanzierungsmonat dem gleichen Tupel aus Bilanzkreis, Zeitreihentyp,Spannungsebene und Lieferant zugeordnet ist',
+      'condition_text': 'Wenn die Marktlokation / Tranche nicht den ganzen Bilanzierungsmonat dem gleichen Tupel aus Bilanzkreis, Zeitreihentyp, Spannungsebene und Lieferant zugeordnet ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '202',
-      'condition_text': 'Wenn SG4 STS+E01+ZG2 (Status der Antwort: Gültiges Ergebnis nach der Datenprüfung) vorhanden Beschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Wenn SG4 STS+E01+ZG2 (Status der Antwort: Gültiges Ergebnis nach der Datenprüfung) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6904,7 +6909,7 @@
     }),
     dict({
       'condition_key': '215',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z03 (Zähleinrichtungsdate n) SG10 CCI+++E13 CAV+MME (Zählertyp: mME) vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z03 (Zähleinrichtungsdaten) SG10 CCI+++E13 CAV+MME (Zählertyp: mME) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6939,7 +6944,7 @@
     }),
     dict({
       'condition_key': '224',
-      'condition_text': 'Wenn SG4 STS+7++ZP0/ ZP2 (Transaktionsgrund: Stammdatensynchronisa tion Beginn der Aggregationsverantwort ung/ Stammdatensynchronisa tion Korrektur des Beginns der Aggregationsverantwort ung) vorhanden',
+      'condition_text': 'Wenn SG4 STS+7++ZP0/ ZP2 (Transaktionsgrund: Stammdatensynchronisation Beginn der Aggregationsverantwortung/ Stammdatensynchronisation Korrektur des Beginns der Aggregationsverantwortung) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6954,7 +6959,7 @@
     }),
     dict({
       'condition_key': '230',
-      'condition_text': 'Sich ergebendes Datum/ bzw. Endedatum des Turnuszeitraums aus DTM+Z21 (Termin der Netznutzungsabrechnun g) und DTM+Z09 (Nächste Netznutzungsabrechnun g) muss >= DTM+92 (Beginn zum) sein',
+      'condition_text': 'Sich ergebendes Datum/ bzw. Endedatum des Turnuszeitraums aus DTM+Z21 (Termin der Netznutzungsabrechnung) und DTM+Z09 (Nächste Netznutzungsabrechnung) muss >= DTM+92 (Beginn zum) sein',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6974,12 +6979,12 @@
     }),
     dict({
       'condition_key': '235',
-      'condition_text': 'Wenn das RFF+Z19 (Messlokation) aus dieser SG8 auf das gleiche SG5 LOC+Z17 (Messlokation), wie ein RFF+Z19 (Messlokation) aus einer SG8 SEQ+Z03 (Zähleinrichtungsdate n), in dem SG10 CCI+++E13 CAV+MME (Zählertyp: mME) nicht vorhanden ist, referenziert',
+      'condition_text': 'Wenn das RFF+Z19 (Messlokation) aus dieser SG8 auf das gleiche SG5 LOC+Z17 (Messlokation), wie ein RFF+Z19 (Messlokation) aus einer SG8 SEQ+Z03 (Zähleinrichtungsdaten), in dem SG10 CCI+++E13 CAV+MME (Zählertyp: mME) nicht vorhanden ist, referenziert',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '237',
-      'condition_text': 'Wenn in derselben SG8 im DE7140 des PIA+Z02 (Gruppenartikel-ID / Artikel- ID) eine Gruppenartikel-ID / Artikel-ID mit 1-06 (entspricht Entgelte des Messstellenbetriebs bei kME) beginnt',
+      'condition_text': 'Wenn in derselben SG8 im DE7140 des PIA+Z02 (Gruppenartikel-ID / Artikel-ID) eine Gruppenartikel-ID / Artikel-ID mit 1-06 (entspricht Entgelte des Messstellenbetriebs bei kME) beginnt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -6999,17 +7004,17 @@
     }),
     dict({
       'condition_key': '241',
-      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle MSBBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Wenn MP-ID in SG2 NAD+MR (Nachrichtenempfänger) in der Rolle MSB',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '243',
-      'condition_text': 'Wenn SG10 CCI+6++ZA8 (Aggreg. verantw. NB) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG10 CCI+6++ZA8 (Aggreg.verantw. NB) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '244',
-      'condition_text': 'Wenn SG10 CCI+6++ZA9 (Aggreg. verantw. ÜNB) in dieser SG8 vorhanden',
+      'condition_text': 'Wenn SG10 CCI+6++ZA9 (Aggreg.verantw. ÜNB) in dieser SG8 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7029,7 +7034,7 @@
     }),
     dict({
       'condition_key': '249',
-      'condition_text': 'Innerhalb eines SG4 IDE müssen alle DE1131 der SG4Beschreibung Nicht bila.rel. Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung Anfrage an LF Anfrage Anfrage Anfrage an LF Anfrage an LF Anfrage Kommunikation von MSB an NB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB LF an NB [Verteiler] an MSB an MSB an LF [Berechtigt] [Verteiler] an LF LF an NB [Berechtigt] Prüfidentifikator 55133 55134 55135 55136 55137 55138STS+E01 den identischen Wert enthalten',
+      'condition_text': 'Innerhalb eines SG4 IDE müssen alle DE1131 der SG4 STS+E01 den identischen Wert enthalten',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7054,22 +7059,22 @@
     }),
     dict({
       'condition_key': '256',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS- Daten der Zähleinrichtung / Smartmeter-Gateway) das PIA+5+1-b?:1.8.e / 1-b?:2.8.e vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway) das PIA+5+1-b?:1.8.e / 1-b?:2.8.e vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '257',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS- Daten der Marktlokation) das PIA+5+1-b?:1.9.e vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) das PIA+5+1-b?:1.9.e vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '259',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-01, 1- 03, 1-05 enthalten ist',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-01, 1-03, 1-05 enthalten ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '261',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-07-1/2, 1-10-1/2/ 4/5/6/7/8/9, 1-11-1 beginnt',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-07-1/2, 1-10-1/2/4/5/6/7/8/9, 1-11-1 beginnt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7089,7 +7094,7 @@
     }),
     dict({
       'condition_key': '266',
-      'condition_text': 'Wenn SG10 CCI+++ZB1 (Bereits ausgetauschte Prognosegrundlage derMarktlokation: Prognose auf Basis von Profilen) CAV+Z36 (TEP m. Referenzmessung) vorhanden',
+      'condition_text': 'Wenn SG10 CCI+++ZB1 (Bereits ausgetauschte Prognosegrundlage der Marktlokation: Prognose auf Basis von Profilen) CAV+Z36 (TEP m. Referenzmessung) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7099,22 +7104,22 @@
     }),
     dict({
       'condition_key': '268',
-      'condition_text': 'Wenn der Code im DE3207 in der "EDI@Energy Codeliste der europäischen Ländercodes" in der Spalte "PLZ vorhanden" ein "X" aufgeführt istBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Wenn der Code im DE3207 in der "EDI@Energy Codeliste der europäischen Ländercodes" in der Spalte "PLZ vorhanden" ein "X" aufgeführt ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '269',
-      'condition_text': 'Es sind alle OBIS- Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap.3 anzugeben welche an der Tranche erforderlich sind',
+      'condition_text': 'Es sind alle OBIS-Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap.3 anzugeben welche an der Tranche erforderlich sind',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '270',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-02, 1- 04, 1-06, 1-09 beginnt',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-02, 1-04, 1-06, 1-09 beginnt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '273',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway) das PIA+5+1-b?:1.8.e / 1-b?:2.8.e / 1-b?:3.8.e / 1-b?:4.8.e / 1-b?:5. 8.e / 1-b?:6.8.e / 1- b?:7.8.e / 1-b?:8.8.e / 1-b?:1.8.63 vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway) das PIA+5+1-b?:1.8.e / 1-b?:2.8.e / 1-b?:3.8.e / 1-b?:4.8.e / 1-b?:5.8.e / 1-b?:6.8.e / 1-b?:7.8.e / 1-b?:8.8.e / 1-b?:1.8.63 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7134,7 +7139,7 @@
     }),
     dict({
       'condition_key': '282',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 1-01-6-005, 1-01-9-001, 1-07-3-001, 1- 08-1-001, 1-08-3-001, 1-08- 4-001/002/003/004, 1-10-3- 001 enthalten ist',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 1-01-6-005, 1-01-9-001, 1-07-3-001, 1-08-1-001, 1-08-3-001, 1-08-4-001/002/003/004, 1-10-3-001 enthalten ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7144,17 +7149,17 @@
     }),
     dict({
       'condition_key': '284',
-      'condition_text': 'Erlaubte Codes aus der Codeliste der Gruppenartikel- und Artikel-ID sind in der Spalte UTILMD/ Codeverwendung mit X gekennzeichnet',
+      'condition_text': 'Erlaubte Codes aus der Codeliste der Gruppenartikel- und Artikel-ID sind in der Spalte UTILMD/Codeverwendung mit X gekennzeichnet',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '285',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-3- AGS angegeben ist',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-3-AGS angegeben ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '286',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-1/ 2/4/5-AGS-KG',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-1/2/4/5-AGS-KG',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7164,12 +7169,12 @@
     }),
     dict({
       'condition_key': '288',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS- Daten der Marktlokation) das PIA+5+1-b?:2.9.e vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) das PIA+5+1-b?:2.9.e vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '290',
-      'condition_text': 'Wenn der Objektcode im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstrukt ur) im DE1154 derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) in einem weiteren SG8 SEQ+Z58 vorhanden ist',
+      'condition_text': 'Wenn der Objektcode im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstruktur) im DE1154 derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) in einem weiteren SG8 SEQ+Z58 vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7249,12 +7254,12 @@
     }),
     dict({
       'condition_key': '314',
-      'condition_text': 'Es sind alle OBIS- Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap. 3 anzugeben, welche an der Marktlokation erforderlich sind. Der Mindestumfang der OBIS-Kennzahlen ergibt sich aus den genannten Messprodukt-Codes dem Kap. 5.1 des Dokumentes "Codeliste der Konfigurationen"',
+      'condition_text': 'Es sind alle OBIS-Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap. 3 anzugeben, welche an der Marktlokation erforderlich sind. Der Mindestumfang der OBIS-Kennzahlen ergibt sich aus den genannten Messprodukt-Codes dem Kap. 5.1 des Dokumentes "Codeliste der Konfigurationen"',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '316',
-      'condition_text': 'Wenn in derselben SG8 das RFF+Z14 (Smartmeter- Gateway) nicht vorhanden',
+      'condition_text': 'Wenn in derselben SG8 das RFF+Z14 (Smartmeter-Gateway) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7274,12 +7279,12 @@
     }),
     dict({
       'condition_key': '322',
-      'condition_text': 'Wenn im DE3155 inBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167demselben COM der Code TE / FX / AJ / AL vorhanden ist',
+      'condition_text': 'Wenn im DE3155 in demselben COM der Code TE / FX / AJ / AL vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '323',
-      'condition_text': 'Es sind alle OBIS- Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap. 3. anzugeben, welche an der Zähleinrichtung genutzt werden. Der Mindestumfang der OBIS-Kennzahlen ergibt sich aus den genannten Messprodukt-Codes dem Kap. 5.1 des Dokumentes "Codeliste der Konfigurationen"',
+      'condition_text': 'Es sind alle OBIS-Kennzahlen gem. EDI@Energy Codeliste der OBIS-Kennzahlen und Medien für den deutschen Energiemarkt Kap. 3. anzugeben, welche an der Zähleinrichtung genutzt werden. Der Mindestumfang der OBIS-Kennzahlen ergibt sich aus den genannten Messprodukt-Codes dem Kap. 5.1 des Dokumentes "Codeliste der Konfigurationen"',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7294,7 +7299,7 @@
     }),
     dict({
       'condition_key': '329',
-      'condition_text': 'Wenn in dieser SG4 IDE+24 das STS+E01++A03: E_0096 bzw. A04:E_0097 nicht vorhanden',
+      'condition_text': 'Wenn in dieser SG4 IDE+24 das STS+E01++A03:E_0096 bzw. A04:E_0097 nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7314,12 +7319,12 @@
     }),
     dict({
       'condition_key': '335',
-      'condition_text': 'Wenn im SG8 SEQ+Z78 RFF+Z31 "Referenz auf die Lokationsbündelstruktur " im DE1153 der Code Z31 "Lokationsbündelstruktu r" vorhanden ist',
+      'condition_text': 'Wenn im SG8 SEQ+Z78 RFF+Z31 "Referenz auf die Lokationsbündelstruktur" im DE1153 der Code Z31 "Lokationsbündelstruktur" vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '336',
-      'condition_text': 'Wenn in Änderungsmeldung gefülltBeschreibung Nicht bila.rel. Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung Anfrage an LF Anfrage Anfrage Anfrage an LF Anfrage an LF Anfrage Kommunikation von MSB an NB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB LF an NB [Verteiler] an MSB an MSB an LF [Berechtigt] [Verteiler] an LF LF an NB [Berechtigt] Prüfidentifikator 55133 55134 55135 55136 55137 55138',
+      'condition_text': 'Wenn in Änderungsmeldung gefüllt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7364,7 +7369,7 @@
     }),
     dict({
       'condition_key': '345',
-      'condition_text': 'Wenn SG5 LOC+Z17 (Messlokation) vorhandenBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Wenn SG5 LOC+Z17 (Messlokation) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7439,7 +7444,7 @@
     }),
     dict({
       'condition_key': '365',
-      'condition_text': 'Wenn in dieser SG4 IDE+24 das STS+E01++A04: E_0047/E_0014 bzw. A03: E_0049/E_0004 nicht vorhanden',
+      'condition_text': 'Wenn in dieser SG4 IDE+24 das STS+E01++A04:E_0047/E_0014 bzw. A03:E_0049/E_0004 nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7459,7 +7464,7 @@
     }),
     dict({
       'condition_key': '370',
-      'condition_text': 'Wenn SG10 CAV+TLS/ TES/BIT/GET/GAT/SOT/ WNT/WFT/WAT',
+      'condition_text': 'Wenn SG10 CAV+TLS/TES/BIT/GET/GAT/SOT/WNT/WFT/WAT',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7469,7 +7474,7 @@
     }),
     dict({
       'condition_key': '372',
-      'condition_text': 'Wenn SG10 CAV+TES/ BIT/GET/GAT/SOT/WNT/ WFT/WAT vorhanden',
+      'condition_text': 'Wenn SG10 CAV+TES/BIT/GET/GAT/SOT/WNT/WFT/WAT vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7479,7 +7484,7 @@
     }),
     dict({
       'condition_key': '375',
-      'condition_text': 'Für die ID im SG5 LOC+Z15 (MaBiS-Zählpunkt) DE3225, wenn SG8+Z24(Daten der Überführungszeitreihe) nicht vorhanden',
+      'condition_text': 'Für die ID im SG5 LOC+Z15 (MaBiS-Zählpunkt) DE3225, wenn SG8+Z24 (Daten der Überführungszeitreihe) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7499,7 +7504,7 @@
     }),
     dict({
       'condition_key': '379',
-      'condition_text': 'Wenn SG10 CCI+15++Z21 (Überführungszeitreihentyp) CAV+ Code für EEG- Überführungszeitreihen (ausgenommen AU1) vorhanden',
+      'condition_text': 'Wenn SG10 CCI+15++Z21 (Überführungszeitreihentyp) CAV+ Code für EEG-Überführungszeitreihen (ausgenommen AU1) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7519,17 +7524,17 @@
     }),
     dict({
       'condition_key': '387',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS Daten der Marktlokation) eine OBIS- Kennzahl für Energiemenge im PIA+5 vorhanden und es sich lt. Codeliste OBIS um eine OBIS mit zugeordneter Zählzeit handelt (Tarif: e = 1 .. 62)',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS Daten der Marktlokation) eine OBIS-Kennzahl für Energiemenge im PIA+5 vorhanden und es sich lt. Codeliste OBIS um eine OBIS mit zugeordneter Zählzeit handelt (Tarif: e = 1 .. 62)',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '389',
-      'condition_text': 'Wenn mehr als eine SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway), die mit dem RFF+MG/ Z14 (Referenz auf die Gerätenummer) auf die gleiche Gerätenummer referenziert, mit einer OBIS-Kennzahl der Werteart "Zählerstand" im PIA+5 vorhanden',
+      'condition_text': 'Wenn mehr als eine SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway), die mit dem RFF+MG/Z14 (Referenz auf die Gerätenummer) auf die gleiche Gerätenummer referenziert, mit einer OBIS-Kennzahl der Werteart "Zählerstand" im PIA+5 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '390',
-      'condition_text': 'Wenn mindestens eine weitere SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter- Gateway), die mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation wie in dieser SG referenziert und mit dem RFF+MG / Z14 (Referenz auf die Gerätenummer / Referenz auf das SMGw) auf die gleiche Gerätenummer wie in dieser SG referenziert und mit dem SG8 RFF+AGK (Konfigurations-ID auf die gleich Konfigurations-ID referenziert (wenn diese vorhanden), und auch mit einer OBIS- Kennzahl für Zählerstand im PIA+5 vorhanden',
+      'condition_text': 'Wenn mindestens eine weitere SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway), die mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation wie in dieser SG referenziert und mit dem RFF+MG / Z14 (Referenz auf die Gerätenummer / Referenz auf das SMGw) auf die gleiche Gerätenummer wie in dieser SG referenziert und mit dem SG8 RFF+AGK (Konfigurations-ID auf die gleich Konfigurations-ID referenziert (wenn diese vorhanden), und auch mit einer OBIS-Kennzahl für Zählerstand im PIA+5 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7549,7 +7554,7 @@
     }),
     dict({
       'condition_key': '394',
-      'condition_text': 'Wenn in diesem PIA der Code im Format n1-n2-n1- n8-n2 angegeben ist',
+      'condition_text': 'Wenn in diesem PIA der Code im Format n1-n2-n1-n8-n2 angegeben ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7559,27 +7564,27 @@
     }),
     dict({
       'condition_key': '396',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS- Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '397',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-1/ 1-08-4 beginnt',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-1/1-08-4 beginnt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '398',
-      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-2/ 1-08-5 beginnt',
+      'condition_text': 'Wenn in diesem PIA der Code im DE7140 mit 1-08-2/1-08-5 beginnt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '399',
-      'condition_text': 'Wenn im SG8 SEQ+Z78 RFF+Z31 (Referenz auf die Lokationsbündelstruktur) im DE1153 der Code Z31 (Lokationsbündelstruktur ) vorhanden ist und im DE1154 (ID der Lokationsbündelstruktur) der Code 9992 00000 001 8 nicht vorhanden ist.',
+      'condition_text': 'Wenn im SG8 SEQ+Z78 RFF+Z31 (Referenz auf die Lokationsbündelstruktur) im DE1153 der Code Z31 (Lokationsbündelstruktur) vorhanden ist und im DE1154 (ID der Lokationsbündelstruktur) der Code 9992 00000 001 8 nicht vorhanden ist.',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '402',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS- Daten der Zähleinrichtung / Smartmeter-Gateway) eine OBIS-Kennzahl der Werteart "Zählerstand" im PIA+5 vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z20 (OBIS-Daten der Zähleinrichtung / Smartmeter-Gateway) eine OBIS-Kennzahl der Werteart "Zählerstand" im PIA+5 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7588,8 +7593,43 @@
       'edifact_format': 'UTILMDS',
     }),
     dict({
+      'condition_key': '405',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '406',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Wirkarbeit und höchste 1/4 Stunde im Monat im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '407',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z02 (OBIS-Daten der Marktlokation) eine OBIS-Kennzahl für Blindarbeit im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '408',
+      'condition_text': 'Wenn eine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '409',
+      'condition_text': 'Wenn keine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und kumuliert im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '410',
+      'condition_text': 'Wenn eine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8, mit einer OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '411',
+      'condition_text': 'Wenn keine SG8 SEQ+Z02 (OBIS-Daten der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation refe-renziert wie das RFF+Z18 (Referenz auf die ID der Marktlokation) in dieser SG8,, mit einer OBIS-Kennzahl für Wirkarbeit und 1/4 Stunde im PIA+5 vorhanden',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
       'condition_key': '412',
-      'condition_text': 'Es sind ausschließlich Konfigurationsprodukt -Codes der "EDI@Energy Codeliste der Konfigurationen" aus Kapitel 4.2 Konfigurationsprodukt e Leistungskurvendefinit ion erlaubt',
+      'condition_text': 'Es sind ausschließlich Konfigurationsprodukt-Codes der "EDI@Energy Codeliste der Konfigurationen" aus Kapitel 4.2 Konfigurationsprodukte Leistungskurvendefinition erlaubt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7598,8 +7638,13 @@
       'edifact_format': 'UTILMDS',
     }),
     dict({
+      'condition_key': '419',
+      'condition_text': 'Wenn in diesem Datenelement kein anderes Paket in dieser SG10 in der selben SG8 SEQ zur Möglichkeit der Angabe von mindestens einem anderen Code führt.',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
       'condition_key': '420',
-      'condition_text': 'Wenn in dieser SG8 das RFF+Z14 (Smartmeter- Gateway) vorhanden ist',
+      'condition_text': 'Wenn in dieser SG8 das RFF+Z14 (Smartmeter-Gateway) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7609,37 +7654,67 @@
     }),
     dict({
       'condition_key': '425',
-      'condition_text': 'Messprodukt-Code aus den Kapitel 2.1 "Standard- Messprodukte der Marktlokation" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus den Kapitel 2.1 "Standard-Messprodukte der Marktlokation" der Codeliste der Konfigurationen',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '426',
-      'condition_text': 'Messprodukt-Code aus den Kapitel 2.2 "Standard- Messprodukte der Tranche" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus den Kapitel 2.2 "Standard-Messprodukte der Tranche" der Codeliste der Konfigurationen',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '427',
-      'condition_text': 'Messprodukt-Code aus den Kapitel 2.3 "Standard- Messprodukte der Messlokation" der Codeliste der Konfigurationen',
+      'condition_text': 'Messprodukt-Code aus den Kapitel 2.3 "Standard-Messprodukte der Messlokation" der Codeliste der Konfigurationen',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '428',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard- Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard-Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '429',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z19 (Erforderliches Messprodukt der Messlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.3.1 Standard- Messprodukt der Messlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z19 (Erforderliches Messprodukt der Messlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.3.1 Standard-Messprodukt der Messlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '430',
+      'condition_text': 'Wenn eine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5+ 9991000000078:Z11 (für Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '431',
+      'condition_text': 'Wenn keine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5+ 9991000000078:Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '432',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+9991000000078: Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+ 9991000000078:Z11 (Wirkarbeit Lastgang 1/4 stündlich) vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '433',
+      'condition_text': 'Wenn keine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard-Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '434',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation) das PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2. Codeliste der Standard-Messprodukte Strom für Werte nach Typ 1 mit der Werteigenschaft „Blindarbeit“ vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '435',
+      'condition_text': 'Wenn eine andere SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), mit dem RFF+Z18 (Referenz auf die ID der Marktlokation) auf die gleiche ID einer Marktlokation referenziert, mit PIA+5 DE7140 mit einem Messprodukt aus Codeliste der Konfigurationen Kapitel 2.1.1 Standard-Messprodukt der Marktlokation mit der Wahlmöglichkeit der Zuordnung einer Zählzeit vorhanden ist',
+      'edifact_format': 'UTILMDS',
+    }),
+    dict({
+      'condition_key': '436',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z27 (Erforderliches Messprodukt der Marktlokation), das PIA+5+ 9991000000086:Z11 (Wirkarbeit höchste 1/4 Stunde im Monat) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '437',
-      'condition_text': 'Wenn in dieser DG4 das STS+E01+++A06:E:0502vorhanden',
+      'condition_text': 'Wenn in dieser DG4 das STS+E01+++A06:E:0502 vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7659,7 +7734,7 @@
     }),
     dict({
       'condition_key': '441',
-      'condition_text': 'Wenn im SG8+SEQ+Z03 (Zähleinrichtungsdate n) für die in diesem RFF DE1154 genannte Gerätenummer eines Zählers das RFF+Z14 (Referenz auf das Smartmeter-Gateway) nicht vorhanden ist',
+      'condition_text': 'Wenn im SG8+SEQ+Z03 (Zähleinrichtungsdaten) für die in diesem RFF DE1154 genannte Gerätenummer eines Zählers das RFF+Z14 (Referenz auf das Smartmeter-Gateway) nicht vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7669,12 +7744,12 @@
     }),
     dict({
       'condition_key': '444',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt- Daten der Netzlokation) das PIA+5 (Produkt- Daten der Netzlokation) nicht vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt-Daten der Netzlokation) das PIA+5 (Produkt-Daten der Netzlokation) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '445',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt- Daten der Netzlokation) das SG10 CCI+11 (Details zum Produkt der Netzlokation) nicht vorhanden',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z60 (Produkt-Daten der Netzlokation) das SG10 CCI+11 (Details zum Produkt der Netzlokation) nicht vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7714,7 +7789,7 @@
     }),
     dict({
       'condition_key': '453',
-      'condition_text': 'Wenn bei der Bestellung ein Messprodukt der Codeliste der Konfigurationen aus dem Kapitel 4.4 mit dem Auslöser „Bei Schwellwertunter-/ - überschreitung“ mit selbständiger Änderungsmöglichkeit bestellt wurde',
+      'condition_text': 'Wenn bei der Bestellung ein Messprodukt der Codeliste der Konfigurationen aus dem Kapitel 4.4 mit dem Auslöser „Bei Schwellwertunter-/ -überschreitung“ mit selbständiger Änderungsmöglichkeit bestellt wurde',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7724,7 +7799,7 @@
     }),
     dict({
       'condition_key': '455',
-      'condition_text': 'Das Bilanzierungsende- Datum muss größer sein, als das Bilanzierungsbeginn Datum in der SG8 „Datenstand des ÜNB“ , SG 9 Energiemenge DZÜ Anteil',
+      'condition_text': 'Das Bilanzierungsende-Datum muss größer sein, als das Bilanzierungsbeginn Datum in der SG8 „Datenstand des ÜNB“ , SG 9 Energiemenge DZÜ Anteil',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7764,7 +7839,7 @@
     }),
     dict({
       'condition_key': '463',
-      'condition_text': 'Wenn in derselben SG10 das CCI+Z61++ZF9 (Kunde erfüllt die Voraussetzung nach EnFG) vorhandenBeschreibung Nicht bila.rel. Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung Anfrage an LF Anfrage Anfrage Anfrage an LF Anfrage an LF Anfrage Kommunikation von MSB an NB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB LF an NB [Verteiler] an MSB an MSB an LF [Berechtigt] [Verteiler] an LF LF an NB [Berechtigt] Prüfidentifikator 55133 55134 55135 55136 55137 55138',
+      'condition_text': 'Wenn in derselben SG10 das CCI+Z61++ZF9 (Kunde erfüllt die Voraussetzung nach EnFG) vorhanden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7814,12 +7889,12 @@
     }),
     dict({
       'condition_key': '473',
-      'condition_text': 'Wenn im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstrukt ur) das DE1156 (Fortlaufende Nummer eines Lokationsbündels im Geschäftsvorfall) in derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) nicht vorhanden ist',
+      'condition_text': 'Wenn im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstruktur) das DE1156 (Fortlaufende Nummer eines Lokationsbündels im Geschäftsvorfall) in derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) nicht vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '474',
-      'condition_text': 'Wenn im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstrukt ur) das DE1156 Fortlaufende Nummer eines Lokationsbündels im Geschäftsvorfall) in derselben SG8 SEQ+Z58 Zuordnung Lokation zum Objektcode des Lokationsbündels) vorhanden ist',
+      'condition_text': 'Wenn im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstruktur) das DE1156 Fortlaufende Nummer eines Lokationsbündels im Geschäftsvorfall) in derselben SG8 SEQ+Z58 Zuordnung Lokation zum Objektcode des Lokationsbündels) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7844,7 +7919,7 @@
     }),
     dict({
       'condition_key': '479',
-      'condition_text': 'Wenn der Objektcode im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstrukt ur) im DE1154 derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) in einem weiteren SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) vorhanden ist',
+      'condition_text': 'Wenn der Objektcode im RFF+Z33 (Referenz auf den Objektcode in der Lokationsbündelstruktur) im DE1154 derselben SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) in einem weiteren SG8 SEQ+Z58 (Zuordnung Lokation zum Objektcode des Lokationsbündels) vorhanden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7902,7 +7977,7 @@
     }),
     dict({
       'condition_key': '505',
-      'condition_text': 'Hinweis: Je zugeordneter ID und je EEG- Überführungszeitreihe ein Vorgang erforderlich',
+      'condition_text': 'Hinweis: Je zugeordneter ID und je EEG-Überführungszeitreihe ein Vorgang erforderlich',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7932,17 +8007,17 @@
     }),
     dict({
       'condition_key': '513',
-      'condition_text': 'Hinweis: Bei Anwendung dieser Segmentgruppe vor dem 01.10.2024 sind die Codes in diesem Segment noch nicht gültig. Somit wird der Geschäftsvorfall mit einer Verarbeitbarkeitsfehlermeldu ng mit Fehlercode Z39 (Code nicht aus erlaubtem Wertebereich“) abgelehnt werden',
+      'condition_text': 'Hinweis: Bei Anwendung dieser Segmentgruppe vor dem 01.10.2024 sind die Codes in diesem Segment noch nicht gültig. Somit wird der Geschäftsvorfall mit einer Verarbeitbarkeitsfehlermeldung mit Fehlercode Z39 (Code nicht aus erlaubtem Wertebereich“) abgelehnt werden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '514',
-      'condition_text': 'Hinweis: Es darf nur eine Information im DE3148 übermittelt werden Beschreibung Nicht bila.rel. Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung Anfrage an LF Anfrage Anfrage Anfrage an LF Anfrage an LF Anfrage Kommunikation von MSB an NB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB LF an NB [Verteiler] an MSB an MSB an LF [Berechtigt] [Verteiler] an LF LF an NB [Berechtigt] Prüfidentifikator 55133 55134 55135 55136 55137 55138',
+      'condition_text': 'Hinweis: Es darf nur eine Information im DE3148 übermittelt werden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '515',
-      'condition_text': 'Hinweis: Für den ZP derLieferantensummenZR anzugeben',
+      'condition_text': 'Hinweis: Für den ZP der LieferantensummenZR anzugeben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -7987,7 +8062,7 @@
     }),
     dict({
       'condition_key': '528',
-      'condition_text': 'Hinweis: Es ist das Datum/ Daten aus der Anfrage zu verwendenBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Hinweis: Es ist das Datum/ Daten aus der Anfrage zu verwenden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8002,7 +8077,7 @@
     }),
     dict({
       'condition_key': '556',
-      'condition_text': 'Hinweis: Wenn keine Korrespondenzanschrift des Endverbrauchers/ Kunden vorliegt, ist die Anschrift der Marktlokation zu übermitteln',
+      'condition_text': 'Hinweis: Wenn keine Korrespondenzanschrift des Endverbrauchers/Kunden vorliegt, ist die Anschrift der Marktlokation zu übermitteln',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8012,7 +8087,7 @@
     }),
     dict({
       'condition_key': '559',
-      'condition_text': 'Hinweis: Die Korrespondenzanschrift des Endverbrauchers/ Kunden wird nicht zur Identifikation genutzt',
+      'condition_text': 'Hinweis: Die Korrespondenzanschrift des Endverbrauchers/Kunden wird nicht zur Identifikation genutzt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8087,7 +8162,7 @@
     }),
     dict({
       'condition_key': '580',
-      'condition_text': 'Hinweis: Ersatzbelieferung gibt es nur bei - Marktlokationen in der Niederspannung, die kein Haushaltskunde gem. EnWG sind und die nicht mehr der gesetzlichen Ersatzversorgung (drei Monate) unterliegen und - für Marktlokationen, die in Mittelspannung/Hochspannung einer Versorgung zugeführt werden sollen. Grundlage für eine Ersatzbelieferung ist die bilaterale Vereinbarung.',
+      'condition_text': 'Hinweis: Ersatzbelieferung gibt es nur bei - Marktlokationen in der Niederspannung, die kein Haushaltskunde gem. EnWG sind und die nicht mehr der gesetzlichen Ersatzversorgung (drei Monate) unterliegen und - für Marktlokationen, die in Mittelspannung/ Hochspannung einer Versorgung zugeführt werden sollen. Grundlage für eine Ersatzbelieferung ist die bilaterale Vereinbarung.',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8127,7 +8202,7 @@
     }),
     dict({
       'condition_key': '598',
-      'condition_text': 'Hinweis: Die Übermittlung dieser Angabe dient dazu, dass der LF auch bei iMS gemessenen Marktlokationen mit Prognosegrundlage auf Basis von Werten einen belastbare Informationfür die Energiebeschaffung hat',
+      'condition_text': 'Hinweis: Die Übermittlung dieser Angabe dient dazu, dass der LF auch bei iMS gemessenen Marktlokationen mit Prognosegrundlage auf Basis von Werten einen belastbare Information für die Energiebeschaffung hat',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8177,7 +8252,7 @@
     }),
     dict({
       'condition_key': '613',
-      'condition_text': 'Hinweis: Der Code wird verwendet um die Aggregationsverantwort ung einer Marktlokation auf den ÜNB zu übertragen',
+      'condition_text': 'Hinweis: Der Code wird verwendet um die Aggregationsverantwortung einer Marktlokation auf den ÜNB zu übertragen',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8207,7 +8282,7 @@
     }),
     dict({
       'condition_key': '619',
-      'condition_text': 'Hinweis: Für die selbständige Änderungsmöglichkeit der Schwellwertunter- / -über- schreitung',
+      'condition_text': 'Hinweis: Für die selbständige Änderungsmöglichkeit der Schwellwertunter- / -über-schreitung',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8267,17 +8342,17 @@
     }),
     dict({
       'condition_key': '631',
-      'condition_text': 'Hinweis: Es ist die Listennummer aus der Lieferanten- bzw. Bilanzierungsgebietsclearinglis te zu verwenden',
+      'condition_text': 'Hinweis: Es ist die Listennummer aus der Lieferanten- bzw. Bilanzierungsgebietsclearingliste zu verwenden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '632',
-      'condition_text': 'Hinweis: Es ist die Listennummer aus der Lieferanten-ausfallarbeits- clearingliste zu verwenden',
+      'condition_text': 'Hinweis: Es ist die Listennummer aus der Lieferanten-ausfallarbeits-clearingliste zu verwenden',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '635',
-      'condition_text': 'Hinweis: Wenn SG4 STS+E01++Z35 (Status der Antwort: Ablehnung der Abmeldeanfrage)vorhanden, sind die Identifikatoren aller Tranchen anzugeben zu denen eine Ablehnung der Abmelde-anfrage vorliegt',
+      'condition_text': 'Hinweis: Wenn SG4 STS+E01++Z35 (Status der Antwort: Ablehnung der Abmeldeanfrage) vorhanden, sind die Identifikatoren aller Tranchen anzugeben zu denen eine Ablehnung der Abmelde-anfrage vorliegt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8322,7 +8397,7 @@
     }),
     dict({
       'condition_key': '644',
-      'condition_text': 'Hinweis: Wenn in der zugehörigenAnmeldung (55001) in diesem Segment "Einzug in Neuanlage" (SG4 STS+7++E02) enthalten ist, wird in diesem Geschäftsvorfall der Code E01 verwendet',
+      'condition_text': 'Hinweis: Wenn in der zugehörigen Anmeldung (55001) in diesem Segment "Einzug in Neuanlage" (SG4 STS+7++E02) enthalten ist, wird in diesem Geschäftsvorfall der Code E01 verwendet',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8362,7 +8437,7 @@
     }),
     dict({
       'condition_key': '654',
-      'condition_text': 'Hinweis: Es sindausschließlich die Daten zum Meldepunkt anzugeben, die für den in NAD+MR (Nachrichtenempfäng er) adressierten Marktpartner relevant ist',
+      'condition_text': 'Hinweis: Es sind ausschließlich die Daten zum Meldepunkt anzugeben, die für den in NAD+MR (Nachrichtenempfänger) adressierten Marktpartner relevant ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8372,17 +8447,17 @@
     }),
     dict({
       'condition_key': '656',
-      'condition_text': 'Hinweis: Anzugeben wenn der NB den Use-Case „Stammdatenänderung NB (verantwortlich) ausgehend“ für die Änderung der Aggregationsverantwort ung vom ÜNB auf NB gegenüber LF und MSB durchgeführt hat',
+      'condition_text': 'Hinweis: Anzugeben wenn der NB den Use-Case „Stammdatenänderung NB (verantwortlich) ausgehend“ für die Änderung der Aggregationsverantwortung vom ÜNB auf NB gegenüber LF und MSB durchgeführt hat',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '657',
-      'condition_text': 'Hinweis: Anzugeben wenn der NB den LF und MSB informiert hat, dass die Marktlokation nicht mehr bilanzierungs- relevant ist, weil sie ins Modell 2 gewechselt ist oder Bestandteil einer Kundenanlage geworden ist',
+      'condition_text': 'Hinweis: Anzugeben wenn der NB den LF und MSB informiert hat, dass die Marktlokation nicht mehr bilanzierungs-relevant ist, weil sie ins Modell 2 gewechselt ist oder Bestandteil einer Kundenanlage geworden ist',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '658',
-      'condition_text': 'Hinweis: Anzugeben wenn der NB den Use-Case „Weiterleitung der Stammdaten-änderung vom MSB (verantwortlich) ausgehend“ aufgrund einer Änderung des Bilanzierungsverfahrens von Bilanzierung auf Basis von Viertelstundenwerten auf Bilanzierung auf Basis von Profilen gegenüber LF und MSB durchgeführt hat und die Aggregationsverantwort ung liegt weiterhin beim NB',
+      'condition_text': 'Hinweis: Anzugeben wenn der NB den Use-Case „Weiterleitung der Stammdaten-änderung vom MSB (verantwortlich) ausgehend“ aufgrund einer Änderung des Bilanzierungsverfahrens von Bilanzierung auf Basis von Viertelstundenwerten auf Bilanzierung auf Basis von Profilen gegenüber LF und MSB durchgeführt hat und die Aggregationsverantwortung liegt weiterhin beim NB',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8417,7 +8492,7 @@
     }),
     dict({
       'condition_key': '665',
-      'condition_text': 'Hinweis: Wenn ein Zähler mit einem SMGW parametriert ist werden an dem Zähler keine OBIS- Kennzahlen angegeben Hier gibt es nur OBIS Kennzahlen vom SMGW',
+      'condition_text': 'Hinweis: Wenn ein Zähler mit einem SMGW parametriert ist werden an dem Zähler keine OBIS-Kennzahlen angegeben Hier gibt es nur OBIS Kennzahlen vom SMGW',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8432,7 +8507,7 @@
     }),
     dict({
       'condition_key': '668',
-      'condition_text': 'Hinweis: Dieses Segment wird nach Abschluss der Einführung der Lokationsbündelstrukt ur zum 01.10.2025 aus der UTILMD entfernt',
+      'condition_text': 'Hinweis: Dieses Segment wird nach Abschluss der Einführung der Lokationsbündelstruktur zum 01.10.2025 aus der UTILMD entfernt',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8477,7 +8552,7 @@
     }),
     dict({
       'condition_key': '678',
-      'condition_text': 'Hinweis: Es sind alleMarktlokationen, zu nennen, die aktuell und / oder zukünftig dem gleichen Lokationsbündel angehören wie die prozessual behandelte Messlokation. Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Marktlokation zu beschreiben',
+      'condition_text': 'Hinweis: Es sind alle Marktlokationen, zu nennen, die aktuell und / oder zukünftig dem gleichen Lokationsbündel angehören wie die prozessual behandelte Messlokation. Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Marktlokation zu beschreiben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8492,7 +8567,7 @@
     }),
     dict({
       'condition_key': '681',
-      'condition_text': 'Hinweis: Es sind alle Tranchen, zu nennen, die aktuell und / oder zukünftig dem gleichen Lokationsbündel angehören wie die prozessual behandelte Messlokation.Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Tranche zu beschreiben',
+      'condition_text': 'Hinweis: Es sind alle Tranchen, zu nennen, die aktuell und / oder zukünftig dem gleichen Lokationsbündel angehören wie die prozessual behandelte Messlokation. Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Tranche zu beschreiben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8522,7 +8597,7 @@
     }),
     dict({
       'condition_key': '687',
-      'condition_text': 'Hinweis: Es sind alle Messlokationen zu nennen, die für die Energiemengenermittlun g aktuell und / oder zukünftig der im LOC+Z16 angegebenen Marktlokation notwendig sind. Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Messlokation zu beschreiben',
+      'condition_text': 'Hinweis: Es sind alle Messlokationen zu nennen, die für die Energiemengenermittlung aktuell und / oder zukünftig der im LOC+Z16 angegebenen Marktlokation notwendig sind. Zudem ist über das DE5479 mit der Angabe des entsprechenden Codes der Zustand der Messlokation zu beschreiben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8622,7 +8697,7 @@
     }),
     dict({
       'condition_key': '931',
-      'condition_text': 'Format: ZZZ = +00Beschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Format: ZZZ = +00',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8662,12 +8737,12 @@
     }),
     dict({
       'condition_key': '940',
-      'condition_text': 'Format: Die Zeichenkette muss mit dem Zeichen + beginnen und danach dürfen nur noch Ziffern folgenBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Format: Die Zeichenkette muss mit dem Zeichen + beginnen und danach dürfen nur noch Ziffern folgen',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '942',
-      'condition_text': 'Format: n1-n2- n1-n3',
+      'condition_text': 'Format: n1-n2-n1-n3',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8682,17 +8757,17 @@
     }),
     dict({
       'condition_key': '948',
-      'condition_text': 'Format: n1-n2- n1-n8-n2',
+      'condition_text': 'Format: n1-n2-n1-n8-n2',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '950',
-      'condition_text': 'Format: Marktlokations-IDBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Format: Marktlokations-ID',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '951',
-      'condition_text': 'Format: ZählpunktbezeichnungBeschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167Beschreibung Anfrage an Antwort auf Ablehnung Nicht bila.rel. Nicht bila.rel. Antwort auf Bedingung MSB ohne Anfrage Anfrage Anfrage an Anfrage an Anfrage Abhängigkeite MSB ohne MSB ohne n Abhängigkeite Abhängigkeite n n Kommunikation von LF/ MSB NB [Verteiler] NB [Verteiler] NB [Verteiler] NB MSB an NB [Berechtigt] an LF/ MSB an LF/ MSB an MSB [Berechtigt] an NB [Berechtigt] [Berechtigt] an MSB [Verteiler] Prüfidentifikator 55162 55163 55164 55165 55166 55167',
+      'condition_text': 'Format: Zählpunktbezeichnung',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8712,7 +8787,7 @@
     }),
     dict({
       'condition_key': '957',
-      'condition_text': 'Format: n1-n2- n1-n8',
+      'condition_text': 'Format: n1-n2-n1-n8',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8722,7 +8797,7 @@
     }),
     dict({
       'condition_key': '960',
-      'condition_text': 'Format: Netzlokations- ID',
+      'condition_text': 'Format: Netzlokations-ID',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8787,7 +8862,7 @@
     }),
     dict({
       'condition_key': '2119',
-      'condition_text': 'Je SG8 SEQ+Z13 (Smartmeter- Gateway) ist genau einmal die Segmentgruppe anzugeben',
+      'condition_text': 'Je SG8 SEQ+Z13 (Smartmeter-Gateway) ist genau einmal die Segmentgruppe anzugeben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8807,7 +8882,7 @@
     }),
     dict({
       'condition_key': '2207',
-      'condition_text': 'Für die ID der Lieferanten-ausfall-arbeits- summen-zeitreihe einmal je SG4 IDE+Z01 (Liste)',
+      'condition_text': 'Für die ID der Lieferanten-ausfall-arbeits-summen-zeitreihe einmal je SG4 IDE+Z01 (Liste)',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8822,7 +8897,7 @@
     }),
     dict({
       'condition_key': '2252',
-      'condition_text': 'Einmal für jede Marktlokation bzw. Tranche, die in der Lieferantenausfallarbeits- summenzeitreihe berücksichtigt wurde',
+      'condition_text': 'Einmal für jede Marktlokation bzw. Tranche, die in der Lieferantenausfallarbeits-summenzeitreihe berücksichtigt wurde',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8842,7 +8917,7 @@
     }),
     dict({
       'condition_key': '2287',
-      'condition_text': 'Für jede SEQ+Z03 (Zähleinrichtungsdate n) mindestens einmal anzugeben',
+      'condition_text': 'Für jede SEQ+Z03 (Zähleinrichtungsdaten) mindestens einmal anzugeben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8887,7 +8962,7 @@
     }),
     dict({
       'condition_key': '2317',
-      'condition_text': 'Wenn in derselben SG8 SEQ+Z04 (Wandlerdaten) das SG10 CCI+++Z25 (Wandler) CAV+MIW/MPW/ MUW vorhanden, ist das Segment mindestens zweimal anzugeben',
+      'condition_text': 'Wenn in derselben SG8 SEQ+Z04 (Wandlerdaten) das SG10 CCI+++Z25 (Wandler) CAV+MIW/MPW/MUW vorhanden, ist das Segment mindestens zweimal anzugeben',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8897,7 +8972,7 @@
     }),
     dict({
       'condition_key': '2344',
-      'condition_text': 'Einmal für jede Marktlokation bzw. Tranche, die in der DZÜ / BG-CL / LF- SZR berücksichtigt wurde',
+      'condition_text': 'Einmal für jede Marktlokation bzw. Tranche, die in der DZÜ / BG-CL / LF-SZR berücksichtigt wurde',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8912,17 +8987,17 @@
     }),
     dict({
       'condition_key': '2350',
-      'condition_text': 'Für jedes SMGW das im SEQ+Z13 (Smartmeter- Gateway) SG10 CCI+++Z75 CAV+Z30 (Gerätenummer) genannt ist, mindestens einmal je SEQ+Z03 (Zähleinrichtungsdate n) das mit SG8 RFF+Z14 (Referenz auf das Smartmeter- Gateway) auf das SMGW referenziert',
+      'condition_text': 'Für jedes SMGW das im SEQ+Z13 (Smartmeter-Gateway) SG10 CCI+++Z75 CAV+Z30 (Gerätenummer) genannt ist, mindestens einmal je SEQ+Z03 (Zähleinrichtungsdaten) das mit SG8 RFF+Z14 (Referenz auf das Smartmeter-Gateway) auf das SMGW referenziert',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '2351',
-      'condition_text': 'Einmal je ZP einer BK- SZR, in der die Marktlokation in die Berechnung der abgerechneten Summenzeitreihe aufgenommen wurde',
+      'condition_text': 'Einmal je ZP einer BK-SZR, in der die Marktlokation in die Berechnung der abgerechneten Summenzeitreihe aufgenommen wurde',
       'edifact_format': 'UTILMDS',
     }),
     dict({
       'condition_key': '2352',
-      'condition_text': 'Einmal je ZP einer BG- SZR, in der die Marktlokation in die Berechnung der abgerechneten Summenzeitreihe aufge- nommen wurde',
+      'condition_text': 'Einmal je ZP einer BG-SZR, in der die Marktlokation in die Berechnung der abgerechneten Summenzeitreihe aufge-nommen wurde',
       'edifact_format': 'UTILMDS',
     }),
     dict({
@@ -8958,7 +9033,163 @@
   ])
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILMDS].2
-  None
+  list([
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[243]',
+      'package_key': '6P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[244]',
+      'package_key': '7P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[145]',
+      'package_key': '8P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[146]',
+      'package_key': '9P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [244]',
+      'package_key': '10P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [244]',
+      'package_key': '11P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [243]',
+      'package_key': '12P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[434]',
+      'package_key': '18P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [428] ∧ [430]',
+      'package_key': '19P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [428] ∧ [431]',
+      'package_key': '20P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [432] ∧ [435]',
+      'package_key': '21P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [432] ∧ [433]',
+      'package_key': '22P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [432] ∧ [435]',
+      'package_key': '23P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [432] ∧ [433]',
+      'package_key': '24P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [428] ∧ [430]',
+      'package_key': '25P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [430] ∧ [436]',
+      'package_key': '26P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [428] ∧ [431]',
+      'package_key': '27P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[407]',
+      'package_key': '28P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [405] ∧ [410]',
+      'package_key': '29P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [405] ∧ [411]',
+      'package_key': '30P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [396] ∧ [408]',
+      'package_key': '31P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [396] ∧ [409]',
+      'package_key': '32P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [396] ∧ [408]',
+      'package_key': '33P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [396] ∧ [409]',
+      'package_key': '34P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [405] ∧ [410]',
+      'package_key': '35P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[20] ∧ [406]',
+      'package_key': '36P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[54] ∧ [405] ∧ [411]',
+      'package_key': '37P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[419]',
+      'package_key': '38P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[78]',
+      'package_key': '39P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[40]',
+      'package_key': '40P',
+    }),
+    dict({
+      'edifact_format': 'UTILMDS',
+      'package_expression': '[156]',
+      'package_key': '43P',
+    }),
+  ])
 # ---
 # name: TestCliConditions.test_cli_conditions[UTILTS]
   False
@@ -8972,7 +9203,7 @@
     }),
     dict({
       'condition_key': '21',
-      'condition_text': 'Wenn in dieser CAV+ZD3 der Wert imDE7110 mit Z32 (sonstiger Zählzeitdefinitionstyp) vorhanden ist',
+      'condition_text': 'Wenn in dieser CAV+ZD3 der Wert im DE7110 mit Z32 (sonstiger Zählzeitdefinitionstyp) vorhanden ist',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9002,7 +9233,7 @@
     }),
     dict({
       'condition_key': '29',
-      'condition_text': 'Wenn in SG8 SEQ+Z43 DTM+Z33 (Zählzeitänderungszeitpu nkt) im DE2379 der Code 303 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z43 DTM+Z33 (Zählzeitänderungszeitpunkt) im DE2379 der Code 303 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9032,7 +9263,7 @@
     }),
     dict({
       'condition_key': '36',
-      'condition_text': 'Wenn in SG8 SEQ+Z43 DTM+Z33 (Zählzeitänderungszeitpu nkt) im DE2379 der Code 401 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z43 DTM+Z33 (Zählzeitänderungszeitpunkt) im DE2379 der Code 401 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9052,7 +9283,7 @@
     }),
     dict({
       'condition_key': '43',
-      'condition_text': 'Der in diesem Datenlement angegebene Code der Leistungskurvendefinitio n muss innerhalb eines Vorgangs (IDE) eindeutig sein.',
+      'condition_text': 'Der in diesem Datenlement angegebene Code der Leistungskurvendefinition muss innerhalb eines Vorgangs (IDE) eindeutig sein.',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9062,22 +9293,22 @@
     }),
     dict({
       'condition_key': '46',
-      'condition_text': 'Wenn in SG8 SEQ+Z73 DTM+Z44 (Schaltzeitänderungszeit punkt) im DE2379 der Code 303 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z73 DTM+Z44 (Schaltzeitänderungszeitpunkt) im DE2379 der Code 303 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '47',
-      'condition_text': 'Wenn in SG8 SEQ+Z73 DTM+Z44 (Schaltzeitänderungszeit punkt) im DE2379 der Code 401 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z73 DTM+Z44 (Schaltzeitänderungszeitpunkt) im DE2379 der Code 401 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '48',
-      'condition_text': 'Wenn in SG8 SEQ+Z74 DTM+Z45 (Leistungskurvenänderun gszeitpunkt) im DE2379 der Code 303 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z74 DTM+Z45 (Leistungskurvenänderungszeitpunkt) im DE2379 der Code 303 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '49',
-      'condition_text': 'Wenn in SG8 SEQ+Z74 DTM+Z45 (Leistungskurvenänderun gszeitpunkt) im DE2379 der Code 401 vorhanden',
+      'condition_text': 'Wenn in SG8 SEQ+Z74 DTM+Z45 (Leistungskurvenänderungszeitpunkt) im DE2379 der Code 401 vorhanden',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9140,72 +9371,72 @@
     }),
     dict({
       'condition_key': '508',
-      'condition_text': 'Hinweis: Zeitpunkt, ab dem die Übersicht derSchaltzeitdefinitionen gültig ist',
+      'condition_text': 'Hinweis: Zeitpunkt, ab dem die Übersicht der Schaltzeitdefinitionen gültig ist',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '509',
-      'condition_text': 'Hinweis: Zeitpunkt, ab dem die Übersicht der Leistungskurvendefinitio n gültig ist',
+      'condition_text': 'Hinweis: Zeitpunkt, ab dem die Übersicht der Leistungskurvendefinition gültig ist',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '510',
-      'condition_text': 'Hinweis: Für jeden Zählzeitänderungszeitpu nkt (SG8 DTM+Z33) ist diese Sementgruppe einmal anzugeben',
+      'condition_text': 'Hinweis: Für jeden Zählzeitänderungszeitpunkt (SG8 DTM+Z33) ist diese Sementgruppe einmal anzugeben',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '511',
-      'condition_text': 'Hinweis: Der Zählzeitänderungszeitpu nkt (SG8DTM+Z33) dieser SG8 darf in keiner anderen SG8 „Zählzeitdefinition“ wiederholt werden',
+      'condition_text': 'Hinweis: Der Zählzeitänderungszeitpunkt (SG8DTM+Z33) dieser SG8 darf in keiner anderen SG8 „Zählzeitdefinition“ wiederholt werden',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '512',
-      'condition_text': 'Hinweis: Wenn der Code 303 im DE2379 des Zählzeitänderungszeitpu nkt (SG8 DTM+Z33) genutzt wird, muss genau ein Wert im DE2380 des Zählzeitänderungszeitpu nkt (SG8 DTM+Z33) identisch mit dem Wertaus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
+      'condition_text': 'Hinweis: Wenn der Code 303 im DE2379 des Zählzeitänderungszeitpunkt (SG8 DTM+Z33) genutzt wird, muss genau ein Wert im DE2380 des Zählzeitänderungszeitpunkt (SG8 DTM+Z33) identisch mit dem Wert aus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '513',
-      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Zählzeitänderungszeitpu nkt (SG8 DTM+Z33) genutzt wird, muss genau ein Wert = 0000 im DE2380 des Zählzeitänderungszeitpu nkt (SG8 DTM+Z33) sein',
+      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Zählzeitänderungszeitpunkt (SG8 DTM+Z33) genutzt wird, muss genau ein Wert = 0000 im DE2380 des Zählzeitänderungszeitpunkt (SG8 DTM+Z33) sein',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '514',
-      'condition_text': 'Hinweis: Für jeden Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) ist diese Sementgruppe einmal anzugeben',
+      'condition_text': 'Hinweis: Für jeden Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) ist diese Sementgruppe einmal anzugeben',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '515',
-      'condition_text': 'Hinweis: Kein Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) darf mehrfach vorkommen',
+      'condition_text': 'Hinweis: Kein Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) darf mehrfach vorkommen',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '516',
-      'condition_text': 'Hinweis: Wenn derCode 303 im DE2379 des Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) genutzt wird, muss genau ein Wert im DE2380 des Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) identisch mit dem Wert aus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
+      'condition_text': 'Hinweis: Wenn der Code 303 im DE2379 des Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) genutzt wird, muss genau ein Wert im DE2380 des Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) identisch mit dem Wert aus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '517',
-      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) genutzt wird, muss genau ein Wert = 0000 im DE2380 des Schaltzeitänderungszeitp unkt (SG8 DTM+Z44) sein',
+      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) genutzt wird, muss genau ein Wert = 0000 im DE2380 des Schaltzeitänderungszeitpunkt (SG8 DTM+Z44) sein',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '518',
-      'condition_text': 'Hinweis: Für jeden Leistungskurvenänderun gszeitpunkt (SG8 DTM+Z45) ist diese Sementgruppe einmal anzugeben',
+      'condition_text': 'Hinweis: Für jeden Leistungskurvenänderungszeitpunkt (SG8 DTM+Z45) ist diese Sementgruppe einmal anzugeben',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '519',
-      'condition_text': 'Hinweis: Kein Leistungskurvenänderun gszeitpunkt (SG8 DTM+Z45) darf mehrfach vorkommen',
+      'condition_text': 'Hinweis: Kein Leistungskurvenänderungszeitpunkt (SG8 DTM+Z45) darf mehrfach vorkommen',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '520',
-      'condition_text': 'Hinweis: Wenn der Code 303 im DE2379 des Leistungskurvenänderun gszeitpunkt (SG8 DTM+Z45) genutzt wird, muss genau ein Wert im DE2380 des Leistungskurvenänderun gszeitpunkt (SG8 DTM+Z45) identisch mit dem Wert aus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
+      'condition_text': 'Hinweis: Wenn der Code 303 im DE2379 des Leistungskurvenänderungszeitpunkt (SG8 DTM+Z45) genutzt wird, muss genau ein Wert im DE2380 des Leistungskurvenänderungszeitpunkt (SG8 DTM+Z45) identisch mit dem Wert aus DE2380 des Gültigkeitsbeginn der ausgerollten Definition (SG5 DTM+Z34) sein',
       'edifact_format': 'UTILTS',
     }),
     dict({
       'condition_key': '521',
-      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Leistungskurvenänderun gszeitpunkt (SG8 DTM+Z45)',
+      'condition_text': 'Hinweis: Wenn der Code 401 im DE2379 des Leistungskurvenänderungszeitpunkt (SG8 DTM+Z45)',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9215,7 +9446,7 @@
     }),
     dict({
       'condition_key': '523',
-      'condition_text': 'Hinweis: Jede ausgerollte Leistungskurvendefinitio n ist in einem eigenenIDE anzugeben',
+      'condition_text': 'Hinweis: Jede ausgerollte Leistungskurvendefinition ist in einem eigenen IDE anzugeben',
       'edifact_format': 'UTILTS',
     }),
     dict({
@@ -9230,7 +9461,7 @@
     }),
     dict({
       'condition_key': '526',
-      'condition_text': 'Hinweis: Es ist der Code einer Leistungskurvendefinitio n anzugeben',
+      'condition_text': 'Hinweis: Es ist der Code einer Leistungskurvendefinition anzugeben',
       'edifact_format': 'UTILTS',
     }),
     dict({

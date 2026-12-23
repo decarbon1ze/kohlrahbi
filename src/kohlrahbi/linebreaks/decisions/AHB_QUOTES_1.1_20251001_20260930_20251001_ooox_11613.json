@@ -1,0 +1,1070 @@
+{
+ "document": "AHB_QUOTES_1.1_20251001_20260930_20251001_ooox_11613.docx",
+ "sha256": "b37ca82908070f6f9c27ba955170a0877765e359a0f98f9e47456276b56166c4",
+ "conditions": {
+  "QUOTES": {
+   "1": {
+    "join": [],
+    "space": [
+     "dem⏎entgegenstehen",
+     "nicht⏎angeboten",
+     "oder⏎Rechte",
+     "weil⏎rechtliche"
+    ]
+   },
+   "2": {
+    "join": [
+     "(Produkt-/⏎Leistungsbeschreibung)"
+    ],
+    "space": [
+     "Code⏎Z09",
+     "LIN⏎IMD",
+     "angeboten⏎werden)"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "vorhanden⏎ist"
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "von⏎Gerätenummer",
+     "vorhanden⏎und"
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000649",
+     "LIN⏎die"
+    ]
+   },
+   "8": {
+    "join": [],
+    "space": [
+     "CCI+++E13⏎CAV+EHZ"
+    ]
+   },
+   "9": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000657",
+     "LIN⏎die"
+    ]
+   },
+   "10": {
+    "join": [
+     "CAV+MIW/⏎MPW/MBW"
+    ],
+    "space": []
+   },
+   "11": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000665",
+     "LIN⏎die"
+    ]
+   },
+   "12": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000673",
+     "LIN⏎die"
+    ]
+   },
+   "15": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000772",
+     "LIN⏎die"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "Artikelnummer⏎9990001000780",
+     "LIN⏎die"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "per⏎REQOTE"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "(Marktlokation⏎aus",
+     "alle⏎Marktlokationen,",
+     "an⏎welchen",
+     "einem⏎SG29",
+     "identische⏎Anschlussnutzer",
+     "ist⏎und",
+     "mehrere⏎Marktlokationen",
+     "messtechnische⏎Einordnung"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "vorhanden⏎ist"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "CCI+++E13⏎CAV+MME"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden"
+    ]
+   },
+   "29": {
+    "join": [],
+    "space": [
+     "Anfrage⏎(REQOTE)"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "IMD+Z09⏎vorhanden"
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "Artikelnummern⏎des",
+     "Prüfidentifikator⏎versehen",
+     "dem⏎entsprechenden",
+     "die⏎Artikelnummern",
+     "in⏎der"
+    ]
+   },
+   "44": {
+    "join": [],
+    "space": [
+     "Gerätes/der⏎Geräte",
+     "nicht⏎Eigentümer"
+    ]
+   },
+   "49": {
+    "join": [],
+    "space": [
+     "LIN++Z64⏎(Erforderliches",
+     "Produkt⏎Schaltzeitdefinitionen)"
+    ]
+   },
+   "50": {
+    "join": [],
+    "space": [
+     "LIN++Z65⏎(Erforderliches",
+     "Leistungskurvendefinitionen)⏎vorhanden",
+     "Produkt⏎Leistungskurvendefinitionen)"
+    ]
+   },
+   "51": {
+    "join": [
+     "Ad-hoc-⏎Steuerkanal)"
+    ],
+    "space": [
+     "LIN++Z66⏎(Erforderliches"
+    ]
+   },
+   "52": {
+    "join": [],
+    "space": [
+     "Backend)⏎vorhanden",
+     "LIN++Z67⏎(Erforderliches",
+     "für⏎Werte"
+    ]
+   },
+   "53": {
+    "join": [],
+    "space": [
+     "LIN++Z68⏎(Erforderliches",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Werte⏎nach"
+    ]
+   },
+   "54": {
+    "join": [],
+    "space": [
+     "Konfiguration⏎vorhanden",
+     "zum⏎Angebot"
+    ]
+   },
+   "55": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Marktlokation"
+    ]
+   },
+   "56": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Messlokation"
+    ]
+   },
+   "57": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Netzlokation"
+    ]
+   },
+   "58": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "Ressource⏎angegeben",
+     "einer⏎Steuerbaren"
+    ]
+   },
+   "59": {
+    "join": [],
+    "space": [
+     "4.1⏎„Konfigurationsprodukte",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "enthalten⏎sind.",
+     "erlaubt,⏎die",
+     "„Konfigurationsprodukte⏎Schaltzeitdefinition“"
+    ]
+   },
+   "60": {
+    "join": [],
+    "space": [
+     "4.2⏎„Konfigurationsprodukte",
+     "Leistungskurvendefinition“⏎enthalten",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "erlaubt,⏎die",
+     "„Konfigurationsprodukte⏎Leistungskurvendefinition“"
+    ]
+   },
+   "61": {
+    "join": [
+     "Ad-hoc-⏎Steuerkanal“"
+    ],
+    "space": [
+     "4.3⏎„Konfigurationsprodukte",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "erlaubt,⏎die"
+    ]
+   },
+   "62": {
+    "join": [],
+    "space": [
+     "4.5⏎„Messprodukte",
+     "Messprodukte⏎erlaubt,",
+     "NB“⏎enthalten",
+     "der⏎Konfigurationen",
+     "nach⏎Typ"
+    ]
+   },
+   "63": {
+    "join": [],
+    "space": [
+     "4.4⏎„Messprodukte",
+     "Messprodukte⏎erlaubt,",
+     "Werte⏎nach",
+     "der⏎Konfigurationen",
+     "enthalten⏎sind.",
+     "mit⏎Konfigurationserlaubnis"
+    ]
+   },
+   "65": {
+    "join": [],
+    "space": [
+     "<⏎202312312300?+00",
+     "DTM+203⏎(Ausführungsdatum)"
+    ]
+   },
+   "66": {
+    "join": [],
+    "space": [
+     "im⏎DE2380",
+     "zum⏎(nächstmöglichen"
+    ]
+   },
+   "67": {
+    "join": [],
+    "space": [
+     "DTM+203⏎(Ausführungsdatum)",
+     "≥⏎202312312300?+00"
+    ]
+   },
+   "68": {
+    "join": [],
+    "space": [
+     "im⏎DE2380",
+     "zum⏎(nächstmöglichen"
+    ]
+   },
+   "69": {
+    "join": [],
+    "space": [
+     "3.5⏎\"Abrechnung",
+     "Artikel-ID⏎erlaubt,",
+     "Messstellenbetrieb⏎für",
+     "der⏎Artikelnummern",
+     "der⏎EDI@Energy",
+     "genannt⏎sind."
+    ]
+   },
+   "70": {
+    "join": [],
+    "space": [
+     "4.7⏎„Art",
+     "Messprodukt-Position-Codes⏎erlaubt,",
+     "Messprodukte⏎nach",
+     "der⏎Konfigurationen",
+     "die⏎Messprodukt-Position-Codes"
+    ]
+   },
+   "71": {
+    "join": [
+     "-⏎überschreitung\""
+    ],
+    "space": [
+     "DE7140⏎(Erforderliches",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Werte⏎nach",
+     "Wert⏎\"Bei",
+     "derselben⏎SG27",
+     "der⏎Codeliste",
+     "der⏎Spalte",
+     "ein⏎Produkt",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel",
+     "mit⏎Konfigurationserlaubnis"
+    ]
+   },
+   "72": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "73": {
+    "join": [],
+    "space": [
+     "FX⏎/",
+     "in⏎demselben"
+    ]
+   },
+   "74": {
+    "join": [],
+    "space": [
+     "4.6.1⏎\"Werte",
+     "Backend\"⏎enthalten",
+     "Messprodukte⏎erlaubt,",
+     "der⏎Konfigurationen"
+    ]
+   },
+   "75": {
+    "join": [],
+    "space": [
+     "4.6.2⏎\"Werte",
+     "Messprodukte⏎erlaubt,",
+     "SMGW\"⏎enthalten",
+     "der⏎Konfigurationen"
+    ]
+   },
+   "77": {
+    "join": [],
+    "space": [
+     "2⏎aus",
+     "Messprodukt⏎enthalten",
+     "der⏎Codeliste",
+     "im⏎Kapitel",
+     "nach⏎Werten"
+    ]
+   },
+   "78": {
+    "join": [],
+    "space": [
+     "2⏎aus",
+     "Messprodukt⏎enthalten",
+     "der⏎Codeliste",
+     "im⏎Kapitel",
+     "nach⏎Werten"
+    ]
+   },
+   "79": {
+    "join": [],
+    "space": [
+     "(Produkt-/Leistungsbeschreibung)⏎mit",
+     "DE7081⏎(Produkt-/Leistungsbeschreibung)"
+    ]
+   },
+   "80": {
+    "join": [],
+    "space": [
+     "(Nutzungsüberlassung)⏎vorhanden.",
+     "(Produkt-/Leistungsbeschreibung)⏎mit",
+     "DE7081⏎(Produkt-/Leistungsbeschreibung)",
+     "Z08⏎(Nutzungsüberlassung)"
+    ]
+   },
+   "81": {
+    "join": [],
+    "space": [
+     "(Produkt-/Leistungsbeschreibung)⏎mit",
+     "Basis⏎Preisblatt)",
+     "DE7081⏎(Produkt-/Leistungsbeschreibung)"
+    ]
+   },
+   "82": {
+    "join": [],
+    "space": [
+     "(Individuelles⏎Angebot)",
+     "(Produkt-/Leistungsbeschreibung)⏎mit",
+     "DE7081⏎(Produkt-/Leistungsbeschreibung)"
+    ]
+   },
+   "83": {
+    "join": [],
+    "space": [
+     "LIN⏎ein",
+     "Messprodukts)⏎vorhanden",
+     "das⏎Einrichten",
+     "dem⏎Wert",
+     "die⏎letzten",
+     "einer⏎Artikel-ID"
+    ]
+   },
+   "84": {
+    "join": [],
+    "space": [
+     "Betrieb⏎des",
+     "LIN⏎ein",
+     "dem⏎Wert",
+     "die⏎letzten",
+     "einer⏎Artikel-ID"
+    ]
+   },
+   "85": {
+    "join": [],
+    "space": [
+     "LIN⏎ein",
+     "dem⏎Wert",
+     "des⏎Messprodukts)",
+     "die⏎anfallenden",
+     "die⏎letzten",
+     "einer⏎Artikel-ID"
+    ]
+   },
+   "86": {
+    "join": [],
+    "space": [
+     "PRI⏎(Preisangabe",
+     "Z01⏎(Einrichtungspreis)",
+     "das⏎DE5387"
+    ]
+   },
+   "87": {
+    "join": [],
+    "space": [
+     "PRI⏎(Preisangabe",
+     "Z02⏎(Transaktionspreis)",
+     "das⏎DE5387"
+    ]
+   },
+   "88": {
+    "join": [],
+    "space": [
+     "PRI⏎(Preisangabe",
+     "Z03⏎(Betriebspreis)",
+     "das⏎DE5387"
+    ]
+   },
+   "90": {
+    "join": [],
+    "space": [
+     "7⏎\"Produkte",
+     "Produkt-Codes⏎erlaubt,",
+     "dem⏎Wert",
+     "der⏎Konfigurationen",
+     "die⏎in",
+     "einer⏎Änderung",
+     "vorhanden⏎sind."
+    ]
+   },
+   "91": {
+    "join": [],
+    "space": [
+     "7⏎\"Produkte",
+     "Produkt-Codes⏎erlaubt,",
+     "dem⏎Wert",
+     "der⏎Konfigurationen",
+     "die⏎in",
+     "einer⏎Änderung",
+     "vorhanden⏎sind."
+    ]
+   },
+   "92": {
+    "join": [],
+    "space": [
+     "7⏎\"Produkte",
+     "Produkt-Codes⏎erlaubt,",
+     "Ressource\"⏎vorhanden",
+     "dem⏎Wert",
+     "der⏎Konfigurationen",
+     "die⏎in",
+     "einer⏎Änderung"
+    ]
+   },
+   "93": {
+    "join": [],
+    "space": [
+     "(verbindliche⏎Mengenangabe)",
+     "SG31⏎nicht"
+    ]
+   },
+   "94": {
+    "join": [],
+    "space": [
+     "Mengenangabe)⏎in",
+     "RNG+Z04⏎(unverbindliche"
+    ]
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "493": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "wurde,⏎oder"
+    ]
+   },
+   "500": {
+    "join": [],
+    "space": [
+     "eines⏎technischen",
+     "für⏎die"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Geräte⏎selbst",
+     "bilateralen⏎Klärung",
+     "der⏎MSBA",
+     "des⏎Eigentümers"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "BGM+311⏎DE1004",
+     "die⏎Angebotsanfrage"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "BGM+Z29⏎DE1004",
+     "Rechnungsabwicklung⏎erfolgt",
+     "die⏎Anfrage"
+    ]
+   },
+   "506": {
+    "join": [],
+    "space": [
+     "Gerätenummern⏎existieren,",
+     "Messwandlersatz)⏎mehrere",
+     "RFF+Z09⏎anzugeben",
+     "derselben⏎Position",
+     "die⏎Gerätenummern",
+     "einer⏎Position",
+     "mittels⏎Wiederholung"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "511": {
+    "join": [],
+    "space": [
+     "BGM+Z74⏎(Bestellung",
+     "der⏎REQOTE",
+     "einer⏎Konfiguration",
+     "einer⏎Konfiguration)"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "513": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "514": {
+    "join": [],
+    "space": [
+     "einmal⏎für",
+     "gemäß⏎Preisblatt",
+     "sofern⏎im",
+     "zu⏎einmal"
+    ]
+   },
+   "516": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "eine⏎Information"
+    ]
+   },
+   "517": {
+    "join": [],
+    "space": [
+     "Angebots⏎Änderung",
+     "Angebot⏎Änderung",
+     "BGM+Z93⏎(Bestellung",
+     "der⏎Lokation)",
+     "mit⏎der"
+    ]
+   },
+   "518": {
+    "join": [],
+    "space": [
+     "gemäß⏎Preisblatt"
+    ]
+   },
+   "519": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004",
+     "basiert,⏎übermittelt",
+     "das⏎Preisblatt",
+     "dem⏎dieses"
+    ]
+   },
+   "520": {
+    "join": [],
+    "space": [
+     "Angebotserstellung⏎ermittelt",
+     "des⏎Beginnzeitpunkts",
+     "des⏎voraussichtlich",
+     "frühesten⏎Umsetzungstermins,",
+     "zum⏎Zeitpunkt"
+    ]
+   },
+   "521": {
+    "join": [],
+    "space": [
+     "Angebotserstellung⏎ermittelt",
+     "des⏎Endezeitpunkts",
+     "des⏎voraussichtlich",
+     "frühesten⏎Umsetzungstermins,",
+     "zum⏎Zeitpunkt"
+    ]
+   },
+   "906": {
+    "join": [],
+    "space": [
+     "3⏎Nachkommastellen"
+    ]
+   },
+   "908": {
+    "join": [],
+    "space": [
+     "1⏎bis"
+    ]
+   },
+   "911": {
+    "join": [],
+    "space": [
+     "1⏎bis",
+     "beginnend⏎und",
+     "oder⏎Segmentgruppe"
+    ]
+   },
+   "912": {
+    "join": [],
+    "space": [
+     "6⏎Nachkommastellen"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Zeichenkette⏎muss"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "noch⏎Ziffern"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "962": {
+    "join": [],
+    "space": [
+     "6⏎Vorkommastellen"
+    ]
+   },
+   "2042": {
+    "join": [
+     "LIN-⏎Position"
+    ],
+    "space": [
+     "Mal⏎angegeben",
+     "PIA+Z02⏎(Artikel-ID)",
+     "bis⏎zu"
+    ]
+   },
+   "2060": {
+    "join": [],
+    "space": [
+     "Produkt⏎Schaltzeitdefinitionen)",
+     "SG27⏎LIN+Z64",
+     "maximal⏎einmal"
+    ]
+   },
+   "2061": {
+    "join": [],
+    "space": [
+     "Leistungskurvendefinitionen)⏎maximal",
+     "Produkt⏎Leistungskurvendefinitionen)",
+     "SG27⏎LIN++Z65"
+    ]
+   },
+   "2062": {
+    "join": [],
+    "space": [
+     "Produkt⏎Ad-hoc-Steuerkanal)",
+     "SG27⏎LIN++Z66",
+     "maximal⏎einmal"
+    ]
+   },
+   "2063": {
+    "join": [],
+    "space": [
+     "(Erforderliches⏎Messprodukt",
+     "SG27⏎LIN++Z67",
+     "Typ⏎2",
+     "einmal⏎anzugeben"
+    ]
+   },
+   "2064": {
+    "join": [],
+    "space": [
+     "Produkt⏎Konfigurationserlaubnis",
+     "SG27⏎LIN++Z68",
+     "Werte⏎nach",
+     "maximal⏎einmal"
+    ]
+   },
+   "2066": {
+    "join": [
+     "-⏎überschreitung\"",
+     "Messprodukt-⏎Position-Codes"
+    ],
+    "space": [
+     "PIA+5⏎DE7140",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Produkt⏎angegeben",
+     "SMGW)⏎angegebenen",
+     "Werte⏎nach",
+     "Wert⏎\"Bei",
+     "den⏎unterschiedlichen",
+     "der⏎Codeliste",
+     "der⏎Spalte",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel",
+     "innerhalb⏎derselben",
+     "mit⏎Konfigurationserlaubnis",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "2068": {
+    "join": [],
+    "space": [
+     "SG31⏎PRI"
+    ]
+   },
+   "2069": {
+    "join": [],
+    "space": [
+     "DE6411⏎angegeben",
+     "SG31⏎PRI",
+     "anzugeben.⏎Dabei",
+     "im⏎DE5284",
+     "mit⏎dem"
+    ]
+   },
+   "2070": {
+    "join": [],
+    "space": [
+     "DE6411⏎und",
+     "DE6411⏎vorhanden",
+     "Dabei⏎muss",
+     "SG31⏎PRI",
+     "mit⏎Preis-",
+     "und⏎dem"
+    ]
+   },
+   "2071": {
+    "join": [],
+    "space": [
+     "(Artikel-ID)⏎vorhanden",
+     "Backend)⏎das",
+     "LIN⏎(Erforderliches",
+     "PRI⏎(Preisangabe",
+     "bis⏎zu",
+     "für⏎Werte",
+     "innerhalb⏎derselben",
+     "oft⏎anzugeben,"
+    ]
+   },
+   "2072": {
+    "join": [],
+    "space": [
+     "LIN⏎(Erforderliches",
+     "PRI⏎(Preisangabe",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Werte⏎nach",
+     "bis⏎zu",
+     "das⏎PIA+Z02",
+     "innerhalb⏎derselben",
+     "oft⏎anzugeben,",
+     "vorhanden⏎ist."
+    ]
+   },
+   "2073": {
+    "join": [],
+    "space": [
+     "Backend)⏎maximal",
+     "Es⏎kann",
+     "LIN⏎(Erforderliches",
+     "PIA⏎Segmente",
+     "SG27⏎LIN",
+     "angegeben⏎werden",
+     "den⏎anderen",
+     "derselben⏎SG27",
+     "einmal⏎angegeben",
+     "für⏎Werte",
+     "innerhalb⏎derselben",
+     "ist⏎mindestens",
+     "maximale⏎Anzahl"
+    ]
+   },
+   "2074": {
+    "join": [],
+    "space": [
+     "Anfrage⏎eine",
+     "Produkt⏎derselben",
+     "angegeben⏎wurde.",
+     "bis⏎für",
+     "diese⏎SG27"
+    ]
+   },
+   "2075": {
+    "join": [],
+    "space": [
+     "(Pauschale⏎Kosten",
+     "Artikel-ID⏎\"9991000003030-01\"",
+     "der⏎angegebenen",
+     "der⏎Änderung",
+     "des⏎MSB.",
+     "des⏎Preisblatt",
+     "die⏎SG27",
+     "einer⏎Lokation)",
+     "einmal⏎für",
+     "für⏎\"9991000003030-01\"",
+     "gemäß⏎Preisblatt",
+     "nur⏎einmal",
+     "werden.⏎Einmal",
+     "zu⏎zweimal"
+    ]
+   },
+   "2076": {
+    "join": [
+     "\"9991000003030-⏎01\""
+    ],
+    "space": [
+     "Die⏎Angabe",
+     "das⏎Scheitern",
+     "der⏎Technik",
+     "die⏎Artikel-ID",
+     "die⏎SG31",
+     "gemäß⏎Preisblatt",
+     "nur⏎einmal",
+     "um⏎die",
+     "zur⏎Position"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "-⏎zeitpunkt,",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "GSM/GPRS/UMTS-Kom.-⏎Einr.",
+   "Kommunikationseinrichtun⏎g",
+   "Leistungskurvendefinitione⏎n",
+   "Produktions-/⏎Herstellungsdatum",
+   "QUOTE⏎S",
+   "Temperaturmengenumwer⏎ter"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Befestigungs-⏎und",
+   "(Bundesverband⏎der",
+   "Abstimmung⏎(Sonderausstattung)",
+   "Anfrage⏎Änderung",
+   "Angebots⏎einer",
+   "Angebots⏎Änderung",
+   "Angebot⏎Rechnungsabwicklung",
+   "Basis⏎Preisblatt",
+   "Befestigungsart⏎Zähleinrichtung",
+   "Bestelleingangsdatum⏎bis",
+   "Ethernet-Kom.-Einricht.⏎LAN/WLAN",
+   "Festnetz-Kom.-Einricht.⏎TAE",
+   "G16000⏎G2.5",
+   "G16000⏎Gaszähler",
+   "Haushaltszähler⏎(Drehstrom)",
+   "Kombimesswandlersatz⏎(Strom",
+   "Kommunikationsadresse,⏎Identifikation",
+   "MSB⏎über",
+   "Messeinrichtung⏎nach",
+   "Technische⏎Steuereinrichtung",
+   "Typ⏎2",
+   "Werten⏎an",
+   "analoger⏎Wechselstromzähler",
+   "angeboten⏎werden",
+   "auf⏎Katalognummer",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "bzw.⏎-absender",
+   "der⏎Lokation",
+   "der⏎Zähleinrichtung",
+   "der⏎zugrundeliegenden",
+   "des⏎Messstellenbetriebs",
+   "einer⏎Konfiguration",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "elektronischer⏎Haushaltszähler",
+   "für⏎Werte",
+   "in⏎Verkehrs",
+   "oder⏎Zeitspanne,",
+   "selbstständige⏎Änderungsmöglichkeit",
+   "und⏎Kontaktierungseinrichtung)",
+   "und⏎Wasserwirtschaft",
+   "vom⏎MSB",
+   "von⏎Werten",
+   "vorangegangenen⏎Nachricht",
+   "zugrundeliegenden⏎BDEW-",
+   "Änderungsmöglichkeit⏎erforderlich",
+   "Änderungsmöglichkeit⏎nicht"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Ad-⏎hoc-Steuerkanal",
+   "Kommunikationseinrichtun⏎g",
+   "Leistungskurvendefinitione⏎n",
+   "Produkt-/⏎Leistungsbeschreibung",
+   "Zähleinrichtung/⏎Energierichtung",
+   "Zähleinrichtung/⏎Zählergröße"
+  ],
+  "space": [
+   "Gültigkeitsdauer⏎(Bindungsfrist",
+   "Information⏎(Feld",
+   "In⏎Verkehrs",
+   "Marktpartner⏎MP-ID",
+   "Messprodukt⏎für",
+   "Produkt⏎Konfigurationserlaubnis",
+   "Produkt⏎Leistungskurvendefinitione",
+   "Produkt⏎Leistungskurvendefinitionen",
+   "Produkt⏎Schaltzeitdefinitionen",
+   "Referenz⏎Nachrichtennummer",
+   "Technische⏎Steuereinrichtung",
+   "Werten⏎ab",
+   "Werte⏎nach",
+   "Zugeordnete⏎Leistungskurvendefinition",
+   "Zugeordnete⏎Schaltzeitdefinition",
+   "Zusätzliche⏎Produktidentifikation",
+   "allgemeine⏎Hinweise)",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "der⏎Anfrage",
+   "der⏎Konfiguration",
+   "der⏎Messlokation",
+   "der⏎Netzlokation",
+   "der⏎Steuerbaren",
+   "der⏎Übermittlung",
+   "des⏎Angebots)",
+   "einen⏎veröffentlichten",
+   "für⏎Werte",
+   "geplanten⏎Leistungsbeginn",
+   "unverbindliche⏎Mengenangabe",
+   "verbindliche⏎Mengenangabe",
+   "veröffentlichten⏎Preiskatalog",
+   "weiterer⏎Marktlokationen",
+   "zur⏎Einrichtung"
+  ]
+ }
+}

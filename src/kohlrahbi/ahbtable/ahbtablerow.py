@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 
 from kohlrahbi.docxtablecells import BedingungCell, BodyCell, EdifactStrukturCell
 from kohlrahbi.enums import RowType
+from kohlrahbi.linebreaks import LineBreaksOfFormat
 from kohlrahbi.seed import Seed
 
 
@@ -22,6 +23,9 @@ class AhbTableRow(BaseModel):
     edifact_struktur_cell: _Cell
     middle_cell: _Cell
     bedingung_cell: _Cell
+    line_breaks: LineBreaksOfFormat | None = None
+    bedingung_text: str | None = None
+    """The text of the Bedingung cell together with the text of the row before, if the cell continues that row."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
@@ -50,6 +54,7 @@ class AhbTableRow(BaseModel):
             # pylint: disable=no-member
             table_cell=self.edifact_struktur_cell,
             edifact_struktur_cell_left_indent_position=self.seed.edifact_struktur_left_indent_position,
+            line_breaks=self.line_breaks,
         )
         ahb_row_dataframe = esc.parse(ahb_row_dataframe=ahb_row_dataframe)
 
@@ -59,11 +64,14 @@ class AhbTableRow(BaseModel):
             table_cell=self.middle_cell,
             left_indent_position=self.seed.middle_cell_left_indent_position,
             indicator_tabstop_positions=self.seed.tabstop_positions,
+            line_breaks=self.line_breaks,
         )
         ahb_row_dataframe = boc.parse(ahb_row_dataframe=ahb_row_dataframe)
 
         # BEDINGUNG
-        bec: BedingungCell = BedingungCell(table_cell=self.bedingung_cell)
+        bec: BedingungCell = BedingungCell(
+            table_cell=self.bedingung_cell, line_breaks=self.line_breaks, text=self.bedingung_text
+        )
         ahb_row_dataframe = bec.parse(ahb_row_dataframe)
 
         return ahb_row_dataframe

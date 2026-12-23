@@ -29,7 +29,8 @@ class ChangeHistoryTable(BaseModel):
         for row in docx_table.rows:
             sanitized_cells = list(AhbSubTable.iter_visible_cells(row=row))
 
-            is_header_row = sanitized_cells[0].text == "Änd-ID" or sanitized_cells[2].text == "Bisher"
+            # 'endswith' like is_change_history_table: the header cell of the PRICAT AHB 2.1 starts with a stray '….'
+            is_header_row = sanitized_cells[0].text.strip().endswith("Änd-ID") or sanitized_cells[2].text == "Bisher"
             if is_header_row:
                 continue
             change_history_rows.append([cell.text for cell in sanitized_cells])

@@ -11,11 +11,18 @@ from pathlib import Path
 import docx
 import tomlkit
 from docx.table import Table
-from efoli import EdifactFormatVersion
+from efoli import EdifactFormatVersion, get_format_of_pruefidentifikator
 
 from kohlrahbi.ahbtable.ahbtable import AhbTable
 from kohlrahbi.docxfilefinder import DocxFileFinder
 from kohlrahbi.enums.ahbexportfileformat import AhbExportFileFormat
+from kohlrahbi.linebreaks import (
+    DEFAULT_DECISIONS_PATH,
+    LineBreakResolver,
+    LineBreaksOfFormat,
+    load_decisions,
+    require_up_to_date_decisions,
+)
 from kohlrahbi.logger import logger
 from kohlrahbi.nestedlayout import is_nested_layout_table, nested_header_contains_pruefidentifikatoren
 from kohlrahbi.read_functions import (
@@ -120,11 +127,16 @@ def process_pruefi(
     path_to_ahb_docx_file: Path,
     output_path: Path,
     file_type: tuple[AhbExportFileFormat, ...],
+    line_break_decisions_path: Path = DEFAULT_DECISIONS_PATH,
 ) -> None:
     """
     Process one pruefi.
     If the input path ends with .docx, we assume that the file containing the pruefi is given.
     Therefore, we only access that file.
+
+    The condition texts, the names and the section names of the AHB table get the line break decisions that
+    ``line_break_decisions_path`` holds for the version of the document. So a condition has the same text as in
+    the conditions.json.
     """
 
     # TODO try to cache document objects cause it is slow to read them from disk # pylint: disable=fixme
@@ -133,7 +145,11 @@ def process_pruefi(
     if not doc:
         return
 
-    ahb_table = get_ahb_table(document=doc, pruefi=pruefi)
+    line_breaks = LineBreaksOfFormat(
+        LineBreakResolver(load_decisions(path_to_ahb_docx_file, line_break_decisions_path)),
+        get_format_of_pruefidentifikator(pruefi).value,
+    )
+    ahb_table = get_ahb_table(document=doc, pruefi=pruefi, line_breaks=line_breaks)
     if not ahb_table:
         return
 
@@ -144,6 +160,27 @@ def process_pruefi(
     gc.collect()
 
 
+def read_line_breaks_of_ahb_tables(
+    path_to_ahb_docx_file: Path, pruefis: list[str], line_breaks: LineBreakResolver
+) -> None:
+    """
+    Reads the AHB tables of the Prüfidentifikatoren from the document, each table once, and writes no file.
+    ``line_breaks`` then holds the line breaks of the tables that have no decision: the ones of the names and the
+    section names, and the ones of a condition text that continues after a page break.
+    """
+    doc = docx.Document(str(path_to_ahb_docx_file))
+    pruefis_of_read_tables: set[str] = set()
+    for pruefi in pruefis:
+        if pruefi in pruefis_of_read_tables:
+            continue
+        pruefis_of_read_tables.add(pruefi)
+        line_breaks_of_format = LineBreaksOfFormat(line_breaks, get_format_of_pruefidentifikator(pruefi).value)
+        ahb_table = get_ahb_table(document=doc, pruefi=pruefi, line_breaks=line_breaks_of_format)
+        if ahb_table is not None:
+            # the Prüfidentifikatoren of one table header share the table
+            pruefis_of_read_tables.update(metadata.pruefidentifikator for metadata in ahb_table.metadata)
+
+
 def get_ahb_documents_path(base_path: Path, version: str) -> Path:
     """Returns the path to the AHB documents for the specified format version."""
     path = base_path / f"edi_energy_de/{version}"
@@ -152,14 +189,21 @@ def get_ahb_documents_path(base_path: Path, version: str) -> Path:
     return path
 
 
+def find_ahb_documents(path: Path) -> list[Path]:
+    """
+    Returns the AHB documents in the directory of a format version that kohlrahbi reads:
+    of each AHB the latest version. It reads only the names of the files.
+    """
+    ahb_file_finder = DocxFileFinder.from_input_path(input_path=path)
+    ahb_file_finder.filter_for_latest_ahb_docx_files()
+    return ahb_file_finder.docx_files
+
+
 def find_pruefidentifikatoren(path: Path) -> dict[str, str]:
     """finds pruefis in given dir"""
     pruefis = {}
 
-    ahb_file_finder = DocxFileFinder.from_input_path(input_path=path)
-    ahb_file_finder.filter_for_latest_ahb_docx_files()
-
-    for docx_path in ahb_file_finder.docx_files:
+    for docx_path in find_ahb_documents(path):
         pruefis.update(extract_pruefis_from_docx(docx_path))
     return dict(sorted(pruefis.items()))
 
@@ -316,9 +360,13 @@ def scrape_pruefis(
     file_type: tuple[AhbExportFileFormat, ...],
     format_version: EdifactFormatVersion,
     clear_output_path: bool,
+    line_break_decisions_path: Path = DEFAULT_DECISIONS_PATH,
 ) -> None:
     """
     starts the scraping process for provided pruefi_to_file_mappings
+
+    Raises a DecisionsNotUpToDateError before it reads a document or changes the output path, if the decisions
+    file of one of the documents in ``line_break_decisions_path`` is missing, outdated or incomplete.
     """
     pruefi_to_file_mapping = get_pruefi_to_file_mapping(
         basic_input_path=basic_input_path, format_version=format_version, pruefis=pruefis
@@ -326,6 +374,11 @@ def scrape_pruefis(
     if len(pruefis) > 0:
         validated_pruefis = validate_pruefis(pruefis)
         pruefi_to_file_mapping = reduce_pruefi_to_file_mapping(pruefi_to_file_mapping, validated_pruefis)
+    documents_path = basic_input_path / "edi_energy_de" / format_version.name
+    require_up_to_date_decisions(
+        (documents_path / filename for filename in pruefi_to_file_mapping.values() if filename),
+        line_break_decisions_path,
+    )
     if clear_output_path:
         remove_vanished_pruefis(pruefi_to_file_mapping, output_path)
     for pruefi, filename in pruefi_to_file_mapping.items():
@@ -337,7 +390,7 @@ def scrape_pruefis(
             path_to_ahb_docx_file = (
                 basic_input_path / Path("edi_energy_de") / Path(format_version.name) / Path(filename)
             )
-            process_pruefi(pruefi, path_to_ahb_docx_file, output_path, file_type)
+            process_pruefi(pruefi, path_to_ahb_docx_file, output_path, file_type, line_break_decisions_path)
         except FileNotFoundError:
             logger.exception("File not found for pruefi '%s'", pruefi)
         # sorry for the pokemon catch

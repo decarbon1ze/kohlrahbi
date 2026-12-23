@@ -1,0 +1,81 @@
+{
+ "document": "AHB_MSCONS_3.1g_20260401_20260930_20260302_xoxx_12098.docx",
+ "sha256": "8ab58f85736c5216c54e89642a6ed9276ea4add626483c14ac2c54d056347bff",
+ "conditions": {
+  "MSCONS": {
+   "541": {
+    "join": [],
+    "space": [
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   },
+   "551": {
+    "join": [],
+    "space": [
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   },
+   "559": {
+    "join": [],
+    "space": [
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   },
+   "560": {
+    "join": [],
+    "space": [
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [],
+  "space": [
+   "Abgrenzung⏎Hinweis:",
+   "Gerätes)⏎Hinweis:",
+   "Gerätewechsel⏎(Wert",
+   "Geräteübernahme⏎(Verteilung",
+   "Konfiguration⏎(Wert",
+   "Wert⏎Hinweis:",
+   "Zuordnung))⏎Hinweis:",
+   "Zuordnung)⏎Hinweis:"
+  ]
+ },
+ "section_names": {
+  "join": [],
+  "space": [
+   "(MMMA)⏎(Prüfidentifikator",
+   "2⏎(Prüfidentifikator",
+   "Ausfallarbeitssummenzeitreihe⏎(Prüfidentifikator",
+   "Ausfallarbeitsüberführungszeitreihe⏎(Prüfidentifikator",
+   "Ausfallarbeit⏎(Prüfidentifikator",
+   "Daten⏎(Prüfidentifikator",
+   "EEG-Überführungszeitreihen⏎(Prüfidentifikator",
+   "Gasbeschaffenheit⏎(Prüfidentifikator",
+   "Gas⏎(Prüfidentifikator",
+   "Leistungsmaximum⏎(Prüfidentifikator",
+   "Lieferbeginn⏎(Prüfidentifikator",
+   "Netzlokation⏎(Prüfidentifikator",
+   "POG-Ermittlung⏎(Prüfidentifikator",
+   "Profilschar⏎(Prüfidentifikator",
+   "Profil⏎(Prüfidentifikator",
+   "Referenzmessung⏎(Prüfidentifikator",
+   "Strom⏎(Prüfidentifikator",
+   "Summenzeitreihen⏎(Prüfidentifikator",
+   "Tranche⏎(Prüfidentifikator)"
+  ]
+ }
+}

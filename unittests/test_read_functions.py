@@ -63,6 +63,28 @@ class TestReadFunctions:
         assert is_item_package_heading(item, style_name, EdifactFormat.UTILMD) == expected_boolean
 
     @pytest.mark.parametrize(
+        "edifact_format, heading, style_name, expected_boolean",
+        [
+            pytest.param(EdifactFormat.UTILMDS, "Übersicht der Pakete in der UTILMD", "Heading 1", True, id="strom_h1"),
+            pytest.param(EdifactFormat.UTILMDS, "Übersicht der Pakete in der UTILMD", "Heading 2", True, id="strom_h2"),
+            pytest.param(EdifactFormat.UTILMDG, "Übersicht der Pakete in der UTILMD", "Heading 1", True, id="gas"),
+            pytest.param(EdifactFormat.UTILMDW, "Übersicht der Pakete in der UTILMD", "Heading 1", True, id="wasser"),
+            pytest.param(
+                EdifactFormat.UTILMDS, "Übersicht der Pakete in der UTILTS", "Heading 1", False, id="strom_other_format"
+            ),
+            pytest.param(
+                EdifactFormat.UTILTS, "Übersicht der Pakete in der UTILMD", "Heading 1", False, id="other_format_utilmd"
+            ),
+        ],
+    )
+    def test_is_package_item_heading_of_utilmd_variants(
+        self, edifact_format: EdifactFormat, heading: str, style_name: str, expected_boolean: bool
+    ) -> None:
+        """The documents for UTILMD Strom, Gas and Wasser name the message UTILMD in the heading."""
+        item = create_heading_paragraph(heading, style_name)
+        assert is_item_package_heading(item, style_name, edifact_format) == expected_boolean
+
+    @pytest.mark.parametrize(
         "edifact_format",
         [
             pytest.param(

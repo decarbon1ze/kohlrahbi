@@ -1,0 +1,16 @@
+{
+ "document": "AHB_UTILMD_G1.2_20261001_99991231_20260806_xoxx_12303.docx",
+ "sha256": "d97dcde499ed92e86b02cef1c9d4cd98b097c2788c73f785bd2dcb0e7e18cf2d",
+ "conditions": {
+  "UTILMDG": {
+   "502": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Ersatzbelieferung",
+     "bei⏎-",
+     "und⏎-"
+    ]
+   }
+  }
+ }
+}

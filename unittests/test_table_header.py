@@ -4,7 +4,7 @@ Test the table_header module.
 
 import pytest
 
-from kohlrahbi.table_header import create_mapping_of_tabstop_positions
+from kohlrahbi.table_header import create_mapping_of_tabstop_positions, join_hyphenated_words
 
 
 @pytest.mark.parametrize(
@@ -37,3 +37,29 @@ def test_create_mapping_error(initial: list[int], current: list[int]) -> None:
     """
     with pytest.raises(ValueError):
         create_mapping_of_tabstop_positions(initial, current)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        pytest.param("Bestätigung Verpflicht-ungsanfrage", "Bestätigung Verpflichtungsanfrage", id="hyphen in a word"),
+        pytest.param("Status- meldung", "Statusmeldung", id="hyphen at the end of a line"),
+        pytest.param(
+            "Anforder. Liefer- anten- clearing- liste", "Anforder. Lieferantenclearingliste", id="several hyphens"
+        ),
+        pytest.param(
+            "Stornierung Sperr-/Entsperr- auftrag",
+            "Stornierung Sperr-/Entsperrauftrag",
+            id="hyphen before a slash stays",
+        ),
+        pytest.param("iMS-Ersteinbau-zust.", "iMS-Ersteinbauzust.", id="hyphen after a capital letter stays"),
+        pytest.param("EEG-Überführungs-ZR", "EEG-Überführungs-ZR", id="hyphen before a capital letter stays"),
+        pytest.param("An- und Abmeldung", "An- und Abmeldung", id="omitted part of a word before und"),
+        pytest.param("Trennung von Positions- u. Summenteil", "Trennung von Positions- u. Summenteil", id="before u."),
+        pytest.param("Strom- bzw. Gasrechnung", "Strom- bzw. Gasrechnung", id="omitted part of a word before bzw."),
+        pytest.param("Bestellungsantwort / -mitteilung", "Bestellungsantwort / -mitteilung", id="hyphen after a space"),
+        pytest.param("LF an NB", "LF an NB", id="no hyphen"),
+    ],
+)
+def test_join_hyphenated_words(text: str, expected: str) -> None:
+    assert join_hyphenated_words(text) == expected

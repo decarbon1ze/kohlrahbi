@@ -19,11 +19,12 @@ from docx.oxml.ns import qn
 from docx.oxml.table import CT_Row, CT_Tbl, CT_Tc
 from docx.oxml.xmlchemy import BaseOxmlElement
 from docx.table import Table
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from kohlrahbi.docxtablecells.bedinungscell import BedingungCell
+from kohlrahbi.linebreaks import LineBreaksOfFormat
 from kohlrahbi.logger import logger
-from kohlrahbi.table_header import PruefiMetaData
+from kohlrahbi.table_header import PruefiMetaData, join_hyphenated_words
 
 _segment_group_pattern = re.compile(r"^SG\d+$")
 _segment_pattern = re.compile(r"^[A-Z]{3}$")
@@ -41,6 +42,8 @@ class PositionedText(BaseModel):
     text: str
     x_start: int
     x_end: int
+    paragraphs: list[str] = Field(default_factory=list)
+    """The paragraphs of the cell. ``text`` is these paragraphs, joined by a space."""
 
     @property
     def x_center(self) -> float:
@@ -73,13 +76,14 @@ def _is_invisible_run(run: BaseOxmlElement) -> bool:
     return is_white or run_properties.find(qn("w:vanish")) is not None
 
 
-def _cell_text(tc: CT_Tc) -> str:
-    """the whitespace normalized, visible text of the paragraphs that are direct children of the cell"""
-    paragraph_texts = [
+def _cell_paragraphs(tc: CT_Tc) -> list[str]:
+    """the whitespace normalized, visible texts of the paragraphs that are direct children of the cell"""
+    paragraph_texts = (
         "".join(t.text or "" for run in p.iter(qn("w:r")) if not _is_invisible_run(run) for t in run.iter(qn("w:t")))
         for p in tc.findall(qn("w:p"))
-    ]
-    return " ".join(" ".join(paragraph_texts).replace("\xa0", " ").split())
+    )
+    normalized_texts = (" ".join(text.replace("\xa0", " ").split()) for text in paragraph_texts)
+    return [text for text in normalized_texts if text]
 
 
 def _get_grid_column_positions(tbl: CT_Tbl, x_offset: int) -> list[int]:
@@ -114,22 +118,26 @@ def _iter_cells_with_position(tbl: CT_Tbl, x_offset: int) -> Generator[tuple[int
             yield row_index, x_start, x_end, tc
 
 
+def _positioned_text(paragraphs: list[str], x_start: int, x_end: int) -> PositionedText:
+    return PositionedText(text=" ".join(paragraphs), x_start=x_start, x_end=x_end, paragraphs=paragraphs)
+
+
 def get_lines_of_outer_cell(tc: CT_Tc, x_start: int, x_end: int) -> list[list[PositionedText]]:
     """
     Returns the texts of an outer cell, grouped into lines.
     The direct text of the outer cell is part of the first line, each row of an inner table is a line of its own.
     """
     lines: list[list[PositionedText]] = [[]]
-    direct_text = _cell_text(tc)
-    if direct_text:
-        lines[0].append(PositionedText(text=direct_text, x_start=x_start, x_end=x_end))
+    direct_paragraphs = _cell_paragraphs(tc)
+    if direct_paragraphs:
+        lines[0].append(_positioned_text(direct_paragraphs, x_start, x_end))
     for inner_table in tc.findall(qn("w:tbl")):
         for row_index, inner_x_start, inner_x_end, inner_tc in _iter_cells_with_position(inner_table, x_start):
             while len(lines) <= row_index:
                 lines.append([])
-            text = _cell_text(inner_tc)
-            if text:
-                lines[row_index].append(PositionedText(text=text, x_start=inner_x_start, x_end=inner_x_end))
+            paragraphs = _cell_paragraphs(inner_tc)
+            if paragraphs:
+                lines[row_index].append(_positioned_text(paragraphs, inner_x_start, inner_x_end))
             if inner_tc.findall(qn("w:tbl")):
                 raise NotImplementedError("Inner tables of inner tables are not supported")
     return lines
@@ -207,8 +215,8 @@ class NestedTableLayout(BaseModel):
         pruefi_meta_data = [
             PruefiMetaData(
                 pruefidentifikator=pruefi_cell.text,
-                name=text_above_pruefi("Beschreibung", pruefi_cell),
-                communication_direction=text_above_pruefi("Kommunikation von", pruefi_cell),
+                name=join_hyphenated_words(text_above_pruefi("Beschreibung", pruefi_cell)),
+                communication_direction=join_hyphenated_words(text_above_pruefi("Kommunikation von", pruefi_cell)),
             )
             for pruefi_cell in pruefi_cells
         ]
@@ -268,11 +276,13 @@ class NestedTableLayout(BaseModel):
             else:
                 logger.warning("Could not assign text '%s' to any column", cell.text)
 
-    def parse_table(self, table: Table, column_headers: list[str]) -> pd.DataFrame:
+    def parse_table(
+        self, table: Table, column_headers: list[str], line_breaks: LineBreaksOfFormat | None = None
+    ) -> pd.DataFrame:
         """
         Parses all rows (except for the header) of the given table into a dataframe with the given columns.
         Each line of an outer row results in a row of the dataframe. As in the old layout, the 'Bedingung' text of an
-        outer row is attached to its last line.
+        outer row is attached to its last line. ``line_breaks`` holds the line break decisions for these texts.
         """
         rows: list[dict[str, str]] = []
         number_of_rows = len(table._tbl.tr_lst)  # pylint:disable=protected-access
@@ -290,8 +300,10 @@ class NestedTableLayout(BaseModel):
             if not new_rows:
                 new_rows.append(dict.fromkeys(column_headers, ""))
             if bedingung_cells:
+                # A paragraph of a Bedingung cell is a line of its text: a condition key at the start of a line
+                # opens a condition, a key inside a line can be a mention, see BedingungCell.beautify_bedingungen.
                 new_rows[-1]["Bedingung"] = BedingungCell.beautify_bedingungen(
-                    " ".join(cell.text for cell in bedingung_cells)
+                    "\n".join(paragraph for cell in bedingung_cells for paragraph in cell.paragraphs), line_breaks
                 )
             rows.extend(new_rows)
         return pd.DataFrame(rows, columns=column_headers, dtype="str")

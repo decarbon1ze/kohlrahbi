@@ -1,0 +1,1635 @@
+{
+ "document": "AHB_MSCONS_3.1c_20231212_20240402_20231212_xoxx_9602.docx",
+ "sha256": "f709956d201c37757893a52c9bb89f7f275a6c3068ac1b330dd5367144bc546c",
+ "conditions": {
+  "MSCONS": {
+   "1": {
+    "join": [],
+    "space": [
+     "ORDERS⏎angefordert"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "DTM+163⏎und",
+     "SG10⏎DTM+164",
+     "das⏎Zeitintervall",
+     "mindestens⏎einen",
+     "zwischen⏎ersten"
+    ]
+   },
+   "11": {
+    "join": [
+     "22/7-0?:54.0.16/7-0?:54.0.20/7-⏎0?:54.0.22",
+     "52.0.22/7-0?:54.0.16/7-0?:⏎54.0.20/7-0?:54.0.22",
+     "PIA+5+7-0?:52.0.⏎22/7-0?:54.0.16/7-0?:54.0.20/7-",
+     "PIA+5+7-0?:⏎52.0.22/7-0?:54.0.16/7-0?:"
+    ],
+    "space": []
+   },
+   "12": {
+    "join": [
+     "0.16/7-0?:54.0.20/7-0?:54.0.⏎22",
+     "PIA+5+7-0?:52.0.22/7-0?:54.⏎0.16/7-0?:54.0.20/7-0?:54.0."
+    ],
+    "space": [
+     "SG9⏎PIA+5+7-0?:52.0.22/7-0?:54."
+    ]
+   },
+   "17": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "(b=⏎Kanal:",
+     "SG9⏎PIA+5+1-b?:9.99.0",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "18": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "(b=⏎Kanal:",
+     "SG9⏎PIA+5+1-b?:9.99.0",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "Aufteilung⏎vorhanden"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "1⏎vorhanden"
+    ]
+   },
+   "24": {
+    "join": [],
+    "space": [
+     "der⏎Nachricht",
+     "höchsten⏎Übermittlungsnummer"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "PIA+5+1-1?:1.9.0⏎vorhanden",
+     "SG9⏎PIA+5+1-1?:1.9.0"
+    ]
+   },
+   "28": {
+    "join": [],
+    "space": [
+     "SG9⏎PIA+5+1-1?:1.9.0",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎in",
+     "SG2⏎NAD+MS"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "35": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎in",
+     "Rolle⏎MSB",
+     "SG2⏎NAD+MS"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "38": {
+    "join": [],
+    "space": [
+     "ID⏎der",
+     "LOC+172⏎DE3225",
+     "Messlokation⏎angegeben",
+     "SG6⏎LOC+172",
+     "der⏎Messlokation"
+    ]
+   },
+   "42": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "45": {
+    "join": [
+     "PIA+5+7-b:99.41.⏎16"
+    ],
+    "space": [
+     "OBIS-Kennzahlen⏎und",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "46": {
+    "join": [],
+    "space": [
+     "11⏎Stellen",
+     "LOC+172⏎DE3225",
+     "SG6⏎LOC+172",
+     "genau⏎11"
+    ]
+   },
+   "48": {
+    "join": [
+     "PIA+5+7-0?:⏎52.0.22"
+    ],
+    "space": []
+   },
+   "49": {
+    "join": [
+     "16.16/7-b?:70.16.20/7-b?:70.16.⏎22",
+     "PIA+5+7-b?:70.⏎16.16/7-b?:70.16.20/7-b?:70.16."
+    ],
+    "space": [
+     "OBIS-Kennzahlen⏎und",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "50": {
+    "join": [
+     "18.16/7-b?:70.18.20/7-b?:70.18.⏎22",
+     "PIA+5+7-b?:70.⏎18.16/7-b?:70.18.20/7-b?:70.18."
+    ],
+    "space": [
+     "OBIS-Kennzahlen⏎und",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "51": {
+    "join": [
+     "0.16/7-0?:54.0.20/7-0?:54.0.⏎22",
+     "PIA+5+7-0?:52.0.22/7-0?:54.⏎0.16/7-0?:54.0.20/7-0?:54.0.",
+     "PIA+5+7-0?:⏎33.86.0"
+    ],
+    "space": [
+     "LIN⏎in",
+     "SG9⏎PIA+5+7-0?:52.0.22/7-0?:54.",
+     "angegeben⏎werden",
+     "darf⏎mittels"
+    ]
+   },
+   "62": {
+    "join": [],
+    "space": [
+     "33⏎Stellen",
+     "SG6⏎LOC+172",
+     "genau⏎33"
+    ]
+   },
+   "67": {
+    "join": [],
+    "space": [
+     "Referenz⏎auf"
+    ]
+   },
+   "68": {
+    "join": [],
+    "space": [
+     "BGM+7⏎vorhanden"
+    ]
+   },
+   "69": {
+    "join": [],
+    "space": [
+     "BGM+Z28⏎vorhanden"
+    ]
+   },
+   "70": {
+    "join": [],
+    "space": [
+     "BGM+BK⏎vorhanden"
+    ]
+   },
+   "71": {
+    "join": [],
+    "space": [
+     "BGM+Z39⏎vorhanden"
+    ]
+   },
+   "72": {
+    "join": [
+     "3.6.0/1-b?:4.6.0/1-66?:⏎13.6.0/1-66?:14.6.0",
+     "OBIS-⏎Kennzahlen",
+     "PIA+5+1-b?:1.6.0/1-b?:⏎3.6.0/1-b?:4.6.0/1-66?:"
+    ],
+    "space": [
+     "13.6.0/1-66?:14.6.0⏎(b=Kanal:",
+     "Medien)⏎vorhanden",
+     "SG9⏎PIA+5+1-b?:1.6.0/1-b?:",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "73": {
+    "join": [
+     "3.9.0/1-b?:4.9.0/1-66?:⏎13.9.0/1-66?:14.9.0",
+     "OBIS-⏎Kennzahlen",
+     "PIA+5+1-b?:1.9.e/1-b?:⏎3.9.0/1-b?:4.9.0/1-66?:"
+    ],
+    "space": [
+     "13.9.0/1-66?:14.9.0⏎(b=Kanal:",
+     "Medien)⏎vorhanden",
+     "Medien,⏎e=Tarif:",
+     "SG9⏎PIA+5+1-b?:1.9.e/1-b?:",
+     "gemäß⏎Codeliste"
+    ]
+   },
+   "77": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎der",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "78": {
+    "join": [
+     "66?:14.6.0/1-66?:13.9.⏎0/1-66?:14.9.0",
+     "PIA+5+1-66?:13.6.0/1-⏎66?:14.6.0/1-66?:13.9."
+    ],
+    "space": [
+     "0/1-66?:14.9.0⏎vorhanden",
+     "SG9⏎PIA+5+1-66?:13.6.0/1-"
+    ]
+   },
+   "79": {
+    "join": [
+     "66?:14.6.0/1-66?:13.9.⏎0/1-66?:14.9.0",
+     "PIA+5+1-66?:13.6.0/1-⏎66?:14.6.0/1-66?:13.9."
+    ],
+    "space": [
+     "SG9⏎PIA+5+1-66?:13.6.0/1-",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "80": {
+    "join": [],
+    "space": [
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "81": {
+    "join": [],
+    "space": [
+     "SG2⏎NAD+MS"
+    ]
+   },
+   "83": {
+    "join": [],
+    "space": [
+     "Angabe⏎STS+10+Z38",
+     "derselben⏎SG9",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "84": {
+    "join": [],
+    "space": [
+     "Angabe⏎STS+10+Z39",
+     "derselben⏎SG9",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "85": {
+    "join": [],
+    "space": [
+     "Angabe⏎STS+10+Z36",
+     "derselben⏎SG9",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "86": {
+    "join": [],
+    "space": [
+     "Angabe⏎STS+10+Z37",
+     "derselben⏎SG9",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "87": {
+    "join": [],
+    "space": [
+     "DE2380⏎derselben",
+     "LOC+172⏎mit",
+     "angegebene⏎Zeitpunkt",
+     "der⏎früheste",
+     "in⏎DTM+163",
+     "in⏎SG9"
+    ]
+   },
+   "88": {
+    "join": [],
+    "space": [
+     "DE2380⏎derselben",
+     "LOC+172⏎mit",
+     "angegebene⏎Zeitpunkt",
+     "der⏎späteste",
+     "in⏎DTM+164",
+     "in⏎SG9"
+    ]
+   },
+   "90": {
+    "join": [],
+    "space": [
+     "BGM+Z41⏎vorhanden"
+    ]
+   },
+   "91": {
+    "join": [],
+    "space": [
+     "BGM+Z42⏎vorhanden"
+    ]
+   },
+   "92": {
+    "join": [],
+    "space": [
+     "67⏎vorhanden",
+     "DE6063⏎mit",
+     "QTY⏎DE6063",
+     "mit⏎Wert"
+    ]
+   },
+   "93": {
+    "join": [],
+    "space": [
+     "220⏎vorhanden",
+     "DE6063⏎mit",
+     "QTY⏎DE6063",
+     "mit⏎Wert"
+    ]
+   },
+   "94": {
+    "join": [],
+    "space": [
+     "DE6063⏎mit",
+     "mit⏎Wert"
+    ]
+   },
+   "97": {
+    "join": [],
+    "space": [
+     "Wertes⏎aufgrund",
+     "der⏎Gasqualität",
+     "die⏎Übermittlung"
+    ]
+   },
+   "98": {
+    "join": [],
+    "space": [
+     "PIA+5+SOL:Z08⏎vorhanden"
+    ]
+   },
+   "99": {
+    "join": [],
+    "space": [
+     "PIA+5+WID:Z08⏎vorhanden"
+    ]
+   },
+   "100": {
+    "join": [],
+    "space": [
+     "LIN⏎das"
+    ]
+   },
+   "101": {
+    "join": [],
+    "space": [
+     "LIN⏎das"
+    ]
+   },
+   "108": {
+    "join": [
+     "OBIS-⏎Kennzahlen",
+     "PIA+5+7-b?:99.⏎41.16/7-b?:99.42.16"
+    ],
+    "space": [
+     "(b=Kanal:⏎Wert",
+     "Medien)⏎vorhanden"
+    ]
+   },
+   "111": {
+    "join": [],
+    "space": [
+     "303⏎vorhanden",
+     "DE2379⏎in",
+     "DTM+9⏎DE2379",
+     "Wert⏎303",
+     "demselben⏎Segment"
+    ]
+   },
+   "113": {
+    "join": [],
+    "space": [
+     "(Konfigurations-ID)⏎vorhanden",
+     "RFF+AGK⏎(Konfigurations-ID)",
+     "SG7⏎RFF+AGK"
+    ]
+   },
+   "117": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom",
+     "aus⏎Sparte"
+    ]
+   },
+   "118": {
+    "join": [],
+    "space": [
+     "Sparte⏎Gas"
+    ]
+   },
+   "119": {
+    "join": [],
+    "space": [
+     "ID⏎der",
+     "LOC+172⏎DE3225",
+     "Marktlokation⏎angegeben",
+     "SG6⏎LOC+172",
+     "der⏎Marktlokation"
+    ]
+   },
+   "125": {
+    "join": [
+     "0.22/7-b?:53.0.16/7-b?:55.0.16/⏎7-b?:55.0.20/7-b?:55.0.22",
+     "PIA+5+7-0?:52.⏎0.22/7-b?:53.0.16/7-b?:55.0.16/"
+    ],
+    "space": [
+     "7-b?:55.0.20/7-b?:55.0.22⏎(b=Kanal:",
+     "Codeliste⏎der",
+     "Medien)⏎vorhanden"
+    ]
+   },
+   "126": {
+    "join": [
+     "Plausibilisierungshinweis⏎e"
+    ],
+    "space": [
+     "Plausibilisierungshinweise⏎vorliegen",
+     "wenn⏎Plausibilisierungshinweis",
+     "wenn⏎Plausibilisierungshinweise"
+    ]
+   },
+   "127": {
+    "join": [],
+    "space": [
+     "Korrekturgrund⏎anzugeben",
+     "ein⏎Korrekturgrund"
+    ]
+   },
+   "128": {
+    "join": [],
+    "space": [
+     "(z.B.⏎Kundenablesung).",
+     "Messtechnik⏎oder",
+     "deren⏎Konfiguration",
+     "der⏎Änderung",
+     "eine⏎Ablesung",
+     "ist⏎(z.B.",
+     "keine⏎Ablesung",
+     "welche⏎keine",
+     "Änderung⏎an"
+    ]
+   },
+   "129": {
+    "join": [],
+    "space": [
+     "(z.B.⏎Gerätewechsel).",
+     "Konfiguration⏎handelt",
+     "Messtechnik⏎oder",
+     "deren⏎Konfiguration",
+     "der⏎Änderung",
+     "eine⏎Ablesung",
+     "Änderung⏎an"
+    ]
+   },
+   "130": {
+    "join": [
+     "Sommer/Winter-⏎Zeitumschaltung",
+     "Winter/Sommer-⏎Zeitumschaltung"
+    ],
+    "space": [
+     "(Ablesedatum)⏎vorhanden,",
+     "(SG10⏎DTM+7",
+     "/⏎Änderungszeitpunkt)",
+     "<⏎24",
+     "DTM+60⏎(Ausführungs-",
+     "DTM+7⏎Nutzungszeitpunkt)",
+     "DTM-Segmente⏎ausschließlich",
+     "Differenz⏎ausschließlich",
+     "LIN-Segments⏎neben",
+     "Nutzungszeitpunkt)⏎noch",
+     "Sommer/Winter-Zeitumschaltung⏎statt,",
+     "Stunden⏎sein.",
+     "ausschließlich⏎<",
+     "beiden⏎Zeitpunkten",
+     "das⏎SG10",
+     "dem⏎größeren",
+     "den⏎beiden",
+     "der⏎DTM-Segmente",
+     "der⏎Differenz",
+     "der⏎Wert",
+     "desselben⏎LIN-Segments",
+     "diesem⏎Segment",
+     "die⏎Sommer/Winter-",
+     "die⏎Sommer/Winter-Zeitumschaltung",
+     "die⏎Winter/Sommer-",
+     "größeren⏎und",
+     "innerhalb⏎desselben",
+     "kleineren⏎Zeitpunkt",
+     "sein.⏎Findet",
+     "zwischen⏎den"
+    ]
+   },
+   "131": {
+    "join": [],
+    "space": [
+     "RFF+AGK⏎(Konfigurations-ID)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "132": {
+    "join": [],
+    "space": [
+     "(Identifikationsangabe)⏎DE3225",
+     "DE3225⏎nicht",
+     "LOC+172⏎(Identifikationsangabe)"
+    ]
+   },
+   "133": {
+    "join": [],
+    "space": [
+     "(SG10⏎DTM+7",
+     "CCYYMMDD⏎ausschließlich",
+     "Code⏎102",
+     "DE2379⏎vorhanden",
+     "DTM+7⏎Nutzungszeitpunkt)",
+     "DTM+9⏎(Ablesedatum)",
+     "DTM-Segmente⏎an",
+     "Differenz⏎zwischen",
+     "LIN-Segments⏎neben",
+     "Nutzungszeitpunkt)⏎noch",
+     "Tag⏎sein.",
+     "an⏎der",
+     "das⏎SG10",
+     "der⏎Differenz",
+     "der⏎Stelle",
+     "desselben⏎LIN-Segments",
+     "des⏎größeren",
+     "diesem⏎Segment",
+     "innerhalb⏎desselben",
+     "ist,⏎darf",
+     "kleineren⏎Zeitpunkt",
+     "mit⏎dem"
+    ]
+   },
+   "134": {
+    "join": [],
+    "space": [
+     "102⏎vorhanden",
+     "DE2379⏎in",
+     "DTM+9⏎DE2379",
+     "Wert⏎102",
+     "demselben⏎Segment"
+    ]
+   },
+   "135": {
+    "join": [],
+    "space": [
+     "DE2380⏎des",
+     "Stelle⏎CCYYMMDD",
+     "Wert⏎an",
+     "an⏎der",
+     "im⏎DE2380"
+    ]
+   },
+   "136": {
+    "join": [],
+    "space": [
+     "Wertübermittlung⏎erfolgt",
+     "am⏎Objekt",
+     "der⏎Marktlokation",
+     "für⏎welche"
+    ]
+   },
+   "137": {
+    "join": [],
+    "space": [
+     "Wertübermittlung⏎erfolgt",
+     "am⏎Objekt",
+     "der⏎Marktlokation",
+     "für⏎welche"
+    ]
+   },
+   "138": {
+    "join": [],
+    "space": [
+     "Korrekturenergiemenge⏎auf",
+     "aus⏎einem",
+     "eine⏎Korrekturenergiemenge",
+     "um⏎eine"
+    ]
+   },
+   "141": {
+    "join": [],
+    "space": [
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "144": {
+    "join": [],
+    "space": [
+     "(Konfigurations-ID)⏎vorhanden",
+     "DE1154⏎(Konfigurations-ID)",
+     "SG7⏎RFF+AGK"
+    ]
+   },
+   "145": {
+    "join": [],
+    "space": [
+     "(Beginn⏎Messperiode)",
+     "LIN⏎das"
+    ]
+   },
+   "146": {
+    "join": [],
+    "space": [
+     "einen⏎Wert",
+     "zu⏎übermittelnden"
+    ]
+   },
+   "147": {
+    "join": [],
+    "space": [
+     "DTM+7⏎(Nutzungszeitpunkt)",
+     "LIN⏎das",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "148": {
+    "join": [],
+    "space": [
+     "Zeitintervall⏎handelt.",
+     "einen⏎Wert",
+     "zu⏎übermittelnden"
+    ]
+   },
+   "149": {
+    "join": [],
+    "space": [
+     "(Beginn⏎Messperiode)",
+     "LIN⏎das"
+    ]
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎aus",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "in⏎NAD+MR"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum",
+     "wurde,⏎oder"
+    ]
+   },
+   "495": {
+    "join": [],
+    "space": [
+     "DE2380⏎des",
+     "DTM+137⏎sein",
+     "dem⏎Wert",
+     "des⏎DTM+137",
+     "muss⏎≤",
+     "≤⏎dem"
+    ]
+   },
+   "501": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "EDI@Energy⏎Codeliste",
+     "Medien⏎mit",
+     "Prüfidentifikator⏎versehen",
+     "dem⏎entsprechenden",
+     "der⏎EDI@Energy",
+     "der⏎OBIS-Kennzahlen",
+     "die⏎Werte",
+     "entsprechenden⏎Prüfidentifikator",
+     "erlaubt,⏎die",
+     "sind⏎nur",
+     "versehen⏎sind."
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "Beginn⏎des",
+     "Monatsleistungswerte⏎(wegen",
+     "bis⏎zum",
+     "des⏎Kalenderjahres",
+     "für⏎die",
+     "höchsten⏎Monatsleistungswerte",
+     "von⏎Beginn",
+     "zum⏎Lieferbeginn",
+     "zu⏎zweimal",
+     "zwei⏎höchsten"
+    ]
+   },
+   "506": {
+    "join": [],
+    "space": [
+     "bei⏎Einspeisemengen",
+     "stündlichen⏎Energiedatenübermittlung",
+     "zur⏎stündlichen"
+    ]
+   },
+   "509": {
+    "join": [],
+    "space": [
+     "Korrekturenergiemenge⏎handelt,",
+     "Referenz⏎auf",
+     "Zählerstand⏎vorab",
+     "die⏎MSCONS",
+     "die⏎Referenz",
+     "eine⏎Korrekturenergiemenge",
+     "es⏎sich",
+     "in⏎der",
+     "um⏎eine",
+     "vorab⏎übermittelt"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der",
+     "Verwendung⏎der",
+     "der⏎Messlokation"
+    ]
+   },
+   "511": {
+    "join": [],
+    "space": [
+     "ID⏎des",
+     "Verwendung⏎der"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "Verwendung⏎der"
+    ]
+   },
+   "513": {
+    "join": [],
+    "space": [
+     "Verwendung⏎der",
+     "des⏎Bilanzierungsgebietes"
+    ]
+   },
+   "514": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der",
+     "Verwendung⏎der",
+     "der⏎Marktlokation"
+    ]
+   },
+   "515": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "der⏎Profilbezeichnung"
+    ]
+   },
+   "516": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "der⏎Bezeichnung",
+     "der⏎Profilschar"
+    ]
+   },
+   "518": {
+    "join": [],
+    "space": [
+     "ID⏎der",
+     "Verwendung⏎der"
+    ]
+   },
+   "519": {
+    "join": [],
+    "space": [
+     "Lastgang⏎der",
+     "der⏎Messlokation",
+     "der⏎gemessene"
+    ]
+   },
+   "520": {
+    "join": [],
+    "space": [
+     "1:1⏎entspricht,",
+     "Marktlokation⏎entspricht.",
+     "Marktlokation⏎handelt",
+     "dem⏎Lastgang",
+     "der⏎gemessene",
+     "gemessene⏎Lastgang",
+     "um⏎eine",
+     "zwischen⏎Messlokation"
+    ]
+   },
+   "522": {
+    "join": [],
+    "space": [
+     "Korrekturenergiemengen⏎im",
+     "der⏎Korrekturenergiemengen",
+     "die⏎Übermittlung",
+     "für⏎die",
+     "im⏎Zeitintervall",
+     "zwei⏎Messwerten.",
+     "zwischen⏎zwei"
+    ]
+   },
+   "523": {
+    "join": [
+     "Netznutzungsabrechnun⏎g."
+    ],
+    "space": [
+     "Messwerten⏎vor",
+     "Zeitintervall⏎zwischen",
+     "der⏎Energiemenge",
+     "der⏎Netznutzungsabrechnun",
+     "der⏎Netznutzungsabrechnung.",
+     "die⏎Übermittlung",
+     "für⏎die",
+     "im⏎Zeitintervall",
+     "zwischen⏎zwei"
+    ]
+   },
+   "524": {
+    "join": [],
+    "space": [
+     "Geschäftsdatenanfrage⏎angeforderten",
+     "Lieferanten⏎über",
+     "Zeitraum⏎handelt.",
+     "eine⏎Geschäftsdatenanfrage",
+     "es⏎sich",
+     "und⏎Z-Zahl",
+     "von⏎Abrechnungsbrennwert"
+    ]
+   },
+   "525": {
+    "join": [],
+    "space": [
+     "(Pauschalanlage)⏎wenn",
+     "Messlokation⏎(Pauschalanlage)",
+     "Zeitintervall⏎für",
+     "aus⏎Kapitel",
+     "der⏎Energiemenge",
+     "die⏎Übermittlung",
+     "eine⏎Marktlokation",
+     "eingetreten⏎ist.",
+     "für⏎die",
+     "im⏎Zeitintervall",
+     "ohne⏎Messlokation",
+     "wenn⏎eines"
+    ]
+   },
+   "526": {
+    "join": [],
+    "space": [
+     "Allokationsliste⏎bestellt",
+     "ORDERS⏎mit",
+     "aus⏎BGM+Z24"
+    ]
+   },
+   "528": {
+    "join": [],
+    "space": [
+     "aus⏎BGM+Z28",
+     "der⏎ORDERS",
+     "die⏎Anforderung",
+     "von⏎Messwerten"
+    ]
+   },
+   "529": {
+    "join": [],
+    "space": [
+     "BGM+7⏎DE1004",
+     "Messwerten⏎erfolgt",
+     "ORDERS⏎mit",
+     "aus⏎BGM+7",
+     "der⏎ORDERS",
+     "die⏎Anforderung",
+     "von⏎Messwerten"
+    ]
+   },
+   "530": {
+    "join": [],
+    "space": [
+     "SG4⏎IDE+24",
+     "Stammdaten⏎mittels",
+     "UTILMD⏎mit",
+     "UTILMD⏎übermittelt",
+     "aus⏎SG4",
+     "der⏎MSCONS",
+     "der⏎Sender",
+     "der⏎UTILMD",
+     "die⏎vorherigen",
+     "mittels⏎UTILMD",
+     "mit⏎dem",
+     "vorherigen⏎Stammdaten"
+    ]
+   },
+   "531": {
+    "join": [],
+    "space": [
+     "MSCONS⏎mit",
+     "Zählerstand⏎übermittelt",
+     "aus⏎BGM+7",
+     "der⏎MSCONS",
+     "der⏎Zählerstand",
+     "übermittelt⏎wurde."
+    ]
+   },
+   "532": {
+    "join": [
+     "BGM+7/⏎Z27/Z28/270/Z41/Z42"
+    ],
+    "space": [
+     "der⏎MSCONS",
+     "storniert⏎wird"
+    ]
+   },
+   "535": {
+    "join": [],
+    "space": [
+     "ID⏎des",
+     "Netzkoppelpunktes⏎Strom/Gas",
+     "Verwendung⏎der"
+    ]
+   },
+   "536": {
+    "join": [],
+    "space": [
+     "SG6⏎RFF+AAV",
+     "UTILMD⏎übermittelt",
+     "mit⏎dem",
+     "vorherigen⏎Stammdaten"
+    ]
+   },
+   "538": {
+    "join": [],
+    "space": [
+     "ORDERS⏎angefragt",
+     "Referenz⏎auf",
+     "Werte⏎vom",
+     "angefragt⏎wurden.",
+     "auch⏎ursprünglich",
+     "auf⏎die",
+     "dann⏎anzugeben,",
+     "ursprünglich⏎mittels"
+    ]
+   },
+   "541": {
+    "join": [],
+    "space": [
+     "Ein⏎Korrekturgrund",
+     "Ersatzwert⏎ersetzt",
+     "Ersatzwert⏎nach",
+     "Korrekturgrund⏎ist",
+     "MP⏎übermittelter",
+     "Stornierung⏎durch",
+     "Wert⏎nach",
+     "durch⏎einen",
+     "einen⏎Ersatzwert",
+     "ersetzt⏎wird,",
+     "ist⏎anzugeben,",
+     "nach⏎Stornierung",
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "vorläufiger⏎Wert",
+     "wahren⏎Wert",
+     "wahrer⏎Wert",
+     "wenn:⏎1."
+    ]
+   },
+   "543": {
+    "join": [],
+    "space": [
+     "Menge⏎bestellt",
+     "ORDERS⏎mit",
+     "aus⏎BGM+Z23"
+    ]
+   },
+   "544": {
+    "join": [],
+    "space": [
+     "(über⏎alle",
+     "B.⏎Aufgrund",
+     "Beginn⏎des",
+     "SG6⏎LOC+172",
+     "angegebenen⏎Zeitpunkt",
+     "den⏎frühesten",
+     "derselben⏎SG6",
+     "der⏎LIN-Segmente",
+     "einer⏎Abgrenzung)",
+     "einer⏎Mengenaufteilung",
+     "ein⏎Zählerstand",
+     "vorhanden⏎und",
+     "zu⏎jeder"
+    ]
+   },
+   "545": {
+    "join": [],
+    "space": [
+     "B.⏎Aufgrund",
+     "SG6⏎LOC+172",
+     "alle⏎Wiederholungen",
+     "angegebenen⏎Zeitpunkt",
+     "den⏎spätesten",
+     "derselben⏎SG6",
+     "der⏎LIN-Segmente",
+     "des⏎Zeitintervalls",
+     "einer⏎Abgrenzung)",
+     "einer⏎Mengenaufteilung",
+     "ein⏎Zählerstand",
+     "vorhanden⏎und",
+     "zu⏎jeder"
+    ]
+   },
+   "546": {
+    "join": [],
+    "space": [
+     "Referenz⏎auf",
+     "Stammdatenänderung⏎des",
+     "auf⏎die",
+     "dem⏎Sender",
+     "des⏎Gerätewechsels",
+     "immer⏎anzugeben,"
+    ]
+   },
+   "547": {
+    "join": [
+     "1.4.⏎2021"
+    ],
+    "space": [
+     "ein⏎Lieferschein,",
+     "ist⏎nur",
+     "storniert⏎wird."
+    ]
+   },
+   "551": {
+    "join": [],
+    "space": [
+     "Ein⏎Korrekturgrund",
+     "Ersatzwert⏎durch",
+     "MP⏎übermittelter",
+     "Wert⏎durch",
+     "Wert⏎ersetzt",
+     "anzugeben,⏎wenn:",
+     "ersetzt⏎wird,",
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   },
+   "553": {
+    "join": [],
+    "space": [
+     "BGM+Z34⏎DE1004",
+     "ORDERS⏎mit",
+     "Werten⏎erfolgt",
+     "aus⏎BGM+Z34",
+     "der⏎ORDERS",
+     "die⏎Reklamation",
+     "erfolgt⏎ist",
+     "von⏎Werten"
+    ]
+   },
+   "554": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "556": {
+    "join": [],
+    "space": [
+     "Ausfallarbeit⏎durch",
+     "BGM+Z45⏎DE1004",
+     "die⏎Anforderung"
+    ]
+   },
+   "557": {
+    "join": [],
+    "space": [
+     "BTR⏎handelt.",
+     "auf⏎die",
+     "die⏎Übermittlung",
+     "eines⏎Gegenvorschlags",
+     "ist⏎anzugeben,"
+    ]
+   },
+   "558": {
+    "join": [],
+    "space": [
+     "BGM+Z45⏎DE1004",
+     "BTR⏎bezieht.",
+     "des⏎Gegenvorschlags",
+     "sich⏎die"
+    ]
+   },
+   "559": {
+    "join": [],
+    "space": [
+     "Ein⏎Korrekturgrund",
+     "MP⏎übermittelter",
+     "Wert⏎nach",
+     "anzugeben,⏎wenn:",
+     "einen⏎Ersatzwert",
+     "einen⏎wahren",
+     "nach⏎Stornierung",
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1."
+    ]
+   },
+   "560": {
+    "join": [],
+    "space": [
+     "Korrekturgrund⏎ist",
+     "MP⏎übermittelter",
+     "Wert⏎durch",
+     "durch⏎einen",
+     "ersetzt⏎wird,",
+     "oder⏎2.",
+     "oder⏎3.",
+     "oder⏎4.",
+     "wenn:⏎1.",
+     "wird,⏎oder"
+    ]
+   },
+   "566": {
+    "join": [],
+    "space": [
+     "MSB⏎zum",
+     "Meldepunkt⏎vom",
+     "Stammdatenaustausch⏎zu",
+     "Zeitpunkt⏎übermittelt",
+     "diesem⏎Meldepunkt",
+     "die⏎Werte",
+     "erlaubt,⏎die",
+     "im⏎vorherigen",
+     "sind⏎nur",
+     "vorherigen⏎Stammdatenaustausch",
+     "zum⏎Zeitpunkt",
+     "zu⏎diesem",
+     "übermittelt⏎wurden."
+    ]
+   },
+   "567": {
+    "join": [],
+    "space": [
+     "Konfigurations-ID⏎anzugeben,",
+     "Stammdatenaustausch⏎kommuniziert",
+     "die⏎Konfigurations-ID",
+     "die⏎im",
+     "im⏎vorherigen",
+     "vorherigen⏎Stammdatenaustausch"
+    ]
+   },
+   "568": {
+    "join": [
+     "Ersatzwertbildungsverfa⏎hren"
+    ],
+    "space": [
+     "1:n⏎Beziehung",
+     "Ebene⏎der",
+     "Ersatzwertbildungsverfahren⏎verwendet",
+     "Hinweis:⏎Verwendung",
+     "Messlokation⏎handelt",
+     "Messlokation⏎unterschiedliche",
+     "auf⏎Ebene",
+     "der⏎Messlokation",
+     "ist⏎nur",
+     "kommuniziert⏎wurden.",
+     "nur⏎zulässig,",
+     "um⏎1:n",
+     "und⏎Messlokation",
+     "und⏎kommuniziert",
+     "unterschiedliche⏎Ersatzwertbildungsverfa",
+     "unterschiedliche⏎Ersatzwertbildungsverfahren",
+     "zwischen⏎Markt-"
+    ]
+   },
+   "569": {
+    "join": [],
+    "space": [
+     "Messlokation⏎(z.",
+     "Wiederholung⏎das",
+     "Zeitangabe⏎zu",
+     "mehreren⏎Zählerständen"
+    ]
+   },
+   "570": {
+    "join": [],
+    "space": [
+     "1:n⏎Beziehung",
+     "Ebene⏎der",
+     "Ersatzwertbildung⏎vorliegen",
+     "Gründe⏎für",
+     "Hinweis:⏎Verwendung",
+     "Messlokation⏎handelt",
+     "Messlokation⏎unterschiedliche",
+     "auf⏎Ebene",
+     "der⏎Messlokation",
+     "die⏎Ersatzwertbildung",
+     "ist⏎nur",
+     "nur⏎zulässig,",
+     "um⏎1:n",
+     "und⏎Messlokation",
+     "und⏎kommuniziert",
+     "unterschiedliche⏎Gründe",
+     "vorliegen⏎und",
+     "zwischen⏎Markt-"
+    ]
+   },
+   "571": {
+    "join": [],
+    "space": [
+     "1:n⏎Beziehung",
+     "Ebene⏎der",
+     "Netzkopplungspunkte⏎unterschiedliche",
+     "die⏎Ersatzwertbildung",
+     "nur⏎zulässig,",
+     "und⏎kommuniziert"
+    ]
+   },
+   "572": {
+    "join": [],
+    "space": [
+     "1:n⏎Beziehung",
+     "Ebene⏎der",
+     "Ersatzwertbildungsverfahren⏎vorliegen",
+     "Netzkopplungspunkte⏎unterschiedliche",
+     "kommuniziert⏎wurden.",
+     "nur⏎zulässig,",
+     "unterschiedliche⏎Ersatzwertbildungsverfahren"
+    ]
+   },
+   "573": {
+    "join": [],
+    "space": [
+     "Eine⏎Energiemenge",
+     "G685⏎Arbeitsblatt",
+     "Sparte⏎Gas",
+     "auf⏎ganze",
+     "zu⏎runden."
+    ]
+   },
+   "574": {
+    "join": [],
+    "space": [
+     "2⏎erfolg",
+     "BGM⏎DE1004",
+     "die⏎Bestellung"
+    ]
+   },
+   "575": {
+    "join": [],
+    "space": [
+     "ID⏎der",
+     "Verwendung⏎der"
+    ]
+   },
+   "902": {
+    "join": [],
+    "space": [
+     "Möglicher⏎Wert:",
+     "Wert:⏎≥"
+    ]
+   },
+   "905": {
+    "join": [],
+    "space": [
+     "3⏎Stellen"
+    ]
+   },
+   "906": {
+    "join": [],
+    "space": [
+     "3⏎Nachkommastellen"
+    ]
+   },
+   "907": {
+    "join": [],
+    "space": [
+     "4⏎Nachkommastellen"
+    ]
+   },
+   "908": {
+    "join": [],
+    "space": [
+     "1⏎bis",
+     "Mögliche⏎Werte:"
+    ]
+   },
+   "909": {
+    "join": [],
+    "space": [
+     "Mögliche⏎Werte:"
+    ]
+   },
+   "910": {
+    "join": [],
+    "space": [
+     "0⏎oder",
+     "Möglicher⏎Wert:",
+     "Wert:⏎<"
+    ]
+   },
+   "917": {
+    "join": [],
+    "space": [
+     "4⏎Vorkommastellen"
+    ]
+   },
+   "918": {
+    "join": [],
+    "space": [
+     "Großbuchstaben⏎erlaubt",
+     "UNOC⏎definierten",
+     "Zeichensatz,⏎wobei",
+     "Zeichen⏎aus",
+     "aus⏎dem",
+     "definierten⏎Zeichensatz,",
+     "dem⏎über",
+     "den⏎Buchstaben",
+     "erlaubt⏎sind.",
+     "nur⏎Großbuchstaben"
+    ]
+   },
+   "925": {
+    "join": [],
+    "space": [
+     "5⏎Nachkommastellen"
+    ]
+   },
+   "937": {
+    "join": [],
+    "space": [
+     "keine⏎Nachkommastelle"
+    ]
+   },
+   "950": {
+    "join": [
+     "Marktlokations-⏎ID"
+    ],
+    "space": [
+     "Format:⏎Marktlokations-ID"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "2001": {
+    "join": [],
+    "space": [
+     "Segmentgruppe⏎ist",
+     "UNH⏎anzugeben",
+     "nur⏎einmal"
+    ]
+   },
+   "2002": {
+    "join": [],
+    "space": [
+     "SG5⏎NAD+DP",
+     "Segmentgruppe⏎ist"
+    ]
+   },
+   "2003": {
+    "join": [],
+    "space": [
+     "SG9⏎LIN",
+     "Segmentgruppe⏎ist"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "-⏎zeit,",
+   "Anwendungsreferenznum⏎mer",
+   "Anwendungsreferenznu⏎mmer",
+   "Ausfallarbeitssummenzei⏎treihe",
+   "Ausfallarbeitsüberführungs⏎zeitreihe",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Bearbeitungs-/⏎Verarbeitungsdatum/-",
+   "Bearbeitungs-/⏎Verarbeitungsdatum/-zeit",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "EEG-⏎Überführungszeitreihe",
+   "Ersatzwertbildungsverfahre⏎n",
+   "Ersatzwertbildungsverfa⏎hren",
+   "Fertigstellungsdatum/-⏎zeit",
+   "Konstruktionsänderungsdat⏎um",
+   "Konstruktionsänderungs⏎datum",
+   "Nachrichtenbeschreibun⏎g",
+   "Verarbeitungsdatum/-⏎zeit",
+   "gestört/⏎defekt"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "(Summenwert,⏎Bilanzsumme)",
+   "(nicht⏎geeicht)",
+   "-zeit,⏎-periode",
+   "/⏎Arbeitspreis",
+   "/⏎Leistungspreis",
+   "/⏎Synchronisation",
+   "Abgrenzung⏎Hinweis:",
+   "BDEW⏎(Bundesverband",
+   "Beginn⏎der",
+   "Berücksichtigung⏎Störmengenzählwerk",
+   "Bilanzierung⏎Netzabschnitt",
+   "Defekt⏎Messeinrichtung",
+   "Einzelzeitreihe⏎Ausfallarbeit",
+   "Ende⏎der",
+   "Energiemenge⏎(Gas)",
+   "Energiemenge⏎(Strom)",
+   "Energiemenge⏎vorhanden",
+   "Ersatzwertbildung⏎gemäß",
+   "Gas⏎(MMMA)",
+   "Gerätes)⏎Hinweis:",
+   "Gerätewechsel⏎(Wert",
+   "Geräteübernahme⏎(Verteilung",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Marktlokation,⏎Tranche",
+   "Marktlokationsscharfe⏎Allokationsliste",
+   "Marktlokationsscharfe⏎bilanzierte",
+   "Mengenumwertung⏎unvollständig",
+   "Menge⏎(MMMA)",
+   "Messeinrichtung⏎gestört/defekt",
+   "Messlokation,⏎Netzkoppelpunkt",
+   "Messwertnachbildung⏎aus",
+   "Nachrichtenaussteller⏎bzw.",
+   "OBIS-ähnliche⏎Kennzahl",
+   "Parametrierung⏎(Wert",
+   "Rahmen⏎der",
+   "Redispatch⏎Ausfallarbeitssummenzei",
+   "Redispatch⏎Ausfallarbeitsüberführungs",
+   "Stammdatenmeldung⏎des",
+   "TEP⏎Vergangenheitswerte",
+   "Tägliche⏎Summenzeitreihe",
+   "Verarbeitung,⏎Beginndatum/-zeit",
+   "Verarbeitung,⏎Endedatum/-zeit",
+   "Vergangenheitswerte⏎Referenz-Messung",
+   "Vergleichsmessung⏎(geeicht)",
+   "Vergleichsmessung⏎(nicht",
+   "Verrechnungsliste,⏎Zählerstand",
+   "Werten⏎des",
+   "Wert⏎Hinweis:",
+   "Zeitpunkt⏎liegt",
+   "Zuordnung))⏎Hinweis:",
+   "Zuordnung)⏎Hinweis:",
+   "Zählerstand⏎(Gas)",
+   "Zählerstand⏎(Strom)",
+   "Zählerüberlauf⏎geprüft",
+   "angegebenen⏎Energiemenge",
+   "an⏎eichrechtskonformen",
+   "an⏎geeichtem",
+   "auf⏎Ebene",
+   "aus⏎geeichten",
+   "aus⏎nicht",
+   "außerhalb⏎der",
+   "beliebiger⏎Zeitraum",
+   "bzw.⏎-absender",
+   "da⏎Mengenabgrenzung",
+   "dem⏎ungepairten",
+   "der⏎Berechnung",
+   "der⏎Bilanzkreisabrechnung",
+   "der⏎Energie-",
+   "der⏎Ersatzwertbildung",
+   "der⏎Messlokation",
+   "der⏎modernen",
+   "der⏎zugrundeliegenden",
+   "des⏎Ersatzwertes",
+   "des⏎MSB",
+   "des⏎Störmengenzählwerks",
+   "die⏎Vergangenheit,",
+   "eichrechtskonformen⏎Messgeräten",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "für⏎TEP",
+   "geeichten⏎Werten",
+   "gemäß⏎Angaben",
+   "im⏎Kalenderjahr",
+   "in⏎ungemessenem",
+   "messbarer⏎Dienstleistungen",
+   "meteorologischen⏎Daten",
+   "mit⏎Referenzmessung",
+   "nicht⏎ausreichend",
+   "nicht⏎vorhanden",
+   "oder⏎Zeitspanne,",
+   "summiert⏎(Summenwert,",
+   "tägliche⏎Ausfallarbeitsüberführungs",
+   "und⏎Korrekturmengen",
+   "und⏎Leistungsmaximum",
+   "und⏎Positionsteil",
+   "und⏎Synchronprüfung",
+   "und⏎Wasserwirtschaft",
+   "und⏎kommuniziert",
+   "ungemessenem⏎Zeitintervall",
+   "verwendbarer⏎Wert",
+   "vorangegangenen⏎Nachricht",
+   "vorherige⏎Stammdatenmeldung",
+   "vor⏎Lieferbeginn",
+   "wg.⏎Kontrollablesung",
+   "wg.⏎Kundenhinweis",
+   "zugrundeliegenden⏎BDEW-",
+   "zum⏎angeforderten",
+   "Änderung⏎Tarifschaltzeiten",
+   "Überführungszeitreihe⏎aufgrund",
+   "Übermittlung⏎von"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Ersatzwertbildungsverfahre⏎n"
+  ],
+  "space": [
+   "(MMMA)⏎(Prüfidentifikator",
+   "/⏎Änderungszeitpunkt",
+   "2⏎(Prüfidentifikator",
+   "Ausfallarbeitssummenzeitreihe⏎(Prüfidentifikator",
+   "Ausfallarbeitsüberführungszeitreihe⏎(Prüfidentifikator",
+   "Ausfallarbeit⏎(Prüfidentifikator",
+   "Beginndatum⏎Profilschar",
+   "Daten⏎(Prüfidentifikator",
+   "EEG-Überführungszeitreihen⏎(Prüfidentifikator",
+   "Gasbeschaffenheit⏎(Prüfidentifikator",
+   "Gas⏎(MMMA)",
+   "Gas⏎(Prüfidentifikator",
+   "Leistungsmaximum⏎(Prüfidentifikator",
+   "Lieferbeginn⏎(Prüfidentifikator",
+   "Messperiode⏎Übertragungszeitraum",
+   "Netzlokation⏎(Prüfidentifikator",
+   "Profilschar⏎(Prüfidentifikator",
+   "Profil⏎(Prüfidentifikator",
+   "Referenzmessung⏎(Prüfidentifikator",
+   "Strom⏎(Prüfidentifikator",
+   "Summenzeitreihen⏎(Prüfidentifikator",
+   "Tranche⏎(Prüfidentifikator)",
+   "Versionsangabe⏎marktlokationsscharfe",
+   "der⏎Energiemenge",
+   "der⏎Ersatzwertbildung",
+   "des⏎MSB",
+   "marktlokationsscharfe⏎Allokationsliste",
+   "vorherige⏎Stammdatenmeldung"
+  ]
+ }
+}

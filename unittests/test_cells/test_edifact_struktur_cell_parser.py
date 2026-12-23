@@ -5,6 +5,13 @@ import pytest
 from docx.shared import Twips
 
 from kohlrahbi.docxtablecells import EdifactStrukturCell
+from kohlrahbi.linebreaks import (
+    SECTION_NAMES,
+    LineBreak,
+    LineBreakDecisions,
+    LineBreakResolver,
+    LineBreaksOfFormat,
+)
 from unittests.cellparagraph import CellParagraph
 
 
@@ -185,3 +192,51 @@ class TestEdifactStrukturCell:
         df = esc.parse(ahb_row_dataframe=empty_ahb_row)
 
         assert df.equals(expected_dataframe)
+
+    @pytest.mark.parametrize(
+        "decision, expected_section_name",
+        [
+            pytest.param(None, "Sendungspositionseinzelhei ten", id="no decision"),
+            pytest.param("join", "Sendungspositionseinzelheiten", id="join"),
+            pytest.param("space", "Sendungspositionseinzelhei ten", id="space"),
+        ],
+    )
+    def test_line_break_of_a_section_name(
+        self, get_ahb_table_with_multiple_paragraphs: Any, decision: Any, expected_section_name: str
+    ) -> None:
+        paragraphs = [
+            CellParagraph(text="Sendungspositionseinzelhei", tabstop_positions=None, left_indent_length=Twips(64)),
+            CellParagraph(text="ten", tabstop_positions=None, left_indent_length=Twips(64)),
+        ]
+        table = get_ahb_table_with_multiple_paragraphs(body_cell_paragraphs=paragraphs)
+        decisions = LineBreakDecisions(document="AHB_IFTSTA_2.0h.docx", sha256="abc")
+        if decision is not None:
+            decisions.decide(SECTION_NAMES, "", LineBreak("Sendungspositionseinzelhei", "ten", False), decision)
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "IFTSTA")
+        cell = EdifactStrukturCell(
+            table_cell=table.row_cells(0)[0],
+            edifact_struktur_cell_left_indent_position=Twips(64),
+            line_breaks=line_breaks,
+        )
+
+        df = cell.parse(ahb_row_dataframe=pd.DataFrame({"Segment Gruppe": [""], "Segment": [""], "Datenelement": [""]}))
+
+        assert list(df["Segment Gruppe"]) == [expected_section_name]
+        assert bool(line_breaks.line_breaks.undecided) == (decision is None)
+
+    def test_segment_group_in_two_lines_is_no_section_name(self, get_ahb_table_with_multiple_paragraphs: Any) -> None:
+        paragraphs = [
+            CellParagraph(text="SG4", tabstop_positions=None, left_indent_length=Twips(64)),
+            CellParagraph(text="", tabstop_positions=None, left_indent_length=Twips(64)),
+        ]
+        table = get_ahb_table_with_multiple_paragraphs(body_cell_paragraphs=paragraphs)
+        line_breaks = LineBreaksOfFormat(LineBreakResolver(), "IFTSTA")
+        cell = EdifactStrukturCell(
+            table_cell=table.row_cells(0)[0],
+            edifact_struktur_cell_left_indent_position=Twips(64),
+            line_breaks=line_breaks,
+        )
+
+        cell.parse(ahb_row_dataframe=pd.DataFrame({"Segment Gruppe": [""], "Segment": [""], "Datenelement": [""]}))
+
+        assert not line_breaks.line_breaks.undecided

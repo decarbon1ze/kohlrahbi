@@ -1,0 +1,29 @@
+{
+ "document": "AHB_INVOIC_1.0b_20261001_99991231_20261001_ooox_12168.docx",
+ "sha256": "fd23320016b997bab3abe069c195760493029fadb43af70a59add1afea303596",
+ "conditions": {
+  "INVOIC": {
+   "518": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Im",
+     "Sperrung⏎Bei",
+     "hat⏎Bei"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [],
+  "space": [
+   "Wmin⏎von"
+  ]
+ },
+ "section_names": {
+  "join": [],
+  "space": [
+   "Gas/WiM/MMM⏎DE1001",
+   "Rechnung⏎DE1001"
+  ]
+ }
+}

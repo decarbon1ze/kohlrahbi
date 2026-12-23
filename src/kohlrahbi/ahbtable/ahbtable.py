@@ -10,6 +10,7 @@ from more_itertools import peekable
 from pydantic import BaseModel, ConfigDict, Field
 
 from kohlrahbi.ahbtable.ahbsubtable import AhbSubTable
+from kohlrahbi.linebreaks import LineBreaksOfFormat
 from kohlrahbi.logger import logger
 from kohlrahbi.table_header import PruefiMetaData
 
@@ -101,11 +102,14 @@ class AhbTable(BaseModel):
                 return False
         return True
 
-    def sanitize(self) -> None:
+    def sanitize(self, line_breaks: LineBreaksOfFormat | None = None) -> None:
         """
         In some cases there is the content of one cell splits in two.
         We need to merge the content into one cell and delete the deprecated cell afterwards.
+        ``line_breaks`` decides whether a space belongs between the two parts of a section name.
+        Without a decision it does.
         """
+        line_breaks = line_breaks or LineBreaksOfFormat.without_decisions()
         index_of_lines_to_drop: list[int] = []
 
         self.table.reset_index(drop=True, inplace=True)
@@ -135,8 +139,10 @@ class AhbTable(BaseModel):
                 and not next_row["Segment"]
             )
             if segment_gruppe_contains_multiple_lines:
-                merged_segment_gruppe_content = " ".join([row["Segment Gruppe"], next_row["Segment Gruppe"]])
-                self.table.at[current_index, "Segment Gruppe"] = merged_segment_gruppe_content.strip()
+                merged_segment_gruppe_content = line_breaks.continue_section_name(
+                    row["Segment Gruppe"], next_row["Segment Gruppe"]
+                )
+                self.table.at[current_index, "Segment Gruppe"] = merged_segment_gruppe_content
 
                 if not isinstance(index_of_next_row, int):
                     raise TypeError(

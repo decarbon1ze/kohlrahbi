@@ -2,6 +2,7 @@
 This module contains the TableHeader class.
 """
 
+import re
 from collections.abc import Mapping
 from enum import StrEnum
 from typing import cast
@@ -75,6 +76,21 @@ def create_mapping_of_tabstop_positions(
     return mapping
 
 
+_HYPHEN_THAT_BREAKS_A_WORD = re.compile(r"(?<=[a-zäöüß])- ?(?=[a-zäöüß])(?!(?:und|oder|bzw|sowie|u)\b)")
+
+
+def join_hyphenated_words(text: str) -> str:
+    """
+    Removes the hyphens that break a word in a narrow column of the table header, with the space after them,
+    e.g. in "Bestätigung Verpflicht-ungsanfrage", "Status- meldung" or "Anforder. Liefer- anten- clearing- liste".
+
+    A hyphen breaks a word if it stands between two lowercase letters, with or without a space after it.
+    Every other hyphen stays, e.g. in "MSB-Rechnung", "Paket-ID" or "Ab-/Bestellung". A hyphen before "und", "oder",
+    "bzw.", "sowie" or "u." stays as well: it stands for an omitted part of a word ("An- und Abmeldung").
+    """
+    return _HYPHEN_THAT_BREAKS_A_WORD.sub("", text)
+
+
 # pylint: disable=too-few-public-methods
 
 
@@ -144,12 +160,16 @@ class TableHeader(BaseModel):
         pruefi_meta_data = [
             PruefiMetaData(
                 pruefidentifikator=pruefi,
-                communication_direction=cls.ensure_single_space_between_words(
-                    #  The cast function is a no-op at runtime and doesn't perform any actual type conversion;
-                    #  it's only used for type checking purposes.
-                    cast(str, meta_data[HeaderSection.KOMMUNIKATION_VON.value]),
+                communication_direction=join_hyphenated_words(
+                    cls.ensure_single_space_between_words(
+                        #  The cast function is a no-op at runtime and doesn't perform any actual type conversion;
+                        #  it's only used for type checking purposes.
+                        cast(str, meta_data[HeaderSection.KOMMUNIKATION_VON.value]),
+                    )
                 ),
-                name=cls.ensure_single_space_between_words(cast(str, meta_data[HeaderSection.BESCHREIBUNG.value])),
+                name=join_hyphenated_words(
+                    cls.ensure_single_space_between_words(cast(str, meta_data[HeaderSection.BESCHREIBUNG.value]))
+                ),
             )
             for pruefi, meta_data in collector.items()
             if isinstance(meta_data[HeaderSection.KOMMUNIKATION_VON.value], str)

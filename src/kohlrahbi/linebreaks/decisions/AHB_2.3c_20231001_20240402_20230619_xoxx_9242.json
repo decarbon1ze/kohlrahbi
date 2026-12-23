@@ -1,0 +1,583 @@
+{
+ "document": "AHB_2.3c_20231001_20240402_20230619_xoxx_9242.docx",
+ "sha256": "9972e68b28a6aa002194ea158ccb9a8a515f576d667ca8f324753c0fccb5cd2e",
+ "conditions": {
+  "ORDERS": {
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "wurde,⏎oder"
+    ]
+   },
+   "521": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "522": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "523": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   }
+  },
+  "ORDRSP": {
+   "30": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "ein⏎Zeitpunkt,",
+     "genannte⏎Datum"
+    ]
+   }
+  },
+  "UTILMDS": {
+   "121": {
+    "join": [],
+    "space": [
+     "(Zähleinrichtungsdaten)⏎das",
+     "RFF+Z14⏎(Referenz",
+     "SEQ+Z03⏎(Zähleinrichtungsdaten)",
+     "Smartmeter-Gateway)⏎nicht",
+     "das⏎Smartmeter-Gateway)",
+     "dem⏎SEQ+Z03"
+    ]
+   },
+   "130": {
+    "join": [],
+    "space": [
+     "an⏎Messlokation"
+    ]
+   },
+   "133": {
+    "join": [],
+    "space": [
+     "/⏎Messlokation",
+     "der⏎übermittelten",
+     "übermittelten⏎Marktlokation"
+    ]
+   },
+   "139": {
+    "join": [],
+    "space": [
+     "(Individuelle⏎Abstimmung)",
+     "SG10⏎CAV+IVA",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "141": {
+    "join": [],
+    "space": [
+     "MBW⏎vorhanden",
+     "SG10⏎CAV+MIW/"
+    ]
+   },
+   "170": {
+    "join": [],
+    "space": [
+     "Marktlokation⏎vorhanden",
+     "der⏎Marktlokation"
+    ]
+   },
+   "198": {
+    "join": [
+     "STS+7++E03(Transaktion⏎sgrund:"
+    ],
+    "space": [
+     "SG4⏎STS+7++E03(Transaktion",
+     "Wechsel)⏎vorhanden"
+    ]
+   },
+   "212": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden",
+     "selben⏎SG12"
+    ]
+   },
+   "215": {
+    "join": [],
+    "space": [
+     "(Zähleinrichtungsdaten)⏎SG10",
+     "(Zählertyp:⏎mME)",
+     "CCI+++E13⏎CAV+MME",
+     "SEQ+Z03⏎(Zähleinrichtungsdaten)",
+     "selben⏎SG8"
+    ]
+   },
+   "240": {
+    "join": [],
+    "space": [
+     "(Status⏎der",
+     "Geförderte⏎Direktvermarktung",
+     "Marktlokation)⏎CCI+Z22++Z91",
+     "Marktlokation:⏎Veräußerungsform",
+     "SG8⏎SEQ+Z01",
+     "Veräußerungsform⏎Geförderte",
+     "bzw.⏎Marktprämie)",
+     "der⏎Marktlokation)",
+     "erzeugenden⏎Marktlokation:"
+    ]
+   },
+   "249": {
+    "join": [],
+    "space": [
+     "STS+E01⏎den",
+     "Wert⏎enthalten",
+     "alle⏎DE1131",
+     "eines⏎SG4"
+    ]
+   },
+   "256": {
+    "join": [
+     "(OBIS-⏎Daten"
+    ],
+    "space": [
+     "/⏎1-b?:2.8.e",
+     "/⏎Smartmeter-Gateway)",
+     "Smartmeter-Gateway)⏎das",
+     "derselben⏎SG8",
+     "der⏎Zähleinrichtung"
+    ]
+   },
+   "269": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "Codeliste⏎der",
+     "Energiemarkt⏎Kap.3",
+     "OBIS-Kennzahlen⏎und",
+     "Tranche⏎erforderlich",
+     "den⏎deutschen",
+     "gem.⏎EDI@Energy",
+     "welche⏎an"
+    ]
+   },
+   "273": {
+    "join": [
+     "(OBIS-⏎Daten",
+     "1-65?:1.⏎8.63"
+    ],
+    "space": [
+     "/⏎1-b?:2.8.e",
+     "/⏎1-b?:4.8.e",
+     "/⏎1-b?:6.8.e",
+     "/⏎1-b?:8.8.e",
+     "/⏎Smartmeter-Gateway)",
+     "1-65?:1.8.e⏎/",
+     "Smartmeter-Gateway)⏎das",
+     "derselben⏎SG8",
+     "der⏎Zähleinrichtung"
+    ]
+   },
+   "280": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "300": {
+    "join": [],
+    "space": [
+     "SG8⏎SEQ+Z15",
+     "der⏎Tranche)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "314": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "Codeliste⏎der",
+     "Energiemarkt⏎Kap.",
+     "Kap.⏎3.4",
+     "Marktlokation⏎erforderlich",
+     "OBIS-Kennzahlen⏎und",
+     "dabei⏎muss",
+     "den⏎deutschen",
+     "der⏎Mindestumfang",
+     "gem.⏎EDI@Energy",
+     "welche⏎an"
+    ]
+   },
+   "323": {
+    "join": [
+     "OBIS-⏎Kennzahlen"
+    ],
+    "space": [
+     "Codeliste⏎der",
+     "Energiemarkt⏎Kap.",
+     "Kap.⏎3.4",
+     "OBIS-Kennzahlen⏎und",
+     "anzugeben⏎welche",
+     "den⏎deutschen",
+     "der⏎Mindestumfang",
+     "der⏎Zähleinrichtung",
+     "gem.⏎EDI@Energy",
+     "genutzt⏎werden,"
+    ]
+   },
+   "384": {
+    "join": [],
+    "space": [
+     "SG10⏎CCI+Z37++ZD1",
+     "Tranchengröße)⏎(Prozentual)",
+     "der⏎Tranchengröße)",
+     "zur⏎Bildung"
+    ]
+   },
+   "402": {
+    "join": [
+     "(OBIS-⏎Daten"
+    ],
+    "space": [
+     "\"Zählerstand\"⏎im",
+     "/⏎Smartmeter-Gateway)",
+     "Smartmeter-Gateway)⏎eine",
+     "derselben⏎SG8",
+     "der⏎Werteart",
+     "der⏎Zähleinrichtung"
+    ]
+   },
+   "420": {
+    "join": [],
+    "space": [
+     "(Smartmeter-Gateway)⏎vorhanden",
+     "RFF+Z14⏎(Smartmeter-Gateway)",
+     "SG8⏎das"
+    ]
+   },
+   "441": {
+    "join": [],
+    "space": [
+     "(Zähleinrichtungsdaten)⏎für",
+     "RFF+Z14⏎(Referenz",
+     "RFF⏎DE1154",
+     "SG8+SEQ+Z03⏎(Zähleinrichtungsdaten)",
+     "Smartmeter-Gateway)⏎nicht",
+     "das⏎Smartmeter-Gateway)",
+     "eines⏎Zählers",
+     "genannte⏎Gerätenummer",
+     "im⏎SG8+SEQ+Z03"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Angabe⏎des",
+     "der⏎ORDERS"
+    ]
+   },
+   "570": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Netzbetreiber"
+    ]
+   },
+   "601": {
+    "join": [],
+    "space": [
+     "Messlokationen⏎anzugeben.",
+     "Tranche/n⏎der",
+     "der⏎Messlokationen",
+     "die⏎ID",
+     "und⏎alle",
+     "wenn⏎vorhanden"
+    ]
+   },
+   "611": {
+    "join": [],
+    "space": [
+     "Marktrolle⏎LF",
+     "das⏎Unternehmen",
+     "der⏎Marktrolle",
+     "des⏎Unternehmens",
+     "die⏎Aufgaben",
+     "die⏎MP-ID"
+    ]
+   },
+   "665": {
+    "join": [],
+    "space": [
+     "Kennzahlen⏎vom",
+     "OBIS-Kennzahlen⏎angegeben",
+     "SMGW⏎parametriert",
+     "ein⏎Zähler",
+     "es⏎nur",
+     "keine⏎OBIS-Kennzahlen",
+     "werden⏎an"
+    ]
+   },
+   "902": {
+    "join": [],
+    "space": [
+     "Möglicher⏎Wert:"
+    ]
+   },
+   "914": {
+    "join": [],
+    "space": [
+     "Möglicher⏎Wert:"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "950": {
+    "join": [],
+    "space": [
+     "Format:⏎Marktlokations-ID"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "952": {
+    "join": [],
+    "space": [
+     "DIN⏎43863-5",
+     "Format:⏎Gerätenummer"
+    ]
+   },
+   "955": {
+    "join": [],
+    "space": [
+     "Möglicher⏎Wert:"
+    ]
+   },
+   "2061": {
+    "join": [],
+    "space": [
+     "IDE⏎(Vorgang)",
+     "bzw.⏎Segmentgruppe",
+     "ist⏎genau"
+    ]
+   },
+   "2287": {
+    "join": [],
+    "space": [
+     "(Zähleinrichtungsdaten)⏎mindestens",
+     "SEQ+Z03⏎(Zähleinrichtungsdaten)",
+     "einmal⏎anzugeben"
+    ]
+   },
+   "2307": {
+    "join": [],
+    "space": [
+     "(Tranche)⏎DE3225",
+     "einmal⏎anzugeben",
+     "im⏎SG5"
+    ]
+   },
+   "2309": {
+    "join": [],
+    "space": [
+     "DE3225⏎mindestens",
+     "LOC+Z17⏎(Messlokation)",
+     "einmal⏎anzugeben",
+     "im⏎SG5"
+    ]
+   },
+   "2311": {
+    "join": [],
+    "space": [
+     "(Tranche)⏎DE3225,",
+     "im⏎SG5",
+     "mindestens⏎einmal"
+    ]
+   },
+   "2317": {
+    "join": [
+     "CAV+MIW/⏎MPW/MUW"
+    ],
+    "space": [
+     "CCI+++Z25⏎(Wandler)",
+     "SEQ+Z04⏎(Wandlerdaten)",
+     "Segment⏎mindestens",
+     "das⏎SG10",
+     "in⏎derselben",
+     "vorhanden,⏎ist",
+     "zweimal⏎anzugeben"
+    ]
+   },
+   "2318": {
+    "join": [],
+    "space": [
+     "(Blockstromwandler)⏎vorhanden,",
+     "CAV+MBW⏎(Blockstromwandler)",
+     "CCI+++Z25⏎(Wandler)",
+     "SEQ+Z04⏎(Wandlerdaten)",
+     "das⏎SG10",
+     "das⏎Segment",
+     "einmal⏎anzugeben",
+     "in⏎derselben"
+    ]
+   },
+   "2350": {
+    "join": [],
+    "space": [
+     "(Gerätenummer)⏎genannt",
+     "(Smartmeter-Gateway)⏎SG10",
+     "(Zähleinrichtungsdaten)⏎das",
+     "CAV+Z30⏎(Gerätenummer)",
+     "CCI+++Z75⏎CAV+Z30",
+     "RFF+Z14⏎(Referenz",
+     "SEQ+Z03⏎(Zähleinrichtungsdaten)",
+     "SEQ+Z13⏎(Smartmeter-Gateway)",
+     "SMGW⏎das",
+     "SMGW⏎referenziert",
+     "Smartmeter-Gateway)⏎auf",
+     "das⏎Smartmeter-Gateway)",
+     "mindestens⏎einmal"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "Anwendungsreferenznu⏎mmer",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g",
+   "Netzanschluss-⏎Stammdaten",
+   "ORDER⏎S",
+   "ORDRS⏎P",
+   "Referenzenträger/⏎installierter",
+   "Transaktions-⏎Referenznummer"
+  ],
+  "space": [
+   "(Bundesverband⏎der",
+   "(„Einspeisevergütung⏎nach",
+   "(„Geförderte⏎Direktvermarktung\")",
+   "(„Sonstige⏎Direktvermarktung\")",
+   "1⏎EEG",
+   "2014⏎(„Einspeisevergütung",
+   "2017⏎(Ausfallvergütung)",
+   "21b⏎Abs.",
+   "21⏎Abs.",
+   "3⏎EEG",
+   "Abstimmung⏎(Sonderausstattung)",
+   "Auftragsnummer⏎(Einkauf)",
+   "BDEW⏎(Bundesverband",
+   "Codeliste⏎der",
+   "Direktvermarktung\")⏎bzw.",
+   "EEG⏎2014",
+   "Haushaltszähler⏎(Drehstrom)",
+   "KWKG-Marktlokation⏎ohne",
+   "Kombimesswandlersatz⏎(Strom",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Markt-⏎oder",
+   "Messwandlersatz⏎Spannung",
+   "Nachrichtenaussteller⏎bzw.",
+   "Nr.⏎S_0091",
+   "Nr.⏎S_0092",
+   "Nr.⏎S_0093",
+   "Positions-⏎und",
+   "S_0092⏎Codeliste",
+   "S_0092⏎S_0093",
+   "Stammdaten⏎aufgrund",
+   "Zugeordneter⏎Marktpartner",
+   "analoger⏎Wechselstromzähler",
+   "auf⏎Basis",
+   "auf⏎Stammdatenänderung",
+   "auf⏎eine",
+   "bzw.⏎-absender",
+   "der⏎Energie-",
+   "der⏎Marktlokation",
+   "der⏎Tranchengröße",
+   "der⏎Zähleinrichtung",
+   "der⏎zugrundeliegenden",
+   "des⏎Smartmeter-Gateways",
+   "des⏎Zählers",
+   "des⏎Zählwerkes",
+   "einer⏎Nachricht",
+   "elektronischer⏎Haushaltszähler",
+   "erzeugenden⏎Marktlokation",
+   "europäischen⏎Ländercodes",
+   "mit⏎DV-Pflicht",
+   "moderne⏎Messeinrichtung",
+   "nach⏎MsbG",
+   "nach⏎§",
+   "oder⏎Postfach",
+   "oder⏎Zeitspanne,",
+   "ohne⏎DV-Pflicht",
+   "ohne⏎gesetzliche",
+   "und⏎Nachkommastellen",
+   "und⏎Wasserwirtschaft",
+   "von⏎Referenzenträger/",
+   "zugrundeliegenden⏎BDEW-",
+   "zur⏎Identifizierung"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Produkt-/⏎Leistungsbeschreibung"
+  ],
+  "space": [
+   "/⏎Smartmeter-Gateway",
+   "Gültigkeit,⏎Beginndatum",
+   "Marktpartner⏎MP-ID",
+   "Nummer⏎des",
+   "Referenz⏎Nachrichtennummer",
+   "Vorgangsnummer⏎(aus",
+   "das⏎Smartmeter-Gateway",
+   "der⏎Marktlokation",
+   "der⏎Tranche",
+   "der⏎Tranchengröße",
+   "der⏎Zähleinrichtung",
+   "der⏎erzeugenden",
+   "des⏎Zählwerks",
+   "die⏎Gerätenummer",
+   "einer⏎Anpassung/Änderung",
+   "einer⏎Marktlokation",
+   "einer⏎Messlokation",
+   "einer⏎Tranche",
+   "eine⏎vorangegangene",
+   "erzeugenden⏎Marktlokation",
+   "und⏎Nachkommastellen"
+  ]
+ }
+}

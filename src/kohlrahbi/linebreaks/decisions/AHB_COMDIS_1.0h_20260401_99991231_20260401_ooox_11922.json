@@ -1,0 +1,368 @@
+{
+ "document": "AHB_COMDIS_1.0h_20260401_99991231_20260401_ooox_11922.docx",
+ "sha256": "f012d58ff61ae29ec9df03c9f14360ba4b13bd07112de9ba29b3b523159e77f8",
+ "conditions": {
+  "COMDIS": {
+   "1": {
+    "join": [],
+    "space": [
+     "AJT+Z61+S_0109⏎oder",
+     "AJT+Z62+S_0109⏎vorhanden"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "AJT+Z58+S_0109⏎oder",
+     "AJT+Z59+S_0109⏎oder",
+     "AJT+Z60+S_0109⏎vorhanden"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "4": {
+    "join": [
+     "AJT+Z58/Z59/⏎Z60/Z61/Z62+S_0109"
+    ],
+    "space": [
+     "Z60/Z61/Z62+S_0109⏎vorhanden"
+    ]
+   },
+   "5": {
+    "join": [
+     "A03/A04/A06/A07/A09/A12/⏎A15+E_0504",
+     "AJT+A01/A02/⏎A03/A04/A06/A07/A09/A12/"
+    ],
+    "space": []
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A07+E_0504"
+    ]
+   },
+   "7": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A02+E_0504"
+    ]
+   },
+   "8": {
+    "join": [
+     "AJT+A01/A04/⏎A06/A09/A12+E_0504"
+    ],
+    "space": [
+     "A06/A09/A12+E_0504⏎vorhanden"
+    ]
+   },
+   "9": {
+    "join": [
+     "AJT+A05/A10/⏎A11/A14+E_0504"
+    ],
+    "space": []
+   },
+   "10": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A03+E_0504"
+    ]
+   },
+   "11": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A15+E_0504"
+    ]
+   },
+   "12": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A99+S_0109"
+    ]
+   },
+   "13": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A07+E_1008"
+    ]
+   },
+   "14": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A02+E_1008"
+    ]
+   },
+   "15": {
+    "join": [
+     "AJT+A01/⏎A04/A06/A09+E_1008"
+    ],
+    "space": [
+     "A04/A06/A09+E_1008⏎vorhanden"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A03+E_1008"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A15+E_1008"
+    ]
+   },
+   "18": {
+    "join": [
+     "AJT+A05/⏎A10/A11+E_1008"
+    ],
+    "space": []
+   },
+   "19": {
+    "join": [
+     "AJT+A99+E_0265/E_0271/⏎E_0274/E_0516/E_0520/",
+     "E_0274/E_0516/E_0520/⏎E_0567"
+    ],
+    "space": [
+     "SG3⏎AJT+A99+E_0265/E_0271/"
+    ]
+   },
+   "20": {
+    "join": [
+     "A02/A03/A04/A06/A07/A09/⏎A15+E_1008",
+     "AJT+A01/⏎A02/A03/A04/A06/A07/A09/"
+    ],
+    "space": []
+   },
+   "21": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "/⏎FX",
+     "in⏎demselben"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtensender)",
+     "Rolle⏎MSB"
+    ]
+   },
+   "24": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "mit⏎Rolle"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "mit⏎Rolle"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "mit⏎Rolle"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtensender)",
+     "Rolle⏎NB"
+    ]
+   },
+   "28": {
+    "join": [],
+    "space": [
+     "aus⏎der",
+     "der⏎Datenaustauschreferenz"
+    ]
+   },
+   "29": {
+    "join": [],
+    "space": [
+     "aus⏎der",
+     "der⏎Datenaustauschreferenz"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "der⏎APERAK",
+     "der⏎Nachrichtennummer"
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+Z61+G_0089",
+     "SG3⏎AJT+Z62+G_0089"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+Z58+G_0089",
+     "SG3⏎AJT+Z59+G_0089",
+     "SG3⏎AJT+Z60+G_0089"
+    ]
+   },
+   "33": {
+    "join": [
+     "AJT+Z58/Z59/⏎Z60/Z61/Z62+G_0089"
+    ],
+    "space": [
+     "Z60/Z61/Z62+G_0089⏎vorhanden"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "SG3⏎AJT+A99+G_0089"
+    ]
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte"
+    ]
+   },
+   "493": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "DE1004⏎aus",
+     "REMADV⏎abgelehnten"
+    ]
+   },
+   "506": {
+    "join": [
+     "MSCONS-⏎Nachricht"
+    ],
+    "space": [
+     "DE1004⏎aus",
+     "IFTSTA⏎abgelehnten"
+    ]
+   },
+   "508": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "eine⏎Information"
+    ]
+   },
+   "509": {
+    "join": [
+     "06.06.⏎2025,"
+    ],
+    "space": [
+     "Eingang⏎der",
+     "bestätigt⏎wurde",
+     "zugrundeliegenden⏎Nachricht"
+    ]
+   },
+   "510": {
+    "join": [
+     "06.06.⏎2025,"
+    ],
+    "space": [
+     "Eingang⏎der",
+     "bestätigt⏎wurde",
+     "zugrundeliegenden⏎Nachricht"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "Zeichen⏎@"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "dem⏎Zeichen",
+     "noch⏎Ziffern",
+     "und⏎danach"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "COMDI⏎S",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(CONTRL)⏎oder",
+   "(für⏎allgemeine",
+   "/⏎Arbeitspreis",
+   "/⏎Leistungspreis",
+   "Anerkennungsmeldung⏎(APERAK)",
+   "Ansprechpartners,⏎Code",
+   "BDEW⏎(Bundesverband",
+   "E_1008⏎Codeliste",
+   "E_1008⏎S_0108",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Nr.⏎G_0089",
+   "Nr.⏎S_0108",
+   "Nr.⏎S_0109",
+   "S_0108⏎Codeliste",
+   "S_0108⏎S_0109",
+   "Zusätzliche⏎Informationen",
+   "der⏎Anerkennungsmeldung",
+   "der⏎Empfangsbestätigung",
+   "der⏎Energie-",
+   "der⏎referenzierten",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "eine⏎INVOIC",
+   "oder⏎Zeitspanne,",
+   "und⏎Wasserwirtschaft",
+   "zugrundeliegenden⏎BDEW-"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Dokument-/Nachricht-⏎Einzelheiten"
+  ],
+  "space": [
+   "einer⏎Nachrichtenreferenz",
+   "mit⏎Angabe"
+  ]
+ }
+}

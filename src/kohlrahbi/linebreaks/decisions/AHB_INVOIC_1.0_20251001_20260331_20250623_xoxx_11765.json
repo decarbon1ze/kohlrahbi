@@ -1,0 +1,1119 @@
+{
+ "document": "AHB_INVOIC_1.0_20251001_20260331_20250623_xoxx_11765.docx",
+ "sha256": "f59004527291b477940f4693570d20cb170cf00a6a93d9914ee10fe5870d7d5b",
+ "conditions": {
+  "INVOIC": {
+   "1": {
+    "join": [],
+    "space": [
+     "stornierender⏎Rechnung"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "Gerätes⏎handelt",
+     "Nutzungsüberlassung⏎(Pacht)",
+     "eine⏎Nutzungsüberlassung",
+     "um⏎eine"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "eines⏎Gerätes",
+     "um⏎einen"
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "Leistungsempfängers⏎vorliegt",
+     "Steuerschuldnerschaft⏎des",
+     "Wenn⏎Steuerschuldnerschaft",
+     "des⏎Leistungsempfängers"
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "<>⏎„DE“",
+     "NAD+MR⏎DE3207"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎DE3207"
+    ]
+   },
+   "7": {
+    "join": [
+     "Großkundenpostleitza⏎hl"
+    ],
+    "space": [
+     "Großkundenpostleitzahl⏎verwendet",
+     "keine⏎Großkundenpostleitza",
+     "keine⏎Großkundenpostleitzahl"
+    ]
+   },
+   "8": {
+    "join": [],
+    "space": [
+     "zeitabhängigen⏎Preisen"
+    ]
+   },
+   "9": {
+    "join": [],
+    "space": [
+     "SG26⏎DTM+203",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "10": {
+    "join": [],
+    "space": [
+     "SG26⏎DTM+155/156",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "11": {
+    "join": [],
+    "space": [
+     "Abschlag⏎anfällt"
+    ]
+   },
+   "12": {
+    "join": [],
+    "space": [
+     "SG26⏎QTY+136"
+    ]
+   },
+   "13": {
+    "join": [],
+    "space": [
+     "Betrag⏎vorliegt",
+     "Wenn⏎vorausbezahlter",
+     "vorausbezahlter⏎Betrag"
+    ]
+   },
+   "14": {
+    "join": [],
+    "space": [
+     "\"9990001000748\"⏎(Mehrmenge)",
+     "=⏎\"9990001000748\"",
+     "selben⏎SG26"
+    ]
+   },
+   "15": {
+    "join": [],
+    "space": [
+     "eine⏎Bilanzierung"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "eine⏎Netznutzung"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "DTM+Z11⏎vorhanden"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden"
+    ]
+   },
+   "20": {
+    "join": [],
+    "space": [
+     "MOA+9)⏎≥",
+     "fälliger⏎Betrag"
+    ]
+   },
+   "21": {
+    "join": [],
+    "space": [
+     "MOA+9)⏎<",
+     "fälliger⏎Betrag"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "DE3124⏎nicht",
+     "nicht⏎vorhanden",
+     "selben⏎NAD"
+    ]
+   },
+   "24": {
+    "join": [],
+    "space": [
+     "DE2380⏎liegen",
+     "WT⏎nach",
+     "aus⏎DTM+137",
+     "muss⏎mindestens"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "DTM+137⏎DE2380",
+     "darf⏎maximal",
+     "nach⏎Wert"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "ALC+A+:Z04⏎vorhanden",
+     "SG39⏎ALC+A+:Z04"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "SG39⏎ALC+C"
+    ]
+   },
+   "28": {
+    "join": [],
+    "space": [
+     "Zuschlag⏎anfällt"
+    ]
+   },
+   "29": {
+    "join": [],
+    "space": [
+     "(Abrechnungszeitraum⏎Beginn)",
+     "DTM+155⏎(Abrechnungszeitraum",
+     "größer⏎31.12.2015"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎nicht"
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "in⏎der"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "(Gemeinderabatt)⏎vorhanden",
+     "ALC+A+:Z01⏎(Gemeinderabatt)",
+     "SG39⏎ALC+A+:Z01"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "Ursprungsrechnung⏎vorhanden"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "(Abrechnungszeitraum⏎Ende)",
+     "DTM+156⏎(Abrechnungszeitraum"
+    ]
+   },
+   "37": {
+    "join": [],
+    "space": [
+     "Wenn⏎Lieferschein",
+     "zuvor⏎ausgetauscht"
+    ]
+   },
+   "40": {
+    "join": [],
+    "space": [
+     "Artikelnummern⏎erlaubt,",
+     "Artikelnummern⏎und",
+     "Prüfidentifikator⏎versehen",
+     "aus⏎der",
+     "dem⏎entsprechenden",
+     "der⏎Artikelnummern",
+     "der⏎Codeliste",
+     "die⏎Artikelnummern",
+     "entsprechenden⏎Prüfidentifikator",
+     "in⏎der",
+     "oder⏎Artikel-ID",
+     "und⏎Artikel-ID",
+     "und⏎Artikel-ID."
+    ]
+   },
+   "41": {
+    "join": [],
+    "space": [
+     "IMD++SOR⏎vorhanden"
+    ]
+   },
+   "42": {
+    "join": [
+     "0:⏎00"
+    ],
+    "space": [
+     "(Abrechnungszeitraum⏎Beginn)",
+     "DTM+155⏎(Abrechnungszeitraum",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "44": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden"
+    ]
+   },
+   "45": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "49": {
+    "join": [],
+    "space": [
+     "und⏎IMD+Z44"
+    ]
+   },
+   "50": {
+    "join": [],
+    "space": [
+     "IMD++SOR⏎nicht"
+    ]
+   },
+   "51": {
+    "join": [],
+    "space": [
+     "(Positionsbezogener⏎Abrechnungszeitraum",
+     "0:00⏎gesetzlicher",
+     "Abrechnungszeitraum⏎Ende)",
+     "DTM+156⏎(Positionsbezogener",
+     "SG26⏎DTM+156",
+     "deutscher⏎Zeit"
+    ]
+   },
+   "54": {
+    "join": [],
+    "space": [
+     "IMD++ABR/JVR/ZVR⏎vorhanden",
+     "Wenn⏎IMD++ABR/JVR/ZVR"
+    ]
+   },
+   "56": {
+    "join": [
+     "0:⏎00"
+    ],
+    "space": [
+     "0:00⏎gesetzlicher",
+     "DTM+137⏎(Nachrichtendatum",
+     "deutscher⏎Zeit",
+     "≥⏎1.1.2023"
+    ]
+   },
+   "57": {
+    "join": [
+     "1.⏎1.2023"
+    ],
+    "space": [
+     "(Abrechnungszeitraum⏎Ende)",
+     "0:00⏎gesetzlicher",
+     "DTM+156⏎(Abrechnungszeitraum",
+     "deutscher⏎Zeit",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "58": {
+    "join": [],
+    "space": [
+     "MOA+113⏎vorhanden",
+     "SG52⏎MOA+113",
+     "dieser⏎SG52"
+    ]
+   },
+   "59": {
+    "join": [
+     "0:⏎00"
+    ],
+    "space": [
+     "(Positionsbezogener⏎Abrechnungszeitraum",
+     "Abrechnungszeitraum⏎Beginn)",
+     "DTM+155⏎(Positionsbezogener",
+     "SG26⏎DTM+155",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "60": {
+    "join": [],
+    "space": [
+     "303⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "61": {
+    "join": [],
+    "space": [
+     "102⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "64": {
+    "join": [
+     "1.⏎1.2024"
+    ],
+    "space": [
+     "(Abrechnungszeitraum⏎Ende)",
+     "0:00⏎gesetzlicher",
+     "DTM+156⏎(Abrechnungszeitraum",
+     "deutscher⏎Zeit",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "65": {
+    "join": [
+     "0:⏎00"
+    ],
+    "space": [
+     "(Positionsbezogener⏎Abrechnungszeitraum",
+     "Abrechnungszeitraum⏎Beginn)",
+     "DTM+155⏎(Positionsbezogener",
+     "SG26⏎DTM+155",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "66": {
+    "join": [],
+    "space": [
+     "IMD++KON⏎vorhanden"
+    ]
+   },
+   "67": {
+    "join": [],
+    "space": [
+     "Artikelnummern⏎erlaubt,",
+     "Kapitel⏎2",
+     "Prüfidentifikator⏎haben.",
+     "der⏎Artikelnummern",
+     "der⏎Artikelnummer“",
+     "der⏎Codeliste",
+     "die⏎Artikelnummern",
+     "entsprechenden⏎Prüfidentifikator",
+     "für⏎den",
+     "und⏎Artikel-ID"
+    ]
+   },
+   "68": {
+    "join": [],
+    "space": [
+     "Codeverwendung“⏎haben.",
+     "Gruppenartikel-ID⏎und",
+     "der⏎Artikelnummern",
+     "der⏎Codeliste",
+     "die⏎Artikel-ID",
+     "die⏎im",
+     "in⏎der",
+     "und⏎Artikel-ID",
+     "„Codeliste⏎der",
+     "„INVOIC⏎Codeverwendung“"
+    ]
+   },
+   "69": {
+    "join": [],
+    "space": [
+     "Codeverwendung“⏎haben.",
+     "Gruppenartikel-ID⏎und",
+     "der⏎Artikelnummern",
+     "der⏎Codeliste",
+     "die⏎Artikel-ID",
+     "die⏎im",
+     "in⏎der",
+     "und⏎Artikel-ID",
+     "„Codeliste⏎der",
+     "„INVOIC⏎Codeverwendung“"
+    ]
+   },
+   "70": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden"
+    ]
+   },
+   "71": {
+    "join": [],
+    "space": [
+     "DTM+155⏎(Abrechnungszeitraum",
+     "gesetzlicher⏎deutscher",
+     "≥⏎1.1.2024"
+    ]
+   },
+   "72": {
+    "join": [],
+    "space": [
+     "Rolle⏎LF",
+     "in⏎NAD+MR",
+     "in⏎der"
+    ]
+   },
+   "73": {
+    "join": [],
+    "space": [
+     "IMD++MSB⏎vorhanden"
+    ]
+   },
+   "74": {
+    "join": [],
+    "space": [
+     "DE3155⏎in",
+     "EM⏎vorhanden",
+     "der⏎Code",
+     "in⏎demselben",
+     "vorhanden⏎ist"
+    ]
+   },
+   "75": {
+    "join": [],
+    "space": [
+     "AL⏎vorhanden",
+     "DE3155⏎in",
+     "FX⏎/",
+     "der⏎Code",
+     "in⏎demselben"
+    ]
+   },
+   "76": {
+    "join": [],
+    "space": [
+     "Rolle⏎NB",
+     "in⏎NAD+MR",
+     "in⏎der"
+    ]
+   },
+   "77": {
+    "join": [],
+    "space": [
+     "(Positionsbezogener⏎Abrechnungszeitraum",
+     "0:00⏎gesetzlicher",
+     "Abrechnungszeitraum⏎Ende)",
+     "DTM+156⏎(Positionsbezogener",
+     "SG26⏎DTM+156",
+     "deutscher⏎Zeit"
+    ]
+   },
+   "78": {
+    "join": [],
+    "space": [
+     "GEI+Z08⏎nicht"
+    ]
+   },
+   "79": {
+    "join": [],
+    "space": [
+     "GEI+Z09⏎nicht"
+    ]
+   },
+   "80": {
+    "join": [],
+    "space": [
+     "GEI+Z01⏎nicht"
+    ]
+   },
+   "81": {
+    "join": [],
+    "space": [
+     "GEI+Z04⏎nicht"
+    ]
+   },
+   "82": {
+    "join": [],
+    "space": [
+     "GEI+Z05⏎nicht"
+    ]
+   },
+   "83": {
+    "join": [],
+    "space": [
+     "GEI+Z10⏎nicht"
+    ]
+   },
+   "84": {
+    "join": [],
+    "space": [
+     "/⏎Z03",
+     "dieser⏎SG39"
+    ]
+   },
+   "85": {
+    "join": [],
+    "space": [
+     "=⏎DAY",
+     "diesem⏎Segment"
+    ]
+   },
+   "86": {
+    "join": [],
+    "space": [
+     "=⏎MON/ANN",
+     "diesem⏎Segment"
+    ]
+   },
+   "87": {
+    "join": [],
+    "space": [
+     "IMD++TEC⏎vorhanden"
+    ]
+   },
+   "88": {
+    "join": [
+     "0:⏎00"
+    ],
+    "space": [
+     "(Abrechnungszeitraum⏎Beginn)",
+     "DTM+155⏎(Abrechnungszeitraum",
+     "gesetzlicher⏎deutscher"
+    ]
+   },
+   "492": {
+    "join": [
+     "(Nachrichtenempfäng⏎er)"
+    ],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfäng",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte",
+     "in⏎NAD+MR"
+    ]
+   },
+   "493": {
+    "join": [
+     "(Nachrichtenempfäng⏎er)"
+    ],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfäng",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte",
+     "in⏎NAD+MR"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "Dokumentennummer⏎der",
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "502": {
+    "join": [
+     "Bilanzierungs-⏎MSCONS"
+    ],
+    "space": [
+     "Dokumentennummer⏎der",
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Ein⏎positiver",
+     "des⏎Rechnungsstellers.",
+     "ist⏎eine"
+    ]
+   },
+   "504": {
+    "join": [
+     "Rechnungsempfängers⏎."
+    ],
+    "space": [
+     "Ein⏎positiver",
+     "des⏎Rechnungsempfängers",
+     "ist⏎eine"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "Dokumentennummer⏎der",
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "508": {
+    "join": [],
+    "space": [
+     "Dokumentennummer⏎der",
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "509": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "Betrag⏎aus",
+     "MOA+203⏎anzugeben.",
+     "erhöhte⏎Betrag",
+     "gültigen⏎Steuerbetrag",
+     "ist⏎entweder",
+     "oder⏎der"
+    ]
+   },
+   "513": {
+    "join": [],
+    "space": [
+     "PCD+3⏎anzugeben.",
+     "der⏎Multiplikation",
+     "ist⏎das",
+     "von⏎MOA+25"
+    ]
+   },
+   "514": {
+    "join": [
+     "Lieferschein-⏎MSCONS"
+    ],
+    "space": [
+     "Dokumentennummer⏎der",
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "515": {
+    "join": [],
+    "space": [
+     "aus⏎INVOIC-Nachricht,",
+     "storniert⏎werden"
+    ]
+   },
+   "516": {
+    "join": [
+     "Abrechnungszeiträum⏎e,"
+    ],
+    "space": [
+     "1.12.2019⏎abgerechnet",
+     "1.12.2019⏎geänderte",
+     "Ein⏎Lieferschein",
+     "Leistungswerte⏎ergeben,",
+     "Mengen⏎oder",
+     "alle⏎Abrechnungszeiträum",
+     "einer⏎Rechnung",
+     "nach⏎dem",
+     "werden⏎und"
+    ]
+   },
+   "517": {
+    "join": [
+     "PDF-⏎Kapazitätsrechnung"
+    ],
+    "space": [
+     "Hinweis:⏎Dokumentennummer"
+    ]
+   },
+   "518": {
+    "join": [],
+    "space": [
+     "Der⏎Tag",
+     "Hinweis:⏎Im",
+     "Letzter⏎Sperrversuchstag",
+     "Sperrung⏎Bei",
+     "Tag⏎der",
+     "des⏎Auftrags",
+     "die⏎Stornierung",
+     "hat⏎Bei"
+    ]
+   },
+   "519": {
+    "join": [],
+    "space": [
+     "Abschlagsrechnungen⏎sind",
+     "Hinweis:⏎Stornierte",
+     "Stornierte⏎Abschlagsrechnungen"
+    ]
+   },
+   "520": {
+    "join": [],
+    "space": [
+     "Preisblatt⏎erlaubt",
+     "die⏎Artikel-IDs"
+    ]
+   },
+   "521": {
+    "join": [],
+    "space": [
+     "aus⏎der",
+     "die⏎Verzugskosten"
+    ]
+   },
+   "522": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der"
+    ]
+   },
+   "523": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der",
+     "Steuerbaren⏎Ressource"
+    ]
+   },
+   "524": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "Information⏎im",
+     "darf⏎nur",
+     "eine⏎Information",
+     "übermittelt⏎werden"
+    ]
+   },
+   "525": {
+    "join": [
+     "Netzentgeltreduzierun⏎g"
+    ],
+    "space": [
+     "Hinweis:⏎Verwendung,",
+     "Pauschale⏎Netzentgeltreduzierun",
+     "geringer⏎als",
+     "sofern⏎Netzentgelte"
+    ]
+   },
+   "526": {
+    "join": [],
+    "space": [
+     "Abschlagsrechnung⏎steht,",
+     "Der⏎hier",
+     "MOA+77⏎im",
+     "Rechnungsnummer⏎hat,",
+     "SG50⏎in",
+     "angegebene⏎Geldbetrag",
+     "der⏎Abschlagsrechnung",
+     "die⏎Rechnungsnummer",
+     "in⏎DE1154",
+     "mit⏎dem",
+     "sein,⏎der"
+    ]
+   },
+   "902": {
+    "join": [],
+    "space": [
+     "Format:⏎Möglicher"
+    ]
+   },
+   "906": {
+    "join": [],
+    "space": [
+     "3⏎Nachkommastellen"
+    ]
+   },
+   "908": {
+    "join": [],
+    "space": [
+     "Format:⏎Mögliche",
+     "bis⏎n"
+    ]
+   },
+   "910": {
+    "join": [],
+    "space": [
+     "0⏎oder",
+     "Format:⏎Möglicher"
+    ]
+   },
+   "911": {
+    "join": [],
+    "space": [
+     "1⏎beginnend",
+     "1⏎bis",
+     "Format:⏎Mögliche",
+     "beginnend⏎und",
+     "bis⏎n,",
+     "fortlaufend⏎aufsteigend",
+     "oder⏎Segmentgruppe",
+     "und⏎fortlaufend"
+    ]
+   },
+   "912": {
+    "join": [],
+    "space": [
+     "6⏎Nachkommastellen"
+    ]
+   },
+   "914": {
+    "join": [],
+    "space": [
+     "Format:⏎Möglicher"
+    ]
+   },
+   "927": {
+    "join": [],
+    "space": [
+     "Format:⏎Möglicher"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "931": {
+    "join": [],
+    "space": [
+     "=⏎+00"
+    ]
+   },
+   "937": {
+    "join": [],
+    "space": [
+     "keine⏎Nachkommastelle"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "die⏎Zeichen"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "+⏎beginnen",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "danach⏎dürfen",
+     "mit⏎dem",
+     "noch⏎Ziffern"
+    ]
+   },
+   "946": {
+    "join": [],
+    "space": [
+     "11⏎Nachkommastellen"
+    ]
+   },
+   "950": {
+    "join": [],
+    "space": [
+     "Format:⏎Marktlokations-ID"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "960": {
+    "join": [],
+    "space": [
+     "Format:⏎Netzlokations-ID"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "(Universalbestellpro⏎zess)",
+   "Abrechnungszeitrau⏎m",
+   "Ausführungsdatum/-⏎zeit",
+   "BDEW-⏎Nachrichtenbeschrei",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Bearbeitungs-/⏎Verarbeitungsdatum",
+   "Bearbeitungs-/⏎Verarbeitungsdatum/-zeit",
+   "Besteuerungsgrundl⏎age",
+   "CCYYMMDDHHMMZ⏎ZZ",
+   "Dokumenten-/⏎Nachrichtenausstell",
+   "Dokumenten-/⏎Nachrichtendatum/-",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Gebühren-/⏎Abgabebetrag",
+   "Konzessionsabgaben⏎verordnung",
+   "Leistungsempfänger⏎s",
+   "MMM-⏎Rechnung",
+   "MMM-⏎selbst",
+   "Mehr-/⏎Mindermengenabre",
+   "Mehr-/⏎Mindermengenabrechnung",
+   "Meldeinformatione⏎n",
+   "Mindermengenabre⏎chnung",
+   "Nachrichten-⏎Referenznummer",
+   "Nachrichtenausstell⏎er",
+   "Nachrichtenbeschrei⏎bung",
+   "Nachrichtendatum/-⏎zeit",
+   "Nachrichtenempfän⏎ger",
+   "Netzentgeltreduzier⏎ung",
+   "Offshore-⏎Netzumlage",
+   "Rechnungsdatum/-⏎zeit",
+   "Steuer-/Gebühren-/⏎Abgabebetrag",
+   "Steuer-/⏎Gebühren-/",
+   "Steuerschuldnerscha⏎ft",
+   "StromNEV-⏎Umlage",
+   "Stromnetzentgeltver⏎ordnung",
+   "Umsatzsteuernumm⏎er",
+   "Umspannungszuschl⏎ag",
+   "Ursprungsrechnungsnumm⏎er",
+   "Ursprungsrechnungs⏎nummer",
+   "Verarbeitungsdatum⏎/-zeit"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "(USt.-Anteil⏎des",
+   "(engl.:⏎\"Self-billed",
+   "(fakturierte)⏎Menge",
+   "(inkl.⏎USt.)",
+   "(weitergeleitete⏎Mengen)",
+   "/⏎Steuerschuldnerscha",
+   "/⏎Steuerschuldnerschaft",
+   "13.⏎Rechnung",
+   "14a⏎EnWG",
+   "2⏎Stromnetzentgeltver",
+   "3⏎Stromnetzentgeltver",
+   "Abrechnungszeitraum⏎Beginn",
+   "Anpassung⏎Pauschale",
+   "BDEW⏎(Bundesverband",
+   "Beginndatum⏎Bilanzierung",
+   "Berechnete⏎(fakturierte)",
+   "Betrag⏎(inkl.",
+   "Bilanzierung⏎zugeordnete",
+   "Charge⏎gemäß",
+   "Einheitssatz⏎(Standard)",
+   "Gemeinderabatt⏎nach",
+   "Hausnummer⏎oder",
+   "Individuelle⏎Vereinbarung",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Konfigurationen⏎(Universalbestellpro",
+   "Konfigurationen⏎(Universalbestellprozess)",
+   "Konzessionsabgabe⏎(Testat)",
+   "Konzessionsabgabe⏎(Wechsel",
+   "Konzessionsabgabe⏎(weitergeleitete",
+   "MMM-selbst⏎ausgestellte",
+   "Netznutzung⏎zugeordnete",
+   "Pauschale⏎Netzentgeltreduzier",
+   "Positionsbetrag⏎(ohne",
+   "Rechnungsperiode,⏎Beginndatum",
+   "Rechnungsperiode,⏎Endedatum",
+   "Rechnung⏎(Gutschrift",
+   "Steuern⏎(USt.-Anteil",
+   "Versionsnummer⏎der",
+   "Vorausbezahlter⏎Betrag",
+   "Vorausbezahlte⏎Steuern",
+   "Wasserwirtschaft⏎e.V.)",
+   "Wmin⏎von",
+   "Zugehörige⏎Rechnungen",
+   "ampere⏎reactive",
+   "auf⏎Lastgangmessung)",
+   "ausgestellte⏎Rechnung",
+   "bzw.⏎-absender",
+   "der⏎Energie-",
+   "der⏎Firmenbezeichnung",
+   "der⏎NNE",
+   "der⏎Rechnung",
+   "der⏎Sonderrechnung",
+   "der⏎zugrundeliegenden",
+   "des⏎Leistungsempfänger",
+   "des⏎Leistungsempfängers",
+   "des⏎Netzbetreibers",
+   "des⏎vorausbezahlten",
+   "des⏎zugehörigen",
+   "einer⏎Nachricht",
+   "energieintensive⏎Netznutzung",
+   "für⏎Messstellenbetrieb",
+   "für⏎atypische",
+   "für⏎singuläre",
+   "gemäß⏎§13b",
+   "genutzte⏎Betriebsmittel",
+   "im⏎Gutschriftsverfahren)",
+   "in⏎dem",
+   "in⏎einer",
+   "nach⏎EnFG",
+   "nach⏎Konzessionsabgaben",
+   "nach⏎§",
+   "oder⏎Postfach",
+   "oder⏎Zeitspanne,",
+   "oder⏎abschlagsbetrag",
+   "reactive⏎hour",
+   "selbst⏎ausgestellte",
+   "singuläre⏎Netznutzung",
+   "und⏎Summenteil",
+   "und⏎Wasserwirtschaft",
+   "und⏎Wiederinbetriebnahme",
+   "und⏎energieintensive",
+   "von⏎Konfigurationen",
+   "von⏎Personennamen",
+   "von⏎Positions-",
+   "von⏎Technik",
+   "vorausbezahlten⏎Betrages)",
+   "vorläufiger⏎Abrechnungszeitrau",
+   "vorläufiger⏎Abrechnungszeitraum",
+   "zugehörigen⏎Dokuments",
+   "zugeordnete⏎Periode",
+   "zugrundeliegenden⏎BDEW-",
+   "zur⏎Identifizierung",
+   "§⏎19,"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Abschnitts-⏎Kontrollsegment",
+   "Bearbeitungs-/⏎Verarbeitungsdatum",
+   "Kommunikationsverbindu⏎ng",
+   "Netzbetreiberkontonumme⏎r",
+   "Netzbetreiberkontonum⏎mer",
+   "Ursprungsrechnungsnumm⏎er",
+   "Ursprungsrechnungsnum⏎mer"
+  ],
+  "space": [
+   "Abrechnungszeitraum⏎Beginn",
+   "Abrechnungszeitraum⏎Ende",
+   "Bemessungsgrundlage⏎des",
+   "Besteuerungsgrundlage⏎(steuersatzbezogen)",
+   "Betrag⏎(steuersatzbezogen)",
+   "Gas/WiM/MMM⏎DE1001",
+   "Positionsbezogener⏎Abrechnungszeitraum",
+   "Rechnung⏎DE1001",
+   "Steuerbetrag⏎(steuersatzbezogen)",
+   "Steuernummer,⏎Umsatzsteuernummer",
+   "Steuern⏎(steuersatzbezogen)",
+   "auf⏎Ursprungsrechnungsnum",
+   "auf⏎Ursprungsrechnungsnumm",
+   "auf⏎Vorgängerrechnung",
+   "der⏎Leistungserbringung",
+   "der⏎Position",
+   "der⏎Rechnung",
+   "der⏎Sonderrechnung",
+   "der⏎Vorgängerrechnung",
+   "des⏎Abschlags",
+   "des⏎Nachrichtenempfängers",
+   "des⏎Nachrichtensenders",
+   "des⏎Zuschlags",
+   "des⏎zugehörigen",
+   "energetische⏎Mengenangaben",
+   "oder⏎abschlagsbetrag",
+   "vorläufiger⏎Abrechnungszeitraum"
+  ]
+ }
+}

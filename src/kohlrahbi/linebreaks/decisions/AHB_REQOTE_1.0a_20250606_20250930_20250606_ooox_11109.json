@@ -1,0 +1,576 @@
+{
+ "document": "AHB_REQOTE_1.0a_20250606_20250930_20250606_ooox_11109.docx",
+ "sha256": "0d7fd96ab78db1c2f75e067240773aec40961c5926bce4b5fea62ee2f8fc483d",
+ "conditions": {
+  "REQOTE": {
+   "1": {
+    "join": [],
+    "space": [
+     "DTM+203⏎(Ausführungsdatum)",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden",
+     "zum⏎(nächstmöglichen"
+    ]
+   },
+   "15": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden",
+     "zum⏎geplanten"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "RFF+Z41⏎(Referenznummer",
+     "Vorgangs⏎der",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "RFF+Z41⏎(Referenznummer",
+     "Vorgangs⏎der",
+     "WiM)⏎vorhanden"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "(Änderung⏎Konfiguration)"
+    ]
+   },
+   "19": {
+    "join": [],
+    "space": [
+     "LIN++Z64⏎(Erforderliches",
+     "Produkt⏎Schaltzeitdefinitionen)"
+    ]
+   },
+   "20": {
+    "join": [],
+    "space": [
+     "LIN++Z65⏎(Erforderliches",
+     "Leistungskurvendefinitionen)⏎vorhanden",
+     "Produkt⏎Leistungskurvendefinitionen)"
+    ]
+   },
+   "21": {
+    "join": [
+     "Ad-hoc-⏎Steuerkanal)"
+    ],
+    "space": [
+     "LIN++Z66⏎(Erforderliches"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "Backend)⏎vorhanden",
+     "LIN++Z67⏎(Erforderliches",
+     "für⏎Werte"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "LIN++Z68⏎(Erforderliches",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Werte⏎nach"
+    ]
+   },
+   "24": {
+    "join": [],
+    "space": [
+     "bestellt⏎werden"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Marktlokation"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Messlokation"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "einer⏎Netzlokation"
+    ]
+   },
+   "28": {
+    "join": [],
+    "space": [
+     "DE3225⏎(Meldepunkt)",
+     "Ressource⏎angegeben",
+     "einer⏎Steuerbaren"
+    ]
+   },
+   "29": {
+    "join": [],
+    "space": [
+     "4.1⏎„Konfigurationsprodukte",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "enthalten⏎sind.",
+     "erlaubt,⏎die",
+     "„Konfigurationsprodukte⏎Schaltzeitdefinition“"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "4.2⏎„Konfigurationsprodukte",
+     "Leistungskurvendefinition“⏎enthalten",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "erlaubt,⏎die",
+     "„Konfigurationsprodukte⏎Leistungskurvendefinition“"
+    ]
+   },
+   "31": {
+    "join": [
+     "Ad-⏎Hoc-Steuerkanal“"
+    ],
+    "space": [
+     "4.3⏎„Konfigurationsprodukte",
+     "der⏎Konfigurationen",
+     "die⏎Konfigurations-Produkte",
+     "erlaubt,⏎die"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "4.5⏎„Messprodukte",
+     "Messprodukte⏎erlaubt,",
+     "NB“⏎enthalten",
+     "der⏎Konfigurationen",
+     "nach⏎Typ"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "4.4⏎„Messprodukte",
+     "Messprodukte⏎erlaubt,",
+     "Werte⏎nach",
+     "der⏎Konfigurationen",
+     "enthalten⏎sind.",
+     "mit⏎Konfigurationserlaubnis"
+    ]
+   },
+   "35": {
+    "join": [],
+    "space": [
+     "SG11⏎NAD+MS"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "SG11⏎NAD+MS"
+    ]
+   },
+   "37": {
+    "join": [],
+    "space": [
+     "4.7⏎„Art",
+     "Messprodukt-Position-Codes⏎erlaubt,",
+     "Messprodukte⏎nach",
+     "der⏎Konfigurationen",
+     "die⏎Messprodukt-Position-Codes"
+    ]
+   },
+   "38": {
+    "join": [
+     "-⏎überschreitung\""
+    ],
+    "space": [
+     "DE7140⏎(Erforderliches",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Werte⏎nach",
+     "Wert⏎\"Bei",
+     "derselben⏎SG27",
+     "der⏎Codeliste",
+     "der⏎Spalte",
+     "ein⏎Produkt",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel",
+     "mit⏎Konfigurationserlaubnis"
+    ]
+   },
+   "39": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "40": {
+    "join": [],
+    "space": [
+     "FX⏎/",
+     "in⏎demselben"
+    ]
+   },
+   "41": {
+    "join": [],
+    "space": [
+     "4.6.1⏎„Werte",
+     "Backend“⏎enthalten",
+     "Messprodukte⏎erlaubt,",
+     "der⏎Konfigurationen"
+    ]
+   },
+   "42": {
+    "join": [],
+    "space": [
+     "4.6.2⏎„Werte",
+     "Messprodukte⏎erlaubt,",
+     "SMGW“⏎enthalten",
+     "der⏎Konfigurationen"
+    ]
+   },
+   "43": {
+    "join": [
+     "-⏎überschreitung\""
+    ],
+    "space": [
+     "\"Bei⏎Schwellwertunter-",
+     "2⏎aus",
+     "DE7140⏎(Erforderliches",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Spalte⏎\"Auslöser\"",
+     "Werte⏎nach",
+     "derselben⏎SG27",
+     "der⏎Codeliste",
+     "ein⏎Produkt",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "davor⏎liegt.",
+     "dem⏎das",
+     "wurde,⏎oder"
+    ]
+   },
+   "500": {
+    "join": [],
+    "space": [
+     "eines⏎technischen",
+     "für⏎die"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "die⏎Rechnungsabwicklung",
+     "eines⏎Ansprechpartners"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "MSB-Wechsels⏎erfolgt",
+     "Vorgangsnummer⏎aus",
+     "der⏎UTILMD",
+     "die⏎Anmeldung"
+    ]
+   },
+   "508": {
+    "join": [],
+    "space": [
+     "BGM+Z73⏎DE1004",
+     "der⏎Konfiguration",
+     "die⏎Antwort"
+    ]
+   },
+   "509": {
+    "join": [],
+    "space": [
+     "Konfiguration⏎übermittelt",
+     "Vorgangsnummer⏎aus",
+     "auf⏎die",
+     "mit⏎BGM+Z73"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "511": {
+    "join": [],
+    "space": [
+     "ID⏎der"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "Empfang⏎der",
+     "dem⏎SMGW."
+    ]
+   },
+   "514": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "eine⏎Information"
+    ]
+   },
+   "515": {
+    "join": [],
+    "space": [
+     "IPv4⏎für",
+     "Werte⏎anzugeben."
+    ]
+   },
+   "516": {
+    "join": [],
+    "space": [
+     "IPv6⏎für",
+     "Werte⏎anzugeben."
+    ]
+   },
+   "906": {
+    "join": [],
+    "space": [
+     "3⏎Nachkommastellen"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Zeichenkette⏎muss"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "noch⏎Ziffern"
+    ]
+   },
+   "951": {
+    "join": [],
+    "space": [
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "962": {
+    "join": [],
+    "space": [
+     "6⏎Vorkommastellen"
+    ]
+   },
+   "967": {
+    "join": [],
+    "space": [
+     "Zertifikatskörper⏎gemäß"
+    ]
+   },
+   "2005": {
+    "join": [],
+    "space": [
+     "SG27⏎genau"
+    ]
+   },
+   "2060": {
+    "join": [],
+    "space": [
+     "Produkt⏎Schaltzeitdefinitionen)",
+     "SG27⏎LIN+Z64",
+     "maximal⏎einmal"
+    ]
+   },
+   "2061": {
+    "join": [],
+    "space": [
+     "Leistungskurvendefinitionen)⏎maximal",
+     "Produkt⏎Leistungskurvendefinitionen)",
+     "SG27⏎LIN++Z65"
+    ]
+   },
+   "2062": {
+    "join": [],
+    "space": [
+     "Produkt⏎Ad-hoc-Steuerkanal)",
+     "SG27⏎LIN++Z66",
+     "maximal⏎einmal"
+    ]
+   },
+   "2063": {
+    "join": [],
+    "space": [
+     "(Erforderliches⏎Messprodukt",
+     "SG27⏎LIN++Z67",
+     "Typ⏎2",
+     "einmal⏎anzugeben"
+    ]
+   },
+   "2064": {
+    "join": [],
+    "space": [
+     "Produkt⏎Konfigurationserlaubnis",
+     "SG27⏎LIN++Z68",
+     "Werte⏎nach",
+     "maximal⏎einmal"
+    ]
+   },
+   "2065": {
+    "join": [
+     "-⏎überschreitung\"",
+     "Messprodukt-⏎Position-Codes"
+    ],
+    "space": [
+     "PIA+5⏎DE7140",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Produkt⏎angegeben",
+     "SMGW)⏎angegebenen",
+     "Werte⏎nach",
+     "Wert⏎\"Bei",
+     "den⏎unterschiedlichen",
+     "der⏎Codeliste",
+     "der⏎Spalte",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel",
+     "innerhalb⏎derselben",
+     "mit⏎Konfigurationserlaubnis",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "2066": {
+    "join": [
+     "-⏎überschreitung\"",
+     "Messprodukt-⏎Position-Codes"
+    ],
+    "space": [
+     "\"Bei⏎Schwellwertunter-",
+     "2⏎aus",
+     "PIA+5⏎DE7140",
+     "Produkt⏎Konfigurationserlaubnis",
+     "Produkt⏎angegeben",
+     "SMGW)⏎angegebenen",
+     "Spalte⏎\"Auslöser\"",
+     "Werte⏎nach",
+     "den⏎unterschiedlichen",
+     "der⏎Codeliste",
+     "gekennzeichnet⏎ist.",
+     "im⏎Kapitel",
+     "innerhalb⏎derselben",
+     "zu⏎wiederholen,"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "-⏎zeitpunkt,",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Leistungskurvendefinitione⏎n",
+   "REQOT⏎E"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "Anfrage⏎Rechnungsabwicklung",
+   "Angebots⏎einer",
+   "Angebot⏎Geräteübernahme",
+   "Anmeldung⏎nach",
+   "Bestellung⏎(Bestellbestätigung)",
+   "Kommunikationsadresse,⏎Identifikation",
+   "MSB⏎über",
+   "Werten⏎an",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "betroffenen⏎Antwort",
+   "bzw.⏎-absender",
+   "der⏎Nachricht",
+   "der⏎zugrundeliegenden",
+   "des⏎Messstellenbetriebs",
+   "des⏎Vorgangs",
+   "die⏎Bereitstellung",
+   "durch⏎den",
+   "einer⏎Nachricht",
+   "für⏎ESA",
+   "für⏎Werte",
+   "oder⏎Zeitspanne,",
+   "selbstständige⏎Änderungsmöglichkeit",
+   "und⏎Wasserwirtschaft",
+   "vom⏎MSB",
+   "zugrundeliegenden⏎BDEW-",
+   "zur⏎Angebotsabgabe",
+   "Änderungsmöglichkeit⏎erforderlich",
+   "Änderungsmöglichkeit⏎nicht"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Ad-⏎hoc-Steuerkanal",
+   "Leistungskurvendefinitione⏎n"
+  ],
+  "space": [
+   "Anmeldung⏎nach",
+   "Information⏎(Feld",
+   "Messprodukt⏎für",
+   "Produkt⏎Konfigurationserlaubnis",
+   "Produkt⏎Leistungskurvendefinitione",
+   "Produkt⏎Schaltzeitdefinitionen",
+   "Vorgangs⏎der",
+   "Zugeordnete⏎Leistungskurvendefinitione",
+   "Zugeordnete⏎Schaltzeitdefinition",
+   "allgemeine⏎Hinweise)",
+   "aus⏎Backend",
+   "aus⏎SMGW",
+   "betroffenen⏎Antwort",
+   "der⏎Konfiguration",
+   "der⏎Nachricht",
+   "des⏎Vorgangs",
+   "für⏎Werte",
+   "geplanten⏎Leistungsbeginn",
+   "zum⏎(nächstmöglichen"
+  ]
+ }
+}

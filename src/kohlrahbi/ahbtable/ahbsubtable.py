@@ -13,9 +13,11 @@ from docx.text.paragraph import Paragraph
 from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict
 
+from kohlrahbi.ahbtable.ahbcondtions import split_into_definitions
 from kohlrahbi.ahbtable.ahbtablerow import AhbTableRow
-from kohlrahbi.docxtablecells.bodycell import INDEX_OF_CODES_AND_QUALIFIER_COLUMN, KNOW_SUFFIXES
+from kohlrahbi.docxtablecells.bodycell import INDEX_OF_CODES_AND_QUALIFIER_COLUMN, INDEXES_OF_NAME_COLUMNS
 from kohlrahbi.enums import RowType
+from kohlrahbi.linebreaks import ROW_BREAK, LineBreaksOfFormat
 from kohlrahbi.nestedlayout import NestedTableLayout, is_nested_layout_table
 from kohlrahbi.row_type_checker import get_row_type
 from kohlrahbi.seed import Seed
@@ -34,12 +36,18 @@ class AhbSubTable(BaseModel):
 
     @staticmethod
     def _parse_docx_table(
-        table_meta_data: Seed, ahb_table_dataframe: pd.DataFrame, docx_table: DocxTable
+        table_meta_data: Seed,
+        ahb_table_dataframe: pd.DataFrame,
+        docx_table: DocxTable,
+        line_breaks: LineBreaksOfFormat | None = None,
     ) -> pd.DataFrame:
-        """Parse the docx table and add the information to the dataframe."""
+        """
+        Parse the docx table and add the information to the dataframe.
+        ``line_breaks`` holds the line break decisions for the condition texts and the names of the table.
+        """
         if is_nested_layout_table(docx_table):
             nested_table_dataframe = NestedTableLayout.from_table(docx_table).parse_table(
-                docx_table, column_headers=table_meta_data.column_headers
+                docx_table, column_headers=table_meta_data.column_headers, line_breaks=line_breaks
             )
             return pd.concat([ahb_table_dataframe, nested_table_dataframe], ignore_index=True)
         for row in docx_table.rows:
@@ -64,6 +72,7 @@ class AhbSubTable(BaseModel):
                     edifact_struktur_cell=edifact_struktur_cell,
                     middle_cell=middle_cell,
                     bedingung_cell=bedingung_cell,
+                    line_breaks=line_breaks,
                 )
 
                 ahb_table_row_dataframe = ahb_table_row.parse(row_type=current_row_type)
@@ -77,8 +86,11 @@ class AhbSubTable(BaseModel):
                 contains_condition_texts = any(paragraph.text != "" for paragraph in bedingung_cell.paragraphs)
                 # conditions are always at the top of a dataelement
                 # add condition texts
+                bedingung_text: str | None = None
                 if contains_condition_texts:
-                    AhbSubTable.combine_condition_text(ahb_table_dataframe, bedingung_cell)
+                    bedingung_text = AhbSubTable.combine_condition_text(
+                        ahb_table_dataframe, bedingung_cell, line_breaks
+                    )
 
                 # add new row regularly
                 ahb_table_row = AhbTableRow(
@@ -86,6 +98,8 @@ class AhbSubTable(BaseModel):
                     edifact_struktur_cell=edifact_struktur_cell,
                     middle_cell=middle_cell,
                     bedingung_cell=bedingung_cell,
+                    line_breaks=line_breaks,
+                    bedingung_text=bedingung_text,
                 )
                 ahb_table_row_dataframe = ahb_table_row.parse(row_type=current_row_type)
 
@@ -98,7 +112,7 @@ class AhbSubTable(BaseModel):
                         table_meta_data=table_meta_data,
                         paragraph=first_paragraph,
                     ):
-                        AhbSubTable.add_broken_line(ahb_table_dataframe, ahb_table_row_dataframe)
+                        AhbSubTable.add_broken_line(ahb_table_dataframe, ahb_table_row_dataframe, line_breaks)
                         # we have a broken line
                         ahb_table_dataframe = pd.concat(
                             [ahb_table_dataframe, ahb_table_row_dataframe.iloc[1:]],
@@ -130,7 +144,9 @@ class AhbSubTable(BaseModel):
         )
 
     @classmethod
-    def from_table_with_header(cls, docx_table: DocxTable) -> "AhbSubTable":
+    def from_table_with_header(
+        cls, docx_table: DocxTable, line_breaks: LineBreaksOfFormat | None = None
+    ) -> "AhbSubTable":
         """
         Create a new AhbSubTable instance from a docx table WITH header
         """
@@ -143,12 +159,15 @@ class AhbSubTable(BaseModel):
             table_meta_data=ahb_table_meta_data,
             ahb_table_dataframe=ahb_table_dataframe,
             docx_table=docx_table,
+            line_breaks=line_breaks,
         )
 
         return cls(table_meta_data=ahb_table_meta_data, table=ahb_table_dataframe)
 
     @classmethod
-    def from_headless_table(cls, tmd: Seed, docx_table: DocxTable) -> "AhbSubTable":
+    def from_headless_table(
+        cls, tmd: Seed, docx_table: DocxTable, line_breaks: LineBreaksOfFormat | None = None
+    ) -> "AhbSubTable":
         """
         Create a new AhbSubTable instance from a docx table WITHOUT header
         """
@@ -159,6 +178,7 @@ class AhbSubTable(BaseModel):
             table_meta_data=tmd,
             ahb_table_dataframe=ahb_table_dataframe,
             docx_table=docx_table,
+            line_breaks=line_breaks,
         )
 
         return cls(table_meta_data=tmd, table=ahb_table_dataframe)
@@ -174,37 +194,66 @@ class AhbSubTable(BaseModel):
             yield _Cell(table_column, row.table)
 
     @staticmethod
-    def add_text_to_last_row(ahb_table_dataframe: pd.DataFrame, row_index: int, column_index: int, text: str) -> None:
-        """Add a text to the last row of the dataframe."""
-        starts_with_known_suffix = any(text.startswith(suffix + " ") for suffix in KNOW_SUFFIXES)
-        if len(text) > 0:
-            existing_text = cast(str, ahb_table_dataframe.iat[row_index, column_index])
-            if len(existing_text) > 0 and not starts_with_known_suffix:
-                text = " " + text
-            ahb_table_dataframe.iat[row_index, column_index] = existing_text + text
+    def add_text_to_last_row(
+        ahb_table_dataframe: pd.DataFrame,
+        row_index: int,
+        column_index: int,
+        text: str,
+        line_breaks: LineBreaksOfFormat | None = None,
+    ) -> None:
+        """
+        Add a text to the last row of the dataframe.
+        The text continues the text of the row in a new line. In a name ``line_breaks`` decides whether this line
+        break becomes a space or nothing. Without a decision it becomes a space.
+        """
+        if len(text) == 0:
+            return
+        existing_text = cast(str, ahb_table_dataframe.iat[row_index, column_index])
+        if len(existing_text) > 0 and column_index in INDEXES_OF_NAME_COLUMNS and text.strip():
+            line_breaks = line_breaks or LineBreaksOfFormat.without_decisions()
+            ahb_table_dataframe.iat[row_index, column_index] = line_breaks.continue_name(existing_text, text)
+            return
+        if len(existing_text) > 0:
+            text = " " + text
+        ahb_table_dataframe.iat[row_index, column_index] = existing_text + text
 
     @staticmethod
-    def add_broken_line(ahb_table_dataframe: pd.DataFrame, broken_line: pd.DataFrame) -> None:
-        """Add a broken line to the dataframe."""
+    def add_broken_line(
+        ahb_table_dataframe: pd.DataFrame, broken_line: pd.DataFrame, line_breaks: LineBreaksOfFormat | None = None
+    ) -> None:
+        """Add a broken line to the dataframe: a row that continues after a page break."""
         for col_index in range(INDEX_OF_CODES_AND_QUALIFIER_COLUMN, len(ahb_table_dataframe.columns)):
             AhbSubTable.add_text_to_last_row(
-                ahb_table_dataframe, ahb_table_dataframe.index.max(), col_index, str(broken_line.iat[0, col_index])
+                ahb_table_dataframe,
+                ahb_table_dataframe.index.max(),
+                col_index,
+                str(broken_line.iat[0, col_index]),
+                line_breaks,
             )
 
     @staticmethod
-    def combine_condition_text(ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell) -> None:
-        """Add the condition text to the dataframe."""
-        conditions_text = " " + " ".join(
-            paragraph.text for paragraph in bedingung_cell.paragraphs if paragraph.text != ""
-        )
+    def combine_condition_text(
+        ahb_table_dataframe: pd.DataFrame, bedingung_cell: _Cell, line_breaks: LineBreaksOfFormat | None = None
+    ) -> str:
+        """
+        Takes the condition text of the last row out of the dataframe and returns it together with the text of the
+        Bedingung cell, which continues it after a page break.
+        The returned text marks the place where the row breaks and keeps the line breaks of the cell, so that the
+        line break decisions apply to it as they do for the conditions.json. The cell starts a new line: a condition
+        key at its start opens a condition.
+        The last condition of the row is the one that the cell continues. With ``line_breaks`` the returned text
+        holds it with its line breaks too, so the row break has the same name as in the conditions.json.
+        """
         last_valid_row = ahb_table_dataframe["Bedingung"].last_valid_index()
-        conditions_text = cast(str, ahb_table_dataframe.at[last_valid_row, "Bedingung"]) + conditions_text
-        # remove existing text
+        text_of_last_row = cast(str, ahb_table_dataframe.at[last_valid_row, "Bedingung"])
         ahb_table_dataframe.at[last_valid_row, "Bedingung"] = ""
-        # remove remaining text to avoid misplacements
-        for paragraph in bedingung_cell.paragraphs:
-            paragraph.text = ""
-        bedingung_cell.paragraphs[-1].text = conditions_text
+        _, definitions = split_into_definitions(text_of_last_row)
+        if line_breaks is not None and definitions:
+            key, running_text = definitions[-1]
+            raw_text = line_breaks.raw_condition_text(key, running_text.strip())
+            text_of_last_row = f"{text_of_last_row.removesuffix(running_text)} {raw_text}"
+        text_of_cell = "\n".join(paragraph.text for paragraph in bedingung_cell.paragraphs if paragraph.text != "")
+        return f"{text_of_last_row}{ROW_BREAK}\n{text_of_cell}"
 
     @staticmethod
     def is_broken_line(

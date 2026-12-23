@@ -1,0 +1,1007 @@
+{
+ "document": "AHB_REMADV_1.0a_20260401_99991231_20260401_ooox_11951.docx",
+ "sha256": "9f2419074cd2581e8fb7bccc0a82c10a4693c32c92e1d587f12325c1c633369a",
+ "conditions": {
+  "REMADV": {
+   "2": {
+    "join": [],
+    "space": [
+     "AJT+28⏎vorhanden"
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "SG5⏎MOA+9",
+     "ist⏎der",
+     "multipliziert⏎anzugeben."
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "SG5⏎MOA+9",
+     "ist⏎der",
+     "unverändert⏎anzugeben."
+    ]
+   },
+   "8": {
+    "join": [
+     "AJT+A01/⏎A02+E_0505"
+    ],
+    "space": []
+   },
+   "9": {
+    "join": [
+     "AJT+A32/⏎A99+E_0503"
+    ],
+    "space": []
+   },
+   "11": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "12": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "14": {
+    "join": [],
+    "space": [
+     "Cluster⏎Ablehnung"
+    ]
+   },
+   "15": {
+    "join": [],
+    "space": [
+     "Cluster⏎Ablehnung"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "Cluster⏎Ablehnung"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "22": {
+    "join": [
+     "A02/A06/A16/⏎A66/A67/A68/A69/A78/A90/",
+     "A66/A67/A68/A69/A78/A90/⏎A95/A96/AC3/AC4"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "26": {
+    "join": [
+     "A51/A62/A82/⏎AA1/AA6/AA7/AB8/AD6"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "28": {
+    "join": [
+     "A23/A26/A35/⏎A36/A38/A46/A47/A48/A50/",
+     "A36/A38/A46/A47/A48/A50/⏎A58/A59/A61/A77/A84/A99"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "35": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "36": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "39": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "40": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "41": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "42": {
+    "join": [
+     "E_0407/E_0568/E_0521/⏎E_0517/E_0266"
+    ],
+    "space": [
+     "DE1082⏎="
+    ]
+   },
+   "43": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465=28"
+    ]
+   },
+   "45": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "47": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "48": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "49": {
+    "join": [
+     "A01/A05/A22/⏎A23/A90/A96"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "50": {
+    "join": [
+     "A01/A05/A18/⏎A19/A20/A90/A96"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "51": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "52": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "53": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "54": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "55": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "56": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "57": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "58": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "59": {
+    "join": [
+     "AJT+A08/⏎A99+E_0459"
+    ],
+    "space": []
+   },
+   "60": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0243"
+    ]
+   },
+   "61": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0261"
+    ]
+   },
+   "62": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_1007"
+    ]
+   },
+   "63": {
+    "join": [
+     "AJT+A01/⏎A02+E_1009"
+    ],
+    "space": []
+   },
+   "64": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "65": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "66": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "67": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "68": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "69": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "70": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "71": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "72": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0518"
+    ]
+   },
+   "73": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0522"
+    ]
+   },
+   "74": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0267"
+    ]
+   },
+   "75": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "76": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "77": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "78": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "79": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "80": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "81": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "82": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "83": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "84": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "85": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "86": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "87": {
+    "join": [
+     "A05/A21/A22/⏎A23/A90/A96/AE7"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "88": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "89": {
+    "join": [],
+    "space": [
+     "EM⏎vorhanden",
+     "in⏎demselben"
+    ]
+   },
+   "90": {
+    "join": [],
+    "space": [
+     "/⏎FX",
+     "in⏎demselben"
+    ]
+   },
+   "91": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "92": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "93": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0804"
+    ]
+   },
+   "94": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0806"
+    ]
+   },
+   "95": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0569"
+    ]
+   },
+   "96": {
+    "join": [
+     "AJT+E_0503/⏎E_1007"
+    ],
+    "space": []
+   },
+   "97": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "98": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "99": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "100": {
+    "join": [],
+    "space": [
+     "AJT+A01⏎vorhanden"
+    ]
+   },
+   "101": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "102": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "103": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "104": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "105": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "106": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "107": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "108": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "109": {
+    "join": [
+     "A01/A21/A22/⏎A23/A90/A96"
+    ],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "110": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "111": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "112": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "113": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "114": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "115": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "116": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "117": {
+    "join": [],
+    "space": [
+     "AJT⏎DE1082"
+    ]
+   },
+   "118": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0272"
+    ]
+   },
+   "119": {
+    "join": [],
+    "space": [
+     "SG7⏎AJT+A99+E_0275"
+    ]
+   },
+   "120": {
+    "join": [],
+    "space": [
+     "AJT⏎DE4465"
+    ]
+   },
+   "121": {
+    "join": [
+     "AJT+A08/⏎A99+E_3038"
+    ],
+    "space": []
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte"
+    ]
+   },
+   "493": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "aus⏎Sparte"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "SG50⏎MOA+9",
+     "Stelle⏎ist",
+     "der⏎zugrundeliegenden",
+     "zu⏎übernehmen."
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "Bei⏎negativem",
+     "den⏎Rechnungsempfänger.",
+     "des⏎Rechnungsstellers.",
+     "eine⏎Forderung",
+     "positivem⏎Betrag",
+     "sich⏎eine"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Abweisung⏎Ansprechpartner",
+     "für⏎Rückfragen",
+     "um⏎bei"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "Ablehnung⏎einer"
+    ]
+   },
+   "511": {
+    "join": [
+     "INVOIC-⏎Nachricht"
+    ],
+    "space": [
+     "DE1004⏎aus"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "DE1004⏎aus",
+     "abgelehnten⏎COMDIS-Nachricht"
+    ]
+   },
+   "515": {
+    "join": [
+     "INVOIC-⏎Nachricht"
+    ],
+    "space": [
+     "DE1004⏎aus"
+    ]
+   },
+   "517": {
+    "join": [],
+    "space": [
+     "Code⏎aus",
+     "Fehler⏎der",
+     "auf⏎Summenebene",
+     "dieser⏎SG5",
+     "genannt⏎sind.",
+     "verwendet⏎wird,",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "518": {
+    "join": [],
+    "space": [
+     "Code⏎aus",
+     "auf⏎Kopfebene",
+     "dieser⏎SG5",
+     "ist⏎diese",
+     "wird,⏎der",
+     "zu⏎nutzen."
+    ]
+   },
+   "519": {
+    "join": [
+     "RFF-⏎Segment"
+    ],
+    "space": [
+     "DOC⏎DE1004",
+     "alle⏎Rechnungsnummern",
+     "fehlen,⏎die",
+     "genannt⏎sind,",
+     "so⏎oft",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "520": {
+    "join": [],
+    "space": [
+     "SG5⏎DOC",
+     "abgerechnet⏎wurden,",
+     "alle⏎Rechnungsnummern",
+     "der⏎Rechnungen",
+     "die⏎mindestens",
+     "eine⏎Abschlagsrechnung",
+     "enthalten,⏎die",
+     "so⏎oft",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "521": {
+    "join": [],
+    "space": [
+     "DE1004⏎genannt",
+     "alle⏎Rechnungsnummern",
+     "der⏎Abschlagsrechnungen",
+     "genannt⏎sind,",
+     "hätten⏎berücksichtigt",
+     "in⏎diesem",
+     "so⏎oft",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "523": {
+    "join": [],
+    "space": [
+     "DE4440⏎angegeben",
+     "Jede⏎Rechnungsnummer",
+     "Reichen⏎die",
+     "aller⏎anzugebenden",
+     "anzugebenden⏎Abschlagrechnungen",
+     "die⏎Rechnungsnummern",
+     "einer⏎Abschlagsrechnung",
+     "in⏎einem",
+     "nicht⏎aus,",
+     "zu⏎wiederholen."
+    ]
+   },
+   "525": {
+    "join": [],
+    "space": [
+     "Positionsebene⏎genannt",
+     "alle⏎Fehler",
+     "ist⏎so"
+    ]
+   },
+   "526": {
+    "join": [],
+    "space": [
+     "aus⏎DE1082",
+     "der⏎INVOIC",
+     "diesem⏎SG5",
+     "sich⏎der"
+    ]
+   },
+   "529": {
+    "join": [
+     "FTX-⏎Segments"
+    ],
+    "space": [
+     "A75⏎vorhanden,",
+     "Abschlagsrechnungsnummern⏎genannt",
+     "SG7⏎in",
+     "der⏎Rechnung",
+     "dieser⏎SG7",
+     "in⏎den",
+     "nur⏎Abschlagsrechnungsnummern",
+     "sind,⏎deren"
+    ]
+   },
+   "533": {
+    "join": [
+     "AA1/⏎AA6/AA7/AB8/AD6,",
+     "RFF-⏎Segment"
+    ],
+    "space": [
+     "=⏎Code",
+     "alle⏎Rechnungsnummern",
+     "dieser⏎SG12",
+     "diese⏎SG12",
+     "genannt⏎sind."
+    ]
+   },
+   "534": {
+    "join": [
+     "A34/⏎A39/AA2/AB2,"
+    ],
+    "space": [
+     "=⏎Code",
+     "Reklamationen⏎im",
+     "SG12⏎genannt",
+     "SG12⏎ist",
+     "alle⏎Nummern",
+     "dieser⏎SG12"
+    ]
+   },
+   "535": {
+    "join": [],
+    "space": [
+     "DOC⏎DE1004",
+     "Rechnung⏎beziehen,",
+     "Sonderrechnungen⏎mit",
+     "derselben⏎Sonderrechnungsart",
+     "diesem⏎SG5",
+     "die⏎Rechnungsnummern",
+     "in⏎Sonderrechnung",
+     "ist⏎die",
+     "nicht⏎stornierten",
+     "sich⏎auf",
+     "so⏎oft",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "536": {
+    "join": [],
+    "space": [
+     "Abschlagsrechnungsnummer⏎enthalten",
+     "darf⏎keine",
+     "keine⏎Abschlagsrechnungsnummer"
+    ]
+   },
+   "537": {
+    "join": [],
+    "space": [
+     "DOC⏎DE1004",
+     "INVOIC⏎berücksichtigt",
+     "RFF⏎Segment",
+     "aber⏎mindestens",
+     "alle⏎Rechnungsnummern",
+     "davon⏎offensichtlich",
+     "genannt⏎sind,",
+     "nicht⏎berücksichtigt",
+     "sollten,⏎die",
+     "so⏎oft",
+     "zu⏎wiederholen,"
+    ]
+   },
+   "538": {
+    "join": [],
+    "space": [
+     "Jede⏎Positionsnummer",
+     "aller⏎anzugebenden",
+     "angegeben⏎werden.",
+     "die⏎Positionsnummern",
+     "einem⏎separaten",
+     "eines⏎Angebotes",
+     "fünf⏎DE4440",
+     "nicht⏎aus,",
+     "zu⏎wiederholen."
+    ]
+   },
+   "544": {
+    "join": [],
+    "space": [
+     "A21⏎vorhanden,",
+     "FTX-Segments⏎jeweils",
+     "dem⏎bestätigten",
+     "den⏎DE4440",
+     "dieser⏎SG7",
+     "eine⏎Positionsnummer",
+     "genannt⏎sein,",
+     "in⏎der"
+    ]
+   },
+   "548": {
+    "join": [],
+    "space": [
+     "Befüllung⏎des",
+     "sich⏎aus"
+    ]
+   },
+   "549": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "eine⏎Information"
+    ]
+   },
+   "926": {
+    "join": [],
+    "space": [
+     "Wert:⏎0"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "Zeichen⏎@"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "Die⏎Zeichenkette",
+     "dem⏎Zeichen",
+     "noch⏎Ziffern",
+     "und⏎danach"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "\"Self-⏎billed",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Nachrichtenbeschreibun⏎g",
+   "REMAD⏎V"
+  ],
+  "space": [
+   "&⏎Consult",
+   "BDEW⏎(Bundesverband",
+   "E_0568⏎Codeliste",
+   "E_0568⏎S_0103",
+   "Forderung⏎(Nicht-Zahlungsavis)",
+   "G_0086⏎Codeliste",
+   "G_0086⏎GS_002",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Nachrichtenaussteller⏎bzw.",
+   "Nr.⏎G_0079",
+   "Nr.⏎G_0080",
+   "Nr.⏎G_0081",
+   "Nr.⏎G_0083",
+   "Nr.⏎G_0084",
+   "Nr.⏎G_0085",
+   "Nr.⏎G_0086",
+   "Nr.⏎S_0103",
+   "Nr.⏎S_0104",
+   "Positions-⏎und",
+   "Rechnung⏎(Gutschrift",
+   "S_0103⏎Codeliste",
+   "S_0103⏎S_0104",
+   "Strom⏎Nr.",
+   "ausgestellte⏎Rechnung",
+   "aus⏎dem",
+   "der⏎Energie-",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "im⏎Gutschriftsverfahren)",
+   "in⏎Dokument/Nachricht",
+   "oder⏎Zeitspanne,",
+   "selbst⏎ausgestellte",
+   "und⏎Summe",
+   "und⏎Wasserwirtschaft",
+   "vorangegangenen⏎Nachricht",
+   "zugrundeliegenden⏎BDEW-",
+   "über⏎Abweichung"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Dokument-/Nachrichten-⏎Einzelheiten",
+   "Zeile/⏎Position"
+  ],
+  "space": [
+   "Enthaltene⏎Abschlagsrechnungen",
+   "Geforderter⏎Rechnungsbetrag",
+   "auf⏎Positionsebene",
+   "des⏎Abweichungsgrundes",
+   "oder⏎Bestellung",
+   "u.⏎Summenteil"
+  ]
+ }
+}

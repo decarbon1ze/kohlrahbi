@@ -10,6 +10,7 @@ from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 
 from kohlrahbi.cli_utils import bar_progress, prepare_command
@@ -59,6 +60,16 @@ def conditions(
             help="Confirm all prompts automatically.",
         ),
     ] = False,
+    line_break_decisions_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--line-break-decisions-path",
+            help="The directory with the line break decisions. The default is the directory inside the package.",
+            file_okay=False,
+            dir_okay=True,
+            resolve_path=True,
+        ),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -76,6 +87,7 @@ def conditions(
     )
 
     from kohlrahbi.conditions import scrape_conditions
+    from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH, DecisionsNotUpToDateError
 
     with bar_progress(console) as progress:
         task = progress.add_task("Loading pruefi mapping...", total=None)
@@ -87,13 +99,19 @@ def conditions(
             progress.update(task, description=f"Scraped {name}")
             progress.advance(task)
 
-        scrape_conditions(
-            basic_input_path=edi_energy_mirror_path,
-            output_path=output_path,
-            format_version=efv,
-            on_start=on_start,
-            on_file=on_file,
-        )
+        try:
+            scrape_conditions(
+                basic_input_path=edi_energy_mirror_path,
+                output_path=output_path,
+                format_version=efv,
+                on_start=on_start,
+                on_file=on_file,
+                line_break_decisions_path=line_break_decisions_path or DEFAULT_DECISIONS_PATH,
+            )
+        except DecisionsNotUpToDateError as error:
+            progress.stop()
+            console.print(f"[red]{escape(str(error))}[/red]")
+            raise typer.Exit(code=1) from error
 
     console.print(
         Panel(

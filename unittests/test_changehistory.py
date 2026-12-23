@@ -1,8 +1,10 @@
 """Tests for the changehistory module."""
 
+import docx
 import pytest
 
-from kohlrahbi.changehistory import extract_sheet_name
+from kohlrahbi.changehistory import extract_sheet_name, is_change_history_table
+from kohlrahbi.changehistory.changehistorytable import ChangeHistoryTable
 
 
 @pytest.mark.parametrize(
@@ -163,3 +165,26 @@ from kohlrahbi.changehistory import extract_sheet_name
 def test_extract_sheet_name(input_filename: str, expected_output: str) -> None:
     """Test extraction of sheet names from standard AHB/MIG files."""
     assert extract_sheet_name(input_filename) == expected_output
+
+
+@pytest.mark.parametrize(
+    "header_cell",
+    [
+        pytest.param("Änd-ID", id="plain header"),
+        pytest.param("….Änd-ID", id="header of the PRICAT AHB 2.1 with a stray prefix"),
+    ],
+)
+def test_the_header_row_of_a_change_history_table_is_no_change(header_cell: str) -> None:
+    table = docx.Document().add_table(rows=2, cols=6)
+    rows = [
+        [header_cell, "Ort", "Änderungen", "", "Grund der Anpassung", "Status"],
+        ["27001", "Kapitel 1", "alt", "neu", "Fehlerkorrektur", "Genehmigt"],
+    ]
+    for row, texts in zip(table.rows, rows, strict=True):
+        for cell, text in zip(row.cells, texts, strict=True):
+            cell.text = text
+
+    assert is_change_history_table(table)
+    actual = ChangeHistoryTable.from_docx_change_history_table(table).table
+
+    assert actual.values.tolist() == [rows[1]]

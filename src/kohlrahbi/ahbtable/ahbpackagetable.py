@@ -12,6 +12,7 @@ from efoli import EdifactFormat
 from pydantic import BaseModel, ConfigDict, Field
 
 from kohlrahbi.ahbtable.ahbcondtions import parse_conditions_from_string
+from kohlrahbi.linebreaks import LineBreakResolver
 from kohlrahbi.logger import logger
 
 
@@ -42,13 +43,20 @@ class AhbPackageTable(BaseModel):
         df = pd.DataFrame(data, columns=headers)
         return cls(table=df)
 
-    def provide_conditions(self, edifact_format: EdifactFormat) -> dict[EdifactFormat, dict[str, str]]:
-        """collect conditions from package table and store them in conditions dict."""
+    def provide_conditions(
+        self, edifact_format: EdifactFormat, line_breaks: LineBreakResolver | None = None
+    ) -> dict[EdifactFormat, dict[str, str]]:
+        """
+        collect conditions from package table and store them in conditions dict.
+        ``line_breaks`` holds the line break decisions of the document; without it every line break gets its default.
+        """
         conditions_dict: dict[EdifactFormat, dict[str, str]] = {edifact_format: {}}
         there_are_conditions = (self.table["Bedingungen"] != "").any()
         if there_are_conditions:
             for conditions_text in self.table["Bedingungen"][self.table["Bedingungen"] != ""]:
-                conditions_dict = parse_conditions_from_string(conditions_text, edifact_format, conditions_dict)
+                conditions_dict = parse_conditions_from_string(
+                    conditions_text, edifact_format, conditions_dict, line_breaks
+                )
         logger.info("The package conditions for %s were collected.", edifact_format)
         return conditions_dict
 

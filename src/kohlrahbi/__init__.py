@@ -8,6 +8,7 @@ from kohlrahbi.ahb.command import ahb_app
 from kohlrahbi.changehistory.command import changehistory_app
 from kohlrahbi.conditions.command import conditions_app
 from kohlrahbi.context.command import context_app
+from kohlrahbi.linebreaks.command import linebreaks_app
 from kohlrahbi.qualitymap.command import qualitymap_app
 from kohlrahbi.version import version
 
@@ -25,6 +26,11 @@ app.add_typer(changehistory_app, name="changehistory", help="Scrape change histo
 app.add_typer(conditions_app, name="conditions", help="Scrape AHB documents for conditions.")
 app.add_typer(
     context_app, name="context", help="Export the explanatory text around the AHB tables (unstructured context)."
+)
+app.add_typer(
+    linebreaks_app,
+    name="linebreaks",
+    help="Show and decide the line breaks in the texts of the AHB tables: a model decides, the decisions are stored.",
 )
 app.add_typer(qualitymap_app, name="qualitymap", help="Scrape quality maps from AHB documents.")
 

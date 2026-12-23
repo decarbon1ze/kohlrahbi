@@ -108,6 +108,8 @@ kohlrahbi --help
 | -------------------------------- | ------------------------------------------------------------ |
 | `kohlrahbi ahb`                  | Extract AHB tables from `.docx` files                        |
 | `kohlrahbi conditions`           | Extract conditions and packages from `.docx` files           |
+| `kohlrahbi linebreaks status`    | Show which AHB documents deviate from their line break decisions, and which line breaks have a decision |
+| `kohlrahbi linebreaks decide`    | Let an AI model decide the undecided line breaks and store its decisions |
 | `kohlrahbi context`              | Export the explanatory text around the AHB tables (for agents) |
 | `kohlrahbi changehistory docx`   | Extract change histories from `.docx` files                  |
 | `kohlrahbi changehistory bnetza` | Download documents from a BNetzA URL and extract change histories |
@@ -169,6 +171,132 @@ This extracts all conditions and packages found in all AHBs (including the condi
 
 > [!NOTE]
 > The conditions collected here may be more comprehensive than those collected via `kohlrahbi ahb`, because `conditions` uses a different extraction routine.
+
+---
+
+### `kohlrahbi linebreaks` — AI-assisted line break decisions
+
+kohlrahbi reads the AHB documents with fixed rules. At a line break the rules are not enough.
+A cell of an AHB document can hold hard line breaks, and a table row can end in the middle of a text.
+kohlrahbi writes each text as running text, so each break becomes a space or nothing:
+`Messlokationsänderu⏎ng` is one word, `in der⏎Rolle` are two.
+No rule tells which one is right, and a wrong guess gives a faulty text like `Messlokationsänderu ng`.
+
+An AI model can tell, because it reads the words.
+But a model that runs during the extraction makes the output depend on the model: two runs can give two results, and nobody sees what the model changed.
+So kohlrahbi asks the model in a step of its own and stores what the model decided:
+
+1. `kohlrahbi linebreaks decide` asks a model about each undecided line break, once, and writes the answers to decisions files in this repository.
+2. A person reviews the decisions files and commits them.
+3. `kohlrahbi ahb` and `kohlrahbi conditions` read the decisions files. They never call a model, and they stop if a document has no up-to-date decisions file.
+
+This gives three things:
+
+* **The output is deterministic and reproducible.** The same documents and the same decisions files give the same output, on each machine and in each run. The extraction needs no model, no network and no API key.
+* **Each correction is visible.** A decision is a line in a file under version control. You see it in a diff, review it and can change it by hand.
+* **The model cannot make up text.** It answers with one letter per line break, space or join, and cannot change a character of a text.
+
+Line breaks occur in three kinds of texts:
+
+| Kind | Where it stands in the AHB table | Where it goes |
+| ---- | -------------------------------- | ------------- |
+| condition | the column "Bedingung" | `conditions.json` and the conditions of the AHB tables |
+| name | the columns "Codes und Qualifier" and "Beschreibung", e.g. `Nachrichten-⏎Referenznummer` | `name` in the flat AHB |
+| section name | the free text of the column "EDIFACT Struktur", e.g. `Sendungspositionseinzelhei⏎ten` | `section_name` in the flat AHB |
+
+Only the documents with the older table layout have line breaks in names: there each line of a name is a paragraph of its own.
+In the nested layout of the newer documents a name is one paragraph.
+
+The decisions are data.
+`src/kohlrahbi/linebreaks/decisions/` holds one file for each version of an AHB document, with the name of the document and its SHA-256.
+`kohlrahbi conditions` and `kohlrahbi ahb` apply the decisions of the file that matches the document, so a condition has the same text in the `conditions.json` and in the AHB tables.
+A decision for a condition holds for this condition. A decision for a name or a section name holds for the whole document, because the same name stands in many tables:
+
+```json
+{
+ "document": "AHB_IFTSTA_2.0h_20251001_20260930_20250623_xoxx_11744.docx",
+ "sha256": "…",
+ "conditions": {"IFTSTA": {"155": {"join": ["Use-⏎Cases"], "space": ["im⏎Rahmen"]}}},
+ "names": {"join": ["Nachrichten-⏎Referenznummer"], "space": ["Multimodaler⏎Statusbericht"]},
+ "section_names": {"join": ["Sendungspositionseinzelhei⏎ten"], "space": ["geplanten⏎Leistungsbeginn"]}
+}
+```
+
+`kohlrahbi ahb` and `kohlrahbi conditions` need the decisions of each document that they read.
+If the decisions file of one of these documents is missing, outdated or incomplete (see the states below), they name the documents and stop with exit code 1, before they read a document or write a file.
+Run `kohlrahbi linebreaks decide` for these documents first.
+
+Only a line break that an up-to-date file does not know gets a default:
+it becomes a space; only a row break after a hyphen in a condition joins.
+`status --recheck` finds these line breaks, see below.
+
+```bash
+kohlrahbi linebreaks status -eemp ../edi_energy_mirror/
+kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --model claude-agent:claude-opus-5-5
+```
+
+`status` reports and writes no file. `decide` is the only command that writes the decisions files.
+Both take the documents of all format versions of the mirror, or of the ones you give with `--format-version` (once for each format version).
+
+`status` compares the SHA-256 of each AHB document with its decisions file and lists the documents that deviate.
+It reads no document, so it takes seconds:
+
+| State of the decisions file | Meaning |
+| --------------------------- | ------- |
+| up to date | the file has the SHA-256 of the document, and the run that wrote it left no line break undecided |
+| missing | the document has no decisions file, e.g. a new version in the mirror |
+| outdated | the file has another SHA-256: the document changed under the same name |
+| incomplete | the file has the SHA-256 of the document, but states undecided line breaks (`"undecided": 12`): a run was stopped, or texts got no answer that fits |
+
+With `--fail-on-deviation` it exits with code 1 if a document deviates, e.g. in a CI job after an update of the mirror.
+
+`decide` reads the documents that deviate, decides each undecided line break and writes the decisions files. It skips a document whose file is up to date.
+A new version of a document starts without decisions. If the file of another version of the same document has a decision for the same text and the same line break, `decide` carries it over.
+It asks a model for the line breaks that are left.
+An answer that does not fit its text is rejected, and `decide` asks for this text again, in a request of its own.
+If no answer fits after three rounds, or a round brings no new answer, the line breaks of the text stay undecided and the file stays incomplete.
+A document without a line break gets a file too, so the next run does not read it again.
+An outdated file is replaced; the decisions that still fit the changed document are carried over.
+`decide` lists the files that it changed. Review the joins in them before you commit them.
+
+#### Read every document with `--recheck`
+
+The SHA-256 tells that a document did not change. It does not tell that its decisions are complete.
+After a change of the code that reads the documents, kohlrahbi can find line breaks in a document that its decisions file does not know: the file still looks up to date.
+The same holds for a file that you changed by hand.
+Only a read of the document finds these line breaks, so both commands have the option `--recheck`:
+
+```bash
+kohlrahbi linebreaks status -eemp ../edi_energy_mirror/ --format-version FV2610 --recheck
+kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --format-version FV2610 --recheck --model claude-agent:claude-opus-5-5
+```
+
+`status --recheck` reads every document. It lists the decided and undecided line breaks of each document, for each kind of text, and takes the state of a decisions file from the line breaks that the document has now.
+A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change a text.
+With `--fail-on-undecided` it exits with code 1 if a line break is undecided; this option reads every document too.
+`decide --recheck` reads every document and decides the line breaks that it finds. A file whose decisions are complete stays as it is.
+
+Run `status --fail-on-undecided` before a release and after each change of the code that reads the documents.
+The run without `--recheck` is the fast check for new and changed documents; the read is the check that counts.
+
+`--model` takes the name of a [Pydantic AI](https://ai.pydantic.dev/) model. The part before the colon selects the provider:
+
+| Value | Model | Needs |
+| ----- | ----- | ----- |
+| `claude-agent:<model>` | a Claude model on your own Claude subscription, e.g. `claude-agent:claude-opus-5-5` | a subscription that includes [Claude Code](https://code.claude.com/docs) and a login with `claude auth login`; no API key |
+| `<provider>:<model>` | a model of another provider, e.g. `anthropic:claude-opus-5-5`, `openai:gpt-5`, `ollama:llama3.3` | the credentials of the provider |
+
+kohlrahbi does not choose the provider for you.
+The extra `ai` installs Pydantic AI without the package of a provider; install the one of your model with it:
+
+```bash
+pip install "kohlrahbi[ai]" "pydantic-ai-slim[claude-agent]"   # or [anthropic], [openai], [google], ...; Ollama uses [openai]
+pip install "kohlrahbi[ai]" pydantic-ai                         # all providers
+```
+
+`claude-agent` is for your own use: each person who runs `decide` with it uses their own subscription.
+
+If the package is missing, `decide` names the one to install.
 
 ---
 
