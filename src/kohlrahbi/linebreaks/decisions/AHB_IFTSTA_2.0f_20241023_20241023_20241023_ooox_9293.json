@@ -1,0 +1,1233 @@
+{
+ "document": "AHB_IFTSTA_2.0f_20241023_20241023_20241023_ooox_9293.docx",
+ "sha256": "1f2b220ed0a261b0ecc82f7e7dbdde69cda2736cbfa4a1b687cf061d1743af98",
+ "conditions": {
+  "IFTSTA": {
+   "1": {
+    "join": [],
+    "space": [
+     "nicht⏎codierbarer",
+     "nötig⏎ist."
+    ]
+   },
+   "3": {
+    "join": [],
+    "space": [
+     "nicht⏎vorhanden."
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "STS+Z02⏎nicht",
+     "nicht⏎vorhanden."
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "STS+Z03⏎nicht"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "(MaBiS-ZP,⏎Betrachtungszeitraum,",
+     "3-Tupel⏎(MaBiS-ZP,",
+     "Betrachtungszeitraum,⏎Version",
+     "Prüfstatus⏎vorliegt,",
+     "dem⏎BIKO",
+     "der⏎Summenzeitreihe)",
+     "dieser⏎immer",
+     "mit⏎dem",
+     "zu⏎übertragen."
+    ]
+   },
+   "7": {
+    "join": [],
+    "space": [
+     "\"Abgerechnete⏎Daten",
+     "Daten\"⏎bzw.",
+     "Datenstatus⏎\"Abgerechnete",
+     "Korrektur-BKA\"⏎nicht",
+     "der⏎Datenstatus"
+    ]
+   },
+   "8": {
+    "join": [],
+    "space": [
+     "NZR⏎vom",
+     "der⏎Datenstatus",
+     "nicht⏎vorhanden."
+    ]
+   },
+   "10": {
+    "join": [],
+    "space": [
+     "Frist⏎eingeht.",
+     "des⏎BKV/NB/ÜNB"
+    ]
+   },
+   "16": {
+    "join": [],
+    "space": [
+     "Rolle⏎BKV",
+     "SG1⏎NAD+MR"
+    ]
+   },
+   "17": {
+    "join": [],
+    "space": [
+     "Aggregationsebene⏎eingeht.",
+     "des⏎BKV",
+     "falscher⏎Aggregationsebene"
+    ]
+   },
+   "18": {
+    "join": [],
+    "space": [
+     "STS+Z19⏎nicht"
+    ]
+   },
+   "19": {
+    "join": [],
+    "space": [
+     "STS+Z24⏎nicht"
+    ]
+   },
+   "20": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "SG1⏎NAD+MR"
+    ]
+   },
+   "23": {
+    "join": [],
+    "space": [
+     "/⏎A11",
+     "A16⏎vorhanden.",
+     "SG15⏎STS+Z25+Z31+A06"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "SG1⏎NAD+MR",
+     "der⏎Rolle",
+     "in⏎SG1"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom",
+     "aus⏎Sparte"
+    ]
+   },
+   "28": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "29": {
+    "join": [],
+    "space": [
+     "NAD+MR⏎in",
+     "Rolle⏎ÜNB",
+     "SG1⏎NAD+MR"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "SG15⏎STS+Z20+Z32+A07:E_0207",
+     "STS+Z20+Z32+A07:E_0207⏎vorhanden."
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "QTY⏎in"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "QTY⏎in"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "SG16⏎DTM+163"
+    ]
+   },
+   "43": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z01+Z07⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "44": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Ablehnung\"",
+     "STS+Z01+Z08⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "45": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z03+Z07⏎vorhanden,",
+     "dem⏎EBD-Cluster",
+     "sind⏎nur"
+    ]
+   },
+   "46": {
+    "join": [],
+    "space": [
+     "\"Ablehnung\"⏎möglich.",
+     "STS+Z03+Z08⏎vorhanden,",
+     "dem⏎EBD-Cluster",
+     "sind⏎nur"
+    ]
+   },
+   "47": {
+    "join": [],
+    "space": [
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"Ablehnung\""
+    ]
+   },
+   "48": {
+    "join": [],
+    "space": [
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"Zustimmung\""
+    ]
+   },
+   "49": {
+    "join": [],
+    "space": [
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z25+Z30⏎vorhanden,"
+    ]
+   },
+   "50": {
+    "join": [],
+    "space": [
+     "\"Ablehnung\"⏎möglich.",
+     "Codes⏎aus",
+     "STS+Z25+Z31⏎vorhanden,"
+    ]
+   },
+   "51": {
+    "join": [],
+    "space": [
+     "\"Abweisung\"⏎möglich.",
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"Abweisung\"",
+     "aus⏎dem"
+    ]
+   },
+   "52": {
+    "join": [],
+    "space": [
+     "STS+Z27+Z32⏎vorhanden"
+    ]
+   },
+   "53": {
+    "join": [],
+    "space": [
+     "STS+Z28+Z32⏎vorhanden"
+    ]
+   },
+   "54": {
+    "join": [],
+    "space": [
+     "STS+Z29+Z32⏎vorhanden"
+    ]
+   },
+   "55": {
+    "join": [],
+    "space": [
+     "STS+Z30+Z32⏎vorhanden"
+    ]
+   },
+   "56": {
+    "join": [],
+    "space": [
+     "SG15⏎RFF+ACW",
+     "STS+Z27⏎ist",
+     "STS⏎das",
+     "nicht⏎identisch"
+    ]
+   },
+   "57": {
+    "join": [],
+    "space": [
+     "SG15⏎RFF+ACW",
+     "STS+Z28⏎ist",
+     "STS⏎das",
+     "nicht⏎identisch"
+    ]
+   },
+   "58": {
+    "join": [],
+    "space": [
+     "SG15⏎RFF+ACW",
+     "STS+Z29⏎ist",
+     "STS⏎das",
+     "nicht⏎identisch"
+    ]
+   },
+   "59": {
+    "join": [],
+    "space": [
+     "SG15⏎RFF+ACW",
+     "STS+Z30⏎ist",
+     "STS⏎das",
+     "nicht⏎identisch"
+    ]
+   },
+   "60": {
+    "join": [],
+    "space": [
+     "die⏎Ausfallarbeit",
+     "identischem⏎Wert",
+     "o.k.⏎ist",
+     "zum⏎Fahrplananteil"
+    ]
+   },
+   "61": {
+    "join": [],
+    "space": [
+     "der⏎Fahrplananteil",
+     "identischem⏎Wert",
+     "o.k.⏎ist",
+     "zur⏎Ausfallarbeit"
+    ]
+   },
+   "62": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z27+Z30⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "63": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Ablehnung\"",
+     "STS+Z27+Z32⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "64": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z28+Z30⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "65": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Ablehnung\"",
+     "STS+Z28+Z32⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "66": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z29+Z30⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "67": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Ablehnung\"",
+     "STS+Z29+Z32⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "68": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Zustimmung\"",
+     "STS+Z30+Z30⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "69": {
+    "join": [],
+    "space": [
+     "EBD-Cluster⏎\"Ablehnung\"",
+     "STS+Z30+Z32⏎vorhanden,",
+     "nur⏎Codes"
+    ]
+   },
+   "70": {
+    "join": [],
+    "space": [
+     "der⏎Ausfallarbeit",
+     "der⏎Gegenvorschlag",
+     "des⏎Fahrplananteils",
+     "identischem⏎Wert",
+     "o.k.⏎ist",
+     "zum⏎Gegenvorschlag"
+    ]
+   },
+   "71": {
+    "join": [],
+    "space": [
+     "aus⏎RFF+ACW",
+     "der⏎Ausfallarbeit",
+     "der⏎Gegenvorschlag",
+     "des⏎Fahrplananteils",
+     "zum⏎Gegenvorschlag",
+     "zu⏎identischem"
+    ]
+   },
+   "72": {
+    "join": [],
+    "space": [
+     "Gegenvorschlag⏎erstellt"
+    ]
+   },
+   "76": {
+    "join": [],
+    "space": [
+     "SG1⏎NAD+MR"
+    ]
+   },
+   "77": {
+    "join": [],
+    "space": [
+     "dieser⏎SG14"
+    ]
+   },
+   "78": {
+    "join": [],
+    "space": [
+     "SG14⏎nicht"
+    ]
+   },
+   "79": {
+    "join": [],
+    "space": [
+     "SG14⏎nicht"
+    ]
+   },
+   "80": {
+    "join": [],
+    "space": [
+     "dieser⏎SG14"
+    ]
+   },
+   "83": {
+    "join": [
+     "STS+Z37+Z13+A04/⏎A05/A06:E_0472"
+    ],
+    "space": [
+     "SG14⏎vorhanden"
+    ]
+   },
+   "84": {
+    "join": [
+     "STS+Z38+Z13+A02:⏎E_0499"
+    ],
+    "space": []
+   },
+   "85": {
+    "join": [
+     "STS+Z37+Z32+A01:⏎E_0501"
+    ],
+    "space": []
+   },
+   "86": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎in"
+    ]
+   },
+   "91": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "92": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "93": {
+    "join": [],
+    "space": [
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"gescheitert\"",
+     "STS+Z37+Z13⏎vorhanden,"
+    ]
+   },
+   "94": {
+    "join": [],
+    "space": [
+     "\"erfolgreich\"⏎möglich.",
+     "Codes⏎aus",
+     "STS+Z37+Z14⏎vorhanden,"
+    ]
+   },
+   "95": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "96": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "97": {
+    "join": [],
+    "space": [
+     "Codes⏎aus",
+     "EBD-Cluster⏎\"gescheitert\"",
+     "STS+Z38+Z13⏎vorhanden,"
+    ]
+   },
+   "98": {
+    "join": [],
+    "space": [
+     "\"erfolgreich\"⏎möglich.",
+     "Codes⏎aus",
+     "STS+Z38+Z14⏎vorhanden,"
+    ]
+   },
+   "99": {
+    "join": [],
+    "space": [
+     "Code⏎A01",
+     "DE1131⏎="
+    ]
+   },
+   "100": {
+    "join": [],
+    "space": [
+     "\"Änderung⏎der",
+     "Codes⏎aus",
+     "STS+Z43+Z47⏎vorhanden,"
+    ]
+   },
+   "101": {
+    "join": [],
+    "space": [
+     "\"keine⏎Änderung",
+     "Codes⏎aus",
+     "STS+Z43+Z48⏎vorhanden,"
+    ]
+   },
+   "107": {
+    "join": [],
+    "space": [
+     "\"Ablehnung\"⏎möglich.",
+     "Codes⏎aus",
+     "STS+Z37+Z32⏎vorhanden,"
+    ]
+   },
+   "114": {
+    "join": [],
+    "space": [
+     "SG1⏎NAD+MS"
+    ]
+   },
+   "115": {
+    "join": [],
+    "space": [
+     "SG1⏎NAD+MS"
+    ]
+   },
+   "117": {
+    "join": [],
+    "space": [
+     "MP-ID⏎in",
+     "SG1⏎NAD+MR",
+     "in⏎der"
+    ]
+   },
+   "118": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "119": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "120": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "121": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "129": {
+    "join": [],
+    "space": [
+     "Wenn⏎STS+Z20+Z32+A99:E_0524",
+     "in⏎dieser"
+    ]
+   },
+   "130": {
+    "join": [],
+    "space": [
+     "Wenn⏎STS+Z20+Z32+A99:E_0531",
+     "in⏎dieser"
+    ]
+   },
+   "131": {
+    "join": [
+     "STS+Z37+Z13+A04/⏎A05/A06:E_1003"
+    ],
+    "space": [
+     "SG14⏎vorhanden"
+    ]
+   },
+   "132": {
+    "join": [
+     "STS+Z37+Z32+A01:⏎E_1002"
+    ],
+    "space": []
+   },
+   "133": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "134": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "135": {
+    "join": [],
+    "space": [
+     "in⏎STS+Z21"
+    ]
+   },
+   "136": {
+    "join": [
+     "STS+Z38+Z13+A02:⏎E_1005"
+    ],
+    "space": []
+   },
+   "137": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "138": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "139": {
+    "join": [],
+    "space": [
+     "Code⏎A01",
+     "DE1131⏎="
+    ]
+   },
+   "140": {
+    "join": [],
+    "space": [
+     "DE9013⏎<>"
+    ]
+   },
+   "141": {
+    "join": [],
+    "space": [
+     "DE9013⏎="
+    ]
+   },
+   "142": {
+    "join": [],
+    "space": [
+     "DE1131⏎="
+    ]
+   },
+   "143": {
+    "join": [],
+    "space": [
+     "Grund⏎vorliegt",
+     "nicht⏎ausreichen",
+     "voranstehenden⏎DE9013"
+    ]
+   },
+   "144": {
+    "join": [],
+    "space": [
+     "in⏎dieser",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "145": {
+    "join": [],
+    "space": [
+     "in⏎dieser",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "146": {
+    "join": [],
+    "space": [
+     "DE3155⏎in",
+     "EM⏎vorhanden",
+     "demselben⏎COM",
+     "der⏎Code",
+     "im⏎DE3155",
+     "in⏎demselben",
+     "vorhanden⏎ist"
+    ]
+   },
+   "147": {
+    "join": [],
+    "space": [
+     "/⏎AL",
+     "/⏎FX",
+     "AL⏎vorhanden",
+     "DE3155⏎in",
+     "FX⏎/",
+     "demselben⏎COM",
+     "der⏎Code",
+     "im⏎DE3155",
+     "in⏎demselben"
+    ]
+   },
+   "148": {
+    "join": [],
+    "space": [
+     "SG15⏎STS+Z43+Z48+A99:E_0595",
+     "STS+Z43+Z48+A99:E_0595⏎vorhanden"
+    ]
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom",
+     "in⏎NAD+MR"
+    ]
+   },
+   "493": {
+    "join": [],
+    "space": [
+     "Sparte⏎Gas",
+     "in⏎NAD+MR"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "das⏎Dokument",
+     "davor⏎liegt",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "der⏎davor",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum",
+     "hier⏎genannte",
+     "muss⏎der",
+     "oder⏎ein",
+     "wurde,⏎oder",
+     "zu⏎dem"
+    ]
+   },
+   "495": {
+    "join": [],
+    "space": [
+     "DE2380⏎des",
+     "DTM+137⏎sein",
+     "Zeitpunkt⏎muss",
+     "dem⏎Wert",
+     "des⏎DTM+137",
+     "im⏎DE2380",
+     "muss⏎≤",
+     "≤⏎dem"
+    ]
+   },
+   "496": {
+    "join": [],
+    "space": [
+     "DE2380⏎des",
+     "DTM+137⏎sein",
+     "dem⏎Wert",
+     "muss⏎>"
+    ]
+   },
+   "501": {
+    "join": [],
+    "space": [
+     "QUOTES⏎BGM"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "REQOTE⏎BGM"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "Auf⏎Selbsteinbau",
+     "iMS⏎oder",
+     "wird⏎verzichtet"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎des",
+     "Verwendung⏎der",
+     "des⏎MaBiS-ZP"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der",
+     "Verwendung⏎der",
+     "der⏎Messlokation"
+    ]
+   },
+   "506": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Verwendung",
+     "ID⏎der",
+     "Verwendung⏎der",
+     "der⏎Marktlokation"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "Datenstatus⏎informell",
+     "Information⏎über",
+     "auch⏎der",
+     "ist⏎neben",
+     "unverändert⏎gebliebene"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004"
+    ]
+   },
+   "519": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004"
+    ]
+   },
+   "520": {
+    "join": [],
+    "space": [
+     "dem⏎der",
+     "er⏎zustande"
+    ]
+   },
+   "521": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Zeitpunkt,",
+     "MSBN⏎tatsächlich",
+     "Messstellenbetrieb⏎übernimmt",
+     "dem⏎der",
+     "den⏎Messstellenbetrieb"
+    ]
+   },
+   "522": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Zeitpunkt,",
+     "Messstellenbetrieb⏎übernimmt",
+     "dem⏎der",
+     "den⏎Messstellenbetrieb"
+    ]
+   },
+   "523": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004",
+     "die⏎sich"
+    ]
+   },
+   "524": {
+    "join": [],
+    "space": [
+     "BGM⏎DE1004",
+     "den⏎Gegenvorschlag"
+    ]
+   },
+   "525": {
+    "join": [],
+    "space": [
+     "sind⏎nur",
+     "zu⏎einer"
+    ]
+   },
+   "530": {
+    "join": [],
+    "space": [
+     "Arbeit⏎bzw.",
+     "Leistungsperiode⏎erwartet",
+     "Lieferschein⏎für",
+     "der⏎Sender",
+     "genannten⏎Zeitraum"
+    ]
+   },
+   "531": {
+    "join": [],
+    "space": [
+     "Konfiguration⏎beim",
+     "MSB-Wechsel⏎an",
+     "Vorgangsnummer,⏎damit",
+     "dem⏎Vorbehalt,",
+     "der⏎Bestellung",
+     "des⏎SD",
+     "erfolgreich⏎sein"
+    ]
+   },
+   "532": {
+    "join": [],
+    "space": [
+     "Verwendung⏎der"
+    ]
+   },
+   "533": {
+    "join": [],
+    "space": [
+     "Steuerbaren⏎Ressource",
+     "Verwendung⏎der"
+    ]
+   },
+   "534": {
+    "join": [],
+    "space": [
+     "DE3148⏎übermittelt",
+     "Es⏎darf",
+     "Information⏎im",
+     "darf⏎nur",
+     "eine⏎Information",
+     "im⏎DE3148",
+     "übermittelt⏎werden"
+    ]
+   },
+   "535": {
+    "join": [],
+    "space": [
+     "IDE⏎DE7402"
+    ]
+   },
+   "902": {
+    "join": [],
+    "space": [
+     "nur⏎positiv"
+    ]
+   },
+   "903": {
+    "join": [],
+    "space": [
+     "Wert:⏎1"
+    ]
+   },
+   "906": {
+    "join": [],
+    "space": [
+     "3⏎Nachkommastellen"
+    ]
+   },
+   "911": {
+    "join": [],
+    "space": [
+     "1⏎beginnend",
+     "1⏎bis",
+     "Format:⏎Mögliche",
+     "Mögliche⏎Werte:",
+     "Nachricht⏎bei",
+     "bis⏎n,",
+     "fortlaufend⏎aufsteigend",
+     "je⏎Nachricht",
+     "und⏎fortlaufend"
+    ]
+   },
+   "931": {
+    "join": [],
+    "space": [
+     "=⏎+00"
+    ]
+   },
+   "939": {
+    "join": [],
+    "space": [
+     ".⏎enthalten",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "Zeichen⏎@",
+     "die⏎Zeichen",
+     "muss⏎die"
+    ]
+   },
+   "940": {
+    "join": [],
+    "space": [
+     "+⏎beginnen",
+     "Die⏎Zeichenkette",
+     "Zeichenkette⏎muss",
+     "beginnen⏎und",
+     "danach⏎dürfen",
+     "dem⏎Zeichen",
+     "mit⏎dem",
+     "muss⏎mit",
+     "noch⏎Ziffern",
+     "nur⏎noch",
+     "und⏎danach"
+    ]
+   },
+   "950": {
+    "join": [],
+    "space": [
+     "Format:⏎Marktlokations-ID"
+    ]
+   },
+   "951": {
+    "join": [
+     "Zählpunktbezeichnu⏎ng"
+    ],
+    "space": [
+     "Format:⏎Zählpunktbezeichnu",
+     "Format:⏎Zählpunktbezeichnung"
+    ]
+   },
+   "960": {
+    "join": [
+     "Netzlokations-⏎ID"
+    ],
+    "space": []
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "(MSB/⏎Scheitermeldung)",
+   "-⏎zeit,",
+   "-⏎zeitpunkt,",
+   "Artikel-⏎ID",
+   "BDEW-⏎Nachrichtenbeschr",
+   "BDEW-⏎Nachrichtenbeschrei",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Bearbeitungsstandsmeldun⏎g",
+   "CCYYMMDDHHMMZ⏎ZZ",
+   "CCYYMMDDHHM⏎MZZZ",
+   "Dokumenten-/⏎Nachrichtenausste",
+   "Dokumenten-/⏎Nachrichtenausstell",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum",
+   "Dokumenten-/⏎Nachrichtendatum/-",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Fertigstellungsdatu⏎m/-zeit",
+   "Fertigstellungsdat⏎um/-zeit",
+   "Fristüberschreitun⏎g",
+   "Informationskonta⏎kt",
+   "Kommunikationsstö⏎rung",
+   "Mitteilungsnumme⏎r",
+   "Nachrichten-⏎Referenznummer",
+   "Nachrichtenausstell⏎er",
+   "Nachrichtenausste⏎ller",
+   "Nachrichtenbeschreibun⏎g",
+   "Nachrichtenbeschrei⏎bung",
+   "Nachrichtenbeschr⏎eibung",
+   "Nachrichtendatum/-⏎zeit",
+   "Nachrichtendatum⏎/-zeit",
+   "Nachrichtenempfän⏎ger",
+   "Nachrichtenempfä⏎nger",
+   "Statusmeldung/-⏎änderung",
+   "Transaktions-⏎Referenznummer",
+   "zugrundeliegende⏎n"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "(LF⏎an",
+   "(MSB⏎an",
+   "(für⏎allgemeine",
+   "-zeit,⏎-periode",
+   "/⏎Anfrageablehnung",
+   "/⏎Angebotsablehnung",
+   "/⏎Auftragsstatus",
+   "/⏎Bearbeitungsstandsmeldun",
+   "/⏎Bestellungsbeendigung",
+   "/⏎Eigenausbau",
+   "/⏎Information",
+   "/⏎Informationsmeldung",
+   "/⏎MSBA",
+   "/⏎Privilegierungsinformation",
+   "/⏎Statusmeldung",
+   "/⏎umgesetzt",
+   "5⏎S_005",
+   "Abweisung⏎Statusmeldung/-",
+   "BDEW⏎(Bundesverband",
+   "Bestellungsantwort⏎/",
+   "Dokumenten-/Vorgangsnummer⏎der",
+   "EnFG⏎Landstromanlagen",
+   "EnFG⏎Umlageerhebung",
+   "EnFG⏎stromkostenintensive",
+   "G_0055⏎Codeliste",
+   "Herstellung⏎von",
+   "Informationsmeldung⏎(erfolgreich)",
+   "Lieferdatum/-zeit,⏎geplant",
+   "MSB-Wechsel⏎nach",
+   "Multimodaler⏎Statusbericht",
+   "Nachrichtenaussteller⏎bzw.",
+   "Privilegierungsinformation⏎nach",
+   "Privilegierung⏎nach",
+   "Referenznummer⏎einer",
+   "Scheitermeldung)⏎vom",
+   "Service⏎&",
+   "Statusmeldung⏎(MSB/",
+   "Statusmeldung⏎(Planungszeitpunkt)",
+   "Statusmeldung⏎(erfolgreich)",
+   "Statusmeldung⏎(gescheitert)",
+   "Statusmeldung⏎vom",
+   "Statusveränderung,⏎Datum/Zeit",
+   "Stromspeicher⏎und",
+   "Umsetzungsstatus⏎der",
+   "Verarbeitung,⏎Beginndatum/-zeit",
+   "Verarbeitung,⏎Endedatum/-zeit",
+   "Versionsnummer⏎der",
+   "Verstromung⏎von",
+   "Wasserwirtschaft⏎e.V.)",
+   "Zustimmung⏎iMS-Ersteinbau",
+   "Zusätzliche⏎Informationen",
+   "angetriebene⏎Wärmepumpen",
+   "an⏎MSBA",
+   "auf⏎Lieferschein",
+   "auf⏎Summenzeitreihen",
+   "bei⏎Anlagen",
+   "bzw.⏎-absender",
+   "dem⏎Zeitintervall",
+   "der⏎Ausfallarbeit",
+   "der⏎Daten",
+   "der⏎Energie-",
+   "der⏎Firmenbezeichnung",
+   "der⏎Summenzeitreihe",
+   "der⏎bisherigen",
+   "der⏎zugrundeliegende",
+   "der⏎zugrundeliegenden",
+   "des⏎Fahrplananteils",
+   "des⏎Gegenvorschlags",
+   "des⏎zugehörigen",
+   "einer⏎Konfiguration",
+   "einer⏎Nachricht",
+   "einer⏎vorangegangenen",
+   "eine⏎Zeitreihe",
+   "elektrische⏎betriebene",
+   "elektrisch⏎angetriebene",
+   "im⏎Linienverkehr",
+   "in⏎einer",
+   "in⏎stromkostenintensiven",
+   "oder⏎Zeitspanne,",
+   "reactive⏎hour",
+   "referenzierten⏎Dokuments",
+   "stromkostenintensiven⏎Unternehmen",
+   "stromkostenintensive⏎Unternehmen",
+   "und⏎Wasserwirtschaft",
+   "vom⏎BIKO",
+   "vom⏎MSB",
+   "vom⏎MSBN",
+   "vom⏎NB",
+   "von⏎Personennamen",
+   "von⏎Wasserstoff",
+   "vorangegangenen⏎Nachricht",
+   "wg.⏎Fristüberschreitun",
+   "zugrundeliegenden⏎BDEW-",
+   "zur⏎Summenzeitreihe",
+   "über⏎Entsperrauftrag"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Datum/Uhrzeit/⏎Zeitspanne",
+   "Kommunikationsverbindun⏎g",
+   "Kommunikationsverbindu⏎ng",
+   "Nachrichten-⏎Endesegment",
+   "Nachrichten-⏎Kopfsegment",
+   "Sendungspositionseinzelhei⏎ten",
+   "Statusveränderungszeitpun⏎kt"
+  ],
+  "space": [
+   "/⏎Anfrage",
+   "Abweisung⏎Statusmeldung/-änderung",
+   "Gegenvorschlags⏎der",
+   "Gegenvorschlags⏎des",
+   "Privilegierung⏎nach",
+   "Referenz⏎Nachrichtennummer",
+   "Referenz⏎Vorgangsnummer",
+   "Vorgangsnummer⏎(aus",
+   "an⏎der",
+   "auf⏎Summenzeitreihen",
+   "betrachteten⏎Summenzeitreihe",
+   "den⏎Gegenvorschlag",
+   "den⏎Preisschlüsselstamm",
+   "der⏎Messlokation",
+   "der⏎Statusvergabe",
+   "der⏎Summenzeitreihe",
+   "der⏎betrachteten",
+   "die⏎Marktlokation",
+   "iMS⏎Planungsstatus",
+   "mME⏎Planungsstatus",
+   "oder⏎Anfrage",
+   "zum⏎Gegenvorschlag",
+   "zur⏎Korrekturanforderung",
+   "zur⏎Summenzeitreihe",
+   "über⏎Entsperrauftrag"
+  ]
+ }
+}

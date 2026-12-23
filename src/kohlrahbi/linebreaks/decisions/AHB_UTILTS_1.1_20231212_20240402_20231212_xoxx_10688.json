@@ -1,0 +1,627 @@
+{
+ "document": "AHB_UTILTS_1.1_20231212_20240402_20231212_xoxx_10688.docx",
+ "sha256": "5065581002e8a8811e4686248a6d70544cfb6ec3825791b4549f4321439ad456",
+ "conditions": {
+  "UTILTS": {
+   "1": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "21": {
+    "join": [],
+    "space": [
+     "(sonstiger⏎Zählzeitdefinitionstyp)",
+     "Z32⏎(sonstiger",
+     "Zählzeitdefinitionstyp)⏎vorhanden",
+     "dieser⏎CAV+ZD3",
+     "im⏎DE7110"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "NAD+MS⏎(Nachrichtenabsender)",
+     "SG2⏎NAD+MS",
+     "in⏎der"
+    ]
+   },
+   "24": {
+    "join": [],
+    "space": [
+     "SG5⏎STS+Z36+Z45",
+     "STS+Z36+Z45⏎(Definitionen",
+     "werden⏎verwendet)"
+    ]
+   },
+   "25": {
+    "join": [],
+    "space": [
+     "(Nachrichtenempfänger)⏎in",
+     "NAD+MR⏎(Nachrichtenempfänger)",
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "ORDERS⏎reklamiert"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "(keine⏎Verwendung",
+     "Hochlastzeitfensters)⏎vorhanden",
+     "SG9⏎CAV+ZD4+Z26",
+     "des⏎Hochlastzeitfensters)"
+    ]
+   },
+   "29": {
+    "join": [
+     "(Zählzeitänderungszeitpu⏎nkt)"
+    ],
+    "space": [
+     "Code⏎303",
+     "DTM+Z33⏎(Zählzeitänderungszeitpu",
+     "SG8⏎SEQ+Z43"
+    ]
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "(Gültigkeitsbeginn)⏎DE2380",
+     "CCYY⏎in",
+     "DTM+Z34⏎(Gültigkeitsbeginn)",
+     "SG5⏎DTM+Z34",
+     "als⏎der",
+     "genau⏎um"
+    ]
+   },
+   "31": {
+    "join": [],
+    "space": [
+     "DE2379⏎dieses",
+     "der⏎Code"
+    ]
+   },
+   "32": {
+    "join": [],
+    "space": [
+     "Definition⏎(SG5",
+     "dem⏎DE2380",
+     "dem⏎Zeitpunkt",
+     "der⏎ausgerollten",
+     "des⏎Gültigkeitsbeginn",
+     "in⏎diesem"
+    ]
+   },
+   "33": {
+    "join": [],
+    "space": [
+     "Definition⏎(SG5",
+     "dem⏎DE2380",
+     "dem⏎Zeitpunkt",
+     "der⏎ausgerollten",
+     "des⏎Gültigkeitsende",
+     "in⏎diesem"
+    ]
+   },
+   "34": {
+    "join": [],
+    "space": [
+     "DE2379⏎dieses",
+     "der⏎Code"
+    ]
+   },
+   "36": {
+    "join": [
+     "(Zählzeitänderungszeitpu⏎nkt)"
+    ],
+    "space": [
+     "Code⏎401",
+     "DTM+Z33⏎(Zählzeitänderungszeitpu",
+     "SG8⏎SEQ+Z43"
+    ]
+   },
+   "37": {
+    "join": [],
+    "space": [
+     "bereits⏎angegeben",
+     "ein⏎Gültigkeitsende"
+    ]
+   },
+   "41": {
+    "join": [],
+    "space": [
+     "(Zählzeitdefinition)⏎vorhanden",
+     "SEQ+Z42⏎(Zählzeitdefinition)"
+    ]
+   },
+   "42": {
+    "join": [],
+    "space": [
+     "Datenlement⏎angegebene",
+     "Vorgangs⏎(IDE)",
+     "der⏎Schaltzeitdefinition",
+     "diesem⏎Datenlement",
+     "muss⏎innerhalb"
+    ]
+   },
+   "43": {
+    "join": [
+     "Leistungskurvendefinitio⏎n"
+    ],
+    "space": [
+     "Datenlement⏎angegebene",
+     "der⏎Leistungskurvendefinitio",
+     "diesem⏎Datenlement",
+     "eindeutig⏎sein.",
+     "eines⏎Vorgangs"
+    ]
+   },
+   "44": {
+    "join": [],
+    "space": [
+     "Datenlement⏎angegebene",
+     "Vorgangs⏎(IDE)",
+     "der⏎Zählzeitdefinition",
+     "diesem⏎Datenlement",
+     "muss⏎innerhalb"
+    ]
+   },
+   "46": {
+    "join": [
+     "(Schaltzeitänderungszeit⏎punkt)"
+    ],
+    "space": [
+     "DTM+Z44⏎(Schaltzeitänderungszeit",
+     "SG8⏎SEQ+Z73",
+     "der⏎Code"
+    ]
+   },
+   "47": {
+    "join": [
+     "(Schaltzeitänderungszeit⏎punkt)"
+    ],
+    "space": [
+     "DTM+Z44⏎(Schaltzeitänderungszeit",
+     "SG8⏎SEQ+Z73",
+     "der⏎Code"
+    ]
+   },
+   "48": {
+    "join": [
+     "(Leistungskurvenänderun⏎gszeitpunkt)"
+    ],
+    "space": [
+     "DE2379⏎der",
+     "DTM+Z45⏎(Leistungskurvenänderun",
+     "SG8⏎SEQ+Z74"
+    ]
+   },
+   "49": {
+    "join": [
+     "(Leistungskurvenänderun⏎gszeitpunkt)"
+    ],
+    "space": [
+     "DE2379⏎der",
+     "DTM+Z45⏎(Leistungskurvenänderun",
+     "SG8⏎SEQ+Z74"
+    ]
+   },
+   "50": {
+    "join": [],
+    "space": [
+     "DE2379⏎dieses",
+     "DTM-Segments⏎innerhalb",
+     "IDE+24⏎(Vorgangs)",
+     "angegeben⏎werden",
+     "der⏎gleiche"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "davor⏎liegt.",
+     "dem⏎das",
+     "der⏎Zeitpunkt",
+     "ein⏎Zeitpunkt,",
+     "erstellt⏎wurde,",
+     "genannte⏎Datum"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "aus⏎BGM+Z55",
+     "der⏎ORDERS",
+     "die⏎Reklamation",
+     "einer⏎Definition"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "IDE⏎anzugeben",
+     "Jede⏎ausgerollte",
+     "ausgerollte⏎Zählzeitdefinition",
+     "in⏎einem"
+    ]
+   },
+   "506": {
+    "join": [],
+    "space": [
+     "Zeitpunkt,⏎ab",
+     "Zählzeitdefinitionen⏎gültig",
+     "der⏎Zählzeitdefinitionen"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "Zeit⏎anzugeben",
+     "deutschen⏎gesetzlichen",
+     "die⏎Zeit"
+    ]
+   },
+   "508": {
+    "join": [],
+    "space": [
+     "Schaltzeitdefinitionen⏎gültig",
+     "Zeitpunkt,⏎ab",
+     "der⏎Schaltzeitdefinitionen"
+    ]
+   },
+   "509": {
+    "join": [
+     "Leistungskurvendefinitio⏎n"
+    ],
+    "space": [
+     "Zeitpunkt,⏎ab",
+     "der⏎Leistungskurvendefinitio"
+    ]
+   },
+   "510": {
+    "join": [
+     "Zählzeitänderungszeitpu⏎nkt"
+    ],
+    "space": [
+     "Sementgruppe⏎einmal",
+     "ist⏎diese",
+     "jeden⏎Zählzeitänderungszeitpu"
+    ]
+   },
+   "511": {
+    "join": [
+     "Zählzeitänderungszeitpu⏎nkt"
+    ],
+    "space": [
+     "(SG8DTM+Z33)⏎dieser",
+     "Der⏎Zählzeitänderungszeitpu",
+     "SG8⏎„Zählzeitdefinition“",
+     "keiner⏎anderen",
+     "„Zählzeitdefinition“⏎wiederholt"
+    ]
+   },
+   "512": {
+    "join": [
+     "Zählzeitänderungszeitpu⏎nkt"
+    ],
+    "space": [
+     "DTM+Z33)⏎genutzt",
+     "DTM+Z33)⏎identisch",
+     "Definition⏎(SG5",
+     "Wert⏎aus",
+     "der⏎Code",
+     "der⏎ausgerollten",
+     "des⏎Gültigkeitsbeginn",
+     "des⏎Zählzeitänderungszeitpu",
+     "im⏎DE2380",
+     "muss⏎genau"
+    ]
+   },
+   "513": {
+    "join": [
+     "Zählzeitänderungszeitpu⏎nkt"
+    ],
+    "space": [
+     "0000⏎im",
+     "DTM+Z33)⏎genutzt",
+     "der⏎Code",
+     "des⏎Zählzeitänderungszeitpu",
+     "muss⏎genau"
+    ]
+   },
+   "514": {
+    "join": [
+     "Schaltzeitänderungszeitp⏎unkt"
+    ],
+    "space": [
+     "Sementgruppe⏎einmal",
+     "ist⏎diese",
+     "jeden⏎Schaltzeitänderungszeitp"
+    ]
+   },
+   "515": {
+    "join": [
+     "Schaltzeitänderungszeitp⏎unkt"
+    ],
+    "space": [
+     "DTM+Z44)⏎darf",
+     "Kein⏎Schaltzeitänderungszeitp",
+     "mehrfach⏎vorkommen"
+    ]
+   },
+   "516": {
+    "join": [
+     "Schaltzeitänderungszeitp⏎unkt"
+    ],
+    "space": [
+     "DTM+Z44)⏎genutzt",
+     "DTM+Z44)⏎identisch",
+     "Definition⏎(SG5",
+     "Wert⏎aus",
+     "der⏎Code",
+     "der⏎ausgerollten",
+     "des⏎Gültigkeitsbeginn",
+     "des⏎Schaltzeitänderungszeitp",
+     "im⏎DE2380",
+     "muss⏎genau"
+    ]
+   },
+   "517": {
+    "join": [
+     "Schaltzeitänderungszeitp⏎unkt"
+    ],
+    "space": [
+     "0000⏎im",
+     "DTM+Z44)⏎genutzt",
+     "der⏎Code",
+     "des⏎Schaltzeitänderungszeitp",
+     "muss⏎genau"
+    ]
+   },
+   "518": {
+    "join": [
+     "Leistungskurvenänderun⏎gszeitpunkt"
+    ],
+    "space": [
+     "(SG8⏎DTM+Z45)",
+     "diese⏎Sementgruppe",
+     "einmal⏎anzugeben",
+     "jeden⏎Leistungskurvenänderun"
+    ]
+   },
+   "519": {
+    "join": [
+     "Leistungskurvenänderun⏎gszeitpunkt"
+    ],
+    "space": [
+     "(SG8⏎DTM+Z45)",
+     "Kein⏎Leistungskurvenänderun",
+     "mehrfach⏎vorkommen"
+    ]
+   },
+   "520": {
+    "join": [
+     "Leistungskurvenänderun⏎gszeitpunkt"
+    ],
+    "space": [
+     "(SG8⏎DTM+Z45)",
+     "DE2380⏎des",
+     "Definition⏎(SG5",
+     "der⏎Code",
+     "der⏎ausgerollten",
+     "des⏎Leistungskurvenänderun",
+     "im⏎DE2380",
+     "mit⏎dem",
+     "wird,⏎muss"
+    ]
+   },
+   "521": {
+    "join": [
+     "Leistungskurvenänderun⏎gszeitpunkt"
+    ],
+    "space": [
+     "(SG8⏎DTM+Z45)",
+     "der⏎Code",
+     "des⏎Leistungskurvenänderun"
+    ]
+   },
+   "522": {
+    "join": [],
+    "space": [
+     "IDE⏎anzugeben",
+     "Jede⏎ausgerollte",
+     "ausgerollte⏎Schaltzeitdefinition",
+     "in⏎einem"
+    ]
+   },
+   "523": {
+    "join": [
+     "Leistungskurvendefinitio⏎n"
+    ],
+    "space": [
+     "Jede⏎ausgerollte",
+     "ausgerollte⏎Leistungskurvendefinitio",
+     "eigenen⏎IDE"
+    ]
+   },
+   "524": {
+    "join": [],
+    "space": [
+     "Zählzeitdefinition⏎anzugeben",
+     "der⏎Code",
+     "einer⏎Zählzeitdefinition"
+    ]
+   },
+   "525": {
+    "join": [],
+    "space": [
+     "Schaltzeitdefinition⏎anzugeben",
+     "der⏎Code",
+     "einer⏎Schaltzeitdefinition"
+    ]
+   },
+   "526": {
+    "join": [
+     "Leistungskurvendefinitio⏎n"
+    ],
+    "space": [
+     "der⏎Code",
+     "einer⏎Leistungskurvendefinitio"
+    ]
+   },
+   "527": {
+    "join": [],
+    "space": [
+     "Definition⏎handelt",
+     "Dieser⏎Code",
+     "anzugeben,⏎wenn",
+     "eine⏎einmalig",
+     "zu⏎übermittelnde"
+    ]
+   },
+   "528": {
+    "join": [],
+    "space": [
+     "Dieser⏎Code",
+     "anzugeben,⏎wenn",
+     "eine⏎jährlich",
+     "übermittelnde⏎Definition"
+    ]
+   },
+   "930": {
+    "join": [],
+    "space": [
+     "2⏎Nachkommastellen"
+    ]
+   },
+   "947": {
+    "join": [],
+    "space": [
+     "=⏎12312300",
+     "Format:⏎MMDDHHMM"
+    ]
+   },
+   "963": {
+    "join": [],
+    "space": [
+     "Möglicher⏎Wert:"
+    ]
+   },
+   "964": {
+    "join": [],
+    "space": [
+     "≥⏎0000"
+    ]
+   },
+   "965": {
+    "join": [],
+    "space": [
+     "≤⏎2359"
+    ]
+   },
+   "2001": {
+    "join": [],
+    "space": [
+     "bzw.⏎Segmentgruppe",
+     "ist⏎genau"
+    ]
+   },
+   "2002": {
+    "join": [],
+    "space": [
+     "Code⏎der",
+     "Register⏎anzugeben,",
+     "SEQ+Z42⏎(Zählzeitdefinition)",
+     "SG8⏎RFF+Z27",
+     "SG8⏎SEQ+Z42",
+     "SG9⏎CCI+Z39",
+     "der⏎Zählzeitdefinition)",
+     "diesem⏎Code",
+     "in⏎dieser",
+     "sind⏎mindestens"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "Fertigstellungsdatum/-⏎zeit",
+   "Leistungskurvendefinitio⏎n",
+   "Leistungskurvendefinitio⏎nen",
+   "Leistungskurvenänderun⏎gszeitpunkt",
+   "Nachrichtenbeschreibun⏎g",
+   "Netznutzungszeiten-⏎Nachricht",
+   "Schaltzeitänderungszeitp⏎unkt",
+   "Zählzeitänderungszeitpu⏎nkt"
+  ],
+  "space": [
+   "Ausgerollte⏎Leistungskurvendefinitio",
+   "Ausgerollte⏎Schaltzeitdefinition",
+   "Ausgerollte⏎Zählzeitdefinition",
+   "BDEW⏎(Bundesverband",
+   "Beschreibung⏎Zählzeitdefinitionstyp",
+   "Gültigkeitszeitraum⏎(Wenn",
+   "Lokation⏎an",
+   "Lokation⏎aus",
+   "Nachrichtenaussteller⏎bzw.",
+   "bei⏎atypischer",
+   "der⏎Energie-",
+   "der⏎Leistungskurvendefinitio",
+   "der⏎Leistungskurvendefinition",
+   "der⏎Schaltzeitdefinition",
+   "der⏎Zählzeitdefinition",
+   "der⏎ausgerollten",
+   "der⏎zugrundeliegenden",
+   "der⏎Übermittlung",
+   "des⏎Hochlastzeitfensters",
+   "des⏎Leistungsmaximums",
+   "des⏎Zählzeitregisters",
+   "einer⏎Nachricht",
+   "elektronisch⏎übermittelbar",
+   "ist⏎bestellbar",
+   "ist⏎nicht",
+   "nicht⏎übermittelbar",
+   "oder⏎Zeitspanne,",
+   "sonstiger⏎Zählzeitdefinitionstyp",
+   "und⏎Wasserwirtschaft",
+   "von⏎Definitionen",
+   "werden⏎nicht",
+   "werden⏎verwendet",
+   "zugrundeliegenden⏎BDEW-",
+   "zu⏎übermittelnde",
+   "zählenden⏎Registers",
+   "Übersicht⏎Leistungskurvendefinitio",
+   "Übersicht⏎Schaltzeitdefinitionen",
+   "Übersicht⏎Zählzeitdefinitionen",
+   "übermittelnde⏎ausgerollte"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Leistungskurvenänderungsz⏎eitpunkt",
+   "Schaltzeitänderungszeitpun⏎kt"
+  ],
+  "space": [
+   "ausgerollten⏎Leistungskurvendefinition",
+   "ausgerollten⏎Schaltzeitdefinition",
+   "ausgerollten⏎Zählzeitdefinition",
+   "bei⏎atypischer",
+   "der⏎Leistungskurvendefinition",
+   "der⏎Lokation",
+   "der⏎Schaltzeitdefinition",
+   "der⏎Zählzeitdefinition",
+   "der⏎ausgerollten",
+   "des⏎Leistungsmaximums",
+   "eine⏎Zählzeitdefinition",
+   "von⏎Definitionen"
+  ]
+ }
+}

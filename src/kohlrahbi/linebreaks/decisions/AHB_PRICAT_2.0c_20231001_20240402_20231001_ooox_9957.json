@@ -1,0 +1,451 @@
+{
+ "document": "AHB_PRICAT_2.0c_20231001_20240402_20231001_ooox_9957.docx",
+ "sha256": "84841b0348184847f1e35125e941722320050b41cebfb2267113342a8dcc7881",
+ "conditions": {
+  "PRICAT": {
+   "1": {
+    "join": [],
+    "space": [
+     "Vorgängerversion⏎vorhanden"
+    ]
+   },
+   "2": {
+    "join": [],
+    "space": [
+     "9990001000813⏎vorhanden",
+     "in⏎DE7140"
+    ]
+   },
+   "4": {
+    "join": [],
+    "space": [
+     "in⏎diesem"
+    ]
+   },
+   "5": {
+    "join": [],
+    "space": [
+     "in⏎diesem"
+    ]
+   },
+   "6": {
+    "join": [],
+    "space": [
+     "9990001000798⏎vorhanden",
+     "in⏎DE7140"
+    ]
+   },
+   "7": {
+    "join": [],
+    "space": [
+     "in⏎DE7140",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "8": {
+    "join": [],
+    "space": [
+     "DE1001⏎angegebene",
+     "NB⏎nicht"
+    ]
+   },
+   "9": {
+    "join": [],
+    "space": [
+     "=11⏎nicht",
+     "nicht⏎vorhanden"
+    ]
+   },
+   "10": {
+    "join": [],
+    "space": [
+     "Gruppenartikel-ID⏎vorhanden",
+     "für⏎diese"
+    ]
+   },
+   "12": {
+    "join": [],
+    "space": [
+     "der⏎Übertragungsdatei",
+     "eine⏎Nachricht",
+     "erlaubt⏎(nur",
+     "je⏎Übertragungsdatei)"
+    ]
+   },
+   "14": {
+    "join": [],
+    "space": [
+     "Code⏎aus",
+     "der⏎Übertragungsdatei",
+     "eine⏎Nachricht",
+     "je⏎Code"
+    ]
+   },
+   "19": {
+    "join": [],
+    "space": [
+     "Sparte⏎Strom"
+    ]
+   },
+   "22": {
+    "join": [],
+    "space": [
+     "Preisangabe\"⏎ein",
+     "aus⏎dieser",
+     "der⏎Artikelnummern",
+     "der⏎EDI@Energy",
+     "in⏎der"
+    ]
+   },
+   "24": {
+    "join": [
+     "n1-⏎n2-n1-n8-n2-n1"
+    ],
+    "space": [
+     "Wert⏎von"
+    ]
+   },
+   "26": {
+    "join": [],
+    "space": [
+     "Z70⏎vorhanden"
+    ]
+   },
+   "27": {
+    "join": [],
+    "space": [
+     "Z70⏎nicht"
+    ]
+   },
+   "28": {
+    "join": [
+     "Artikel-⏎ID"
+    ],
+    "space": []
+   },
+   "29": {
+    "join": [
+     "Artikel-⏎ID"
+    ],
+    "space": []
+   },
+   "30": {
+    "join": [],
+    "space": [
+     "SG2⏎NAD+MR"
+    ]
+   },
+   "32": {
+    "join": [
+     "01.01.⏎2024"
+    ],
+    "space": [
+     "gesetzlicher⏎deutscher",
+     "im⏎DTM+157"
+    ]
+   },
+   "33": {
+    "join": [
+     "01.01.⏎2024"
+    ],
+    "space": [
+     "gesetzlicher⏎deutscher",
+     "im⏎DTM+157"
+    ]
+   },
+   "35": {
+    "join": [],
+    "space": [
+     "DE1001⏎angegebene",
+     "vom⏎MSB"
+    ]
+   },
+   "492": {
+    "join": [],
+    "space": [
+     "aus⏎Sparte"
+    ]
+   },
+   "494": {
+    "join": [],
+    "space": [
+     "Datum⏎muss",
+     "Dokument⏎erstellt",
+     "Zeitpunkt⏎sein,",
+     "dem⏎das",
+     "ein⏎Zeitpunkt,",
+     "genannte⏎Datum",
+     "wurde,⏎oder"
+    ]
+   },
+   "495": {
+    "join": [],
+    "space": [
+     "des⏎DTM+137",
+     "≤⏎dem"
+    ]
+   },
+   "502": {
+    "join": [],
+    "space": [
+     "je⏎MWh"
+    ]
+   },
+   "503": {
+    "join": [],
+    "space": [
+     "da⏎in",
+     "immer⏎der",
+     "€/MWh⏎angegeben"
+    ]
+   },
+   "504": {
+    "join": [],
+    "space": [
+     "Hinweis:⏎Dokumentennummer",
+     "der⏎PRICAT"
+    ]
+   },
+   "505": {
+    "join": [],
+    "space": [
+     "1⏎beginnend",
+     "Positionsnummer⏎innerhalb",
+     "Programm⏎vergebene"
+    ]
+   },
+   "507": {
+    "join": [],
+    "space": [
+     "Artikelnummern⏎und",
+     "EDI@Energy⏎Codeliste",
+     "in⏎der",
+     "nur⏎Werte"
+    ]
+   },
+   "508": {
+    "join": [],
+    "space": [
+     "Artikelnummern⏎und",
+     "EDI@Energy⏎Codeliste",
+     "in⏎der",
+     "nur⏎Werte"
+    ]
+   },
+   "509": {
+    "join": [],
+    "space": [
+     "\"PRICAT⏎Codeverwendung\"",
+     "Artikel-ID⏎erlaubt,",
+     "Werte⏎aus",
+     "der⏎Artikelnummern"
+    ]
+   },
+   "510": {
+    "join": [],
+    "space": [
+     "Artikel-ID⏎erfüllen,",
+     "Bildungsvorschrift⏎der",
+     "Spalte⏎\"PRICAT",
+     "Werte⏎erlaubt,",
+     "X⏎haben",
+     "der⏎Artikelnummern"
+    ]
+   },
+   "511": {
+    "join": [],
+    "space": [
+     "Artikel-ID,⏎deren",
+     "Intervall.⏎2.",
+     "LIN⏎DE7140",
+     "SG36.⏎3.",
+     "Stelle⏎den",
+     "Wert⏎des",
+     "Ziffer⏎von",
+     "der⏎Artikel-ID,",
+     "der⏎letzten",
+     "genannte⏎Wert",
+     "hat,⏎muss",
+     "in⏎der",
+     "ist,⏎als",
+     "ist⏎der",
+     "letzte⏎Ziffer",
+     "untere⏎Wertegrenze"
+    ]
+   },
+   "512": {
+    "join": [],
+    "space": [
+     "Wert⏎gehört"
+    ]
+   },
+   "513": {
+    "join": [],
+    "space": [
+     "Codeliste⏎definiert",
+     "Die⏎anzugebende",
+     "anzugebende⏎Einheit",
+     "der⏎Codeliste"
+    ]
+   },
+   "514": {
+    "join": [],
+    "space": [
+     "00:00⏎Uhr",
+     "BGM⏎DE1001",
+     "DE7140⏎im",
+     "dann⏎muss",
+     "deutscher⏎Zeit",
+     "genannte⏎Zeitpunkt"
+    ]
+   },
+   "515": {
+    "join": [
+     "01.⏎10.2023"
+    ],
+    "space": [
+     "BGM⏎DE1001",
+     "Uhr⏎gesetzlicher",
+     "Zeit⏎sein.",
+     "der⏎hier"
+    ]
+   },
+   "516": {
+    "join": [],
+    "space": [
+     "\"Abrechnung⏎Messstellenbetrieb",
+     "3.5⏎\"Abrechnung",
+     "Artikelnummern⏎und",
+     "EDI@Energy⏎Codeliste",
+     "die⏎Sparte",
+     "in⏎dieser",
+     "nur⏎Werte"
+    ]
+   },
+   "517": {
+    "join": [],
+    "space": [
+     "\"Artikel-ID⏎für",
+     "Artikelnummern⏎und",
+     "EDI@Energy⏎Codeliste",
+     "den⏎Universalbestellprozess",
+     "die⏎Sparte",
+     "in⏎dieser",
+     "nur⏎Werte"
+    ]
+   },
+   "518": {
+    "join": [
+     "01.⏎01.2024"
+    ],
+    "space": [
+     "BGM⏎DE1001",
+     "DE7140⏎im",
+     "Uhr⏎gesetzlicher",
+     "Zeit⏎sein.",
+     "der⏎hier"
+    ]
+   },
+   "908": {
+    "join": [],
+    "space": [
+     "1⏎bis",
+     "Mögliche⏎Werte:"
+    ]
+   },
+   "912": {
+    "join": [],
+    "space": [
+     "6⏎Nachkommastellen"
+    ]
+   },
+   "929": {
+    "join": [],
+    "space": [
+     "Wert:⏎1000"
+    ]
+   },
+   "946": {
+    "join": [],
+    "space": [
+     "11⏎Nachkommastellen"
+    ]
+   }
+  }
+ },
+ "names": {
+  "join": [
+   "-⏎zeit,",
+   "BDEW-⏎Nachrichtenbeschreibun",
+   "BDEW-⏎Nachrichtenbeschreibung",
+   "Dokumenten-/⏎Nachrichtenaussteller",
+   "Dokumenten-/⏎Nachrichtendatum/-zeit",
+   "MSB-⏎Leistungen",
+   "Nachrichtenbeschreibun⏎g"
+  ],
+  "space": [
+   "&⏎Consult",
+   "(Bundesverband⏎der",
+   "(Code⏎und",
+   "/⏎Entsperren",
+   "100.000⏎kWh/a",
+   "15⏎kW]",
+   "BDEW⏎(Bundesverband",
+   "Gemeindespezifische⏎Konzessionsabgaben",
+   "Kommunikationsadresse,⏎Identifikation",
+   "Marktlokation⏎mit",
+   "Nachrichtenaussteller⏎bzw.",
+   "Netznutzung:⏎Gemeindespezifische",
+   "Netznutzung⏎ohne",
+   "Preisblatt⏎Konfigurationen",
+   "Preisblatt⏎Messstellenbetrieb",
+   "Produkt-/Leistungsbeschreibung,⏎Code",
+   "Verarbeitung,⏎Beginndatum/-zeit",
+   "Verarbeitung,⏎Endedatum/-zeit",
+   "Verbrauchseinrichtung⏎nach",
+   "]10.000⏎kWh/a;",
+   "]2.000⏎kWh/a;",
+   "]20.000⏎kWh/a;",
+   "]3.000⏎kWh/a;",
+   "]4.000⏎kWh/a;",
+   "]50.000⏎kWh/a;",
+   "]6.000⏎kWh/a;",
+   "bzw.⏎-absender",
+   "codepflegenden⏎Organisation)",
+   "der⏎Ausgleichsenergiepreise",
+   "der⏎Energie-",
+   "der⏎zugrundeliegenden",
+   "einer⏎Nachricht",
+   "einer⏎codepflegenden",
+   "einer⏎vorangegangenen",
+   "erzeugender⏎Marktlokation",
+   "gemeindespezifische⏎Konzessionsabgaben",
+   "kW;⏎100",
+   "kW;⏎30",
+   "kWh/a;⏎2.000",
+   "kWh/a]⏎mit",
+   "kW⏎mit",
+   "mit⏎iMS",
+   "mit⏎unterbrechbaren",
+   "nicht⏎verfügbar",
+   "oder⏎Zeitspanne,",
+   "optionaler⏎Ausstattung",
+   "und⏎Verzugskosten",
+   "und⏎Wasserwirtschaft",
+   "unterbrechbaren⏎Verbrauchseinrichtung",
+   "verbrauchender⏎Marktlokation",
+   "von⏎Neuanlagen",
+   "von⏎erzeugender",
+   "vorangegangenen⏎Nachricht",
+   "zugrundeliegenden⏎BDEW-"
+  ]
+ },
+ "section_names": {
+  "join": [
+   "Produktgruppen-⏎Information"
+  ],
+  "space": [
+   "Netzbetreiberindividuelle⏎Artikel-ID"
+  ]
+ }
+}
