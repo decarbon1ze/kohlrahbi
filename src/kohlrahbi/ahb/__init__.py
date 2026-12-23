@@ -16,7 +16,13 @@ from efoli import EdifactFormatVersion, get_format_of_pruefidentifikator
 from kohlrahbi.ahbtable.ahbtable import AhbTable
 from kohlrahbi.docxfilefinder import DocxFileFinder
 from kohlrahbi.enums.ahbexportfileformat import AhbExportFileFormat
-from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH, LineBreakResolver, LineBreaksOfFormat, load_decisions
+from kohlrahbi.linebreaks import (
+    DEFAULT_DECISIONS_PATH,
+    LineBreakResolver,
+    LineBreaksOfFormat,
+    load_decisions,
+    require_up_to_date_decisions,
+)
 from kohlrahbi.logger import logger
 from kohlrahbi.nestedlayout import is_nested_layout_table, nested_header_contains_pruefidentifikatoren
 from kohlrahbi.read_functions import (
@@ -358,6 +364,9 @@ def scrape_pruefis(
 ) -> None:
     """
     starts the scraping process for provided pruefi_to_file_mappings
+
+    Raises a DecisionsNotUpToDateError before it reads a document or changes the output path, if the decisions
+    file of one of the documents in ``line_break_decisions_path`` is missing, outdated or incomplete.
     """
     pruefi_to_file_mapping = get_pruefi_to_file_mapping(
         basic_input_path=basic_input_path, format_version=format_version, pruefis=pruefis
@@ -365,6 +374,11 @@ def scrape_pruefis(
     if len(pruefis) > 0:
         validated_pruefis = validate_pruefis(pruefis)
         pruefi_to_file_mapping = reduce_pruefi_to_file_mapping(pruefi_to_file_mapping, validated_pruefis)
+    documents_path = basic_input_path / "edi_energy_de" / format_version.name
+    require_up_to_date_decisions(
+        (documents_path / filename for filename in pruefi_to_file_mapping.values() if filename),
+        line_break_decisions_path,
+    )
     if clear_output_path:
         remove_vanished_pruefis(pruefi_to_file_mapping, output_path)
     for pruefi, filename in pruefi_to_file_mapping.items():

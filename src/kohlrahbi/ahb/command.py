@@ -10,6 +10,7 @@ from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 
 from kohlrahbi.cli_utils import bar_progress, prepare_command, spinner_progress
@@ -139,6 +140,19 @@ def ahb(
                 f"[yellow]Warning:[/yellow] No AHB document found for pruefidentifikator(en) "
                 f"{', '.join(not_found_pruefis)} in format version {format_version}."
             )
+
+    from kohlrahbi.linebreaks import DecisionsNotUpToDateError, require_up_to_date_decisions
+
+    documents_path = edi_energy_mirror_path / "edi_energy_de" / efv.name
+    try:
+        # before kohlrahbi reads a document or changes the output path
+        require_up_to_date_decisions(
+            (documents_path / filename for filename in pruefi_to_file_mapping.values() if filename),
+            line_break_decisions_path,
+        )
+    except DecisionsNotUpToDateError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(code=1) from error
 
     if clear_output_path:
         remove_vanished_pruefis(pruefi_to_file_mapping, output_path)

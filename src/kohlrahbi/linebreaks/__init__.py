@@ -29,6 +29,7 @@ complete: a newer kohlrahbi can find line breaks in the same document that the f
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal
@@ -291,6 +292,40 @@ def decisions_state_of(
         return "outdated"
     undecided = decisions.undecided if line_breaks is None else line_breaks.count_undecided()
     return "incomplete" if undecided else "up to date"
+
+
+class DecisionsNotUpToDateError(Exception):
+    """
+    The decisions file of an AHB document that kohlrahbi shall read is missing, outdated or incomplete.
+    ``states`` holds each of these documents with the state of its decisions file.
+    """
+
+    def __init__(self, states: dict[Path, DecisionsState]) -> None:
+        self.states = states
+        documents = "\n".join(f"  - {document_path.name}: {state}" for document_path, state in states.items())
+        super().__init__(
+            f"The line break decisions of {len(states)} AHB documents are not up to date:\n{documents}\n"
+            "'kohlrahbi linebreaks decide' decides their line breaks."
+        )
+
+
+def require_up_to_date_decisions(document_paths: Iterable[Path], decisions_path: Path = DEFAULT_DECISIONS_PATH) -> None:
+    """
+    Raises a DecisionsNotUpToDateError if the decisions file of one of the AHB documents is missing, outdated
+    or incomplete, see ``decisions_state_of``. The line breaks of such a document would get their default
+    instead of a decision, so kohlrahbi does not read it.
+    The function does not read the content of the documents, and it skips a document that does not exist.
+    """
+    states = {
+        document_path: decisions_state_of(document_path, decisions_path)
+        for document_path in sorted(set(document_paths))
+        if document_path.exists()
+    }
+    not_up_to_date: dict[Path, DecisionsState] = {
+        document_path: state for document_path, state in states.items() if state != "up to date"
+    }
+    if not_up_to_date:
+        raise DecisionsNotUpToDateError(not_up_to_date)
 
 
 _DATES_AND_ID_OF_DOCUMENT = re.compile(r"_(\d{8})_(\d{8})_(\d{8})_[a-z]{4}_(\d+)$")

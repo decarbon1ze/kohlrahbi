@@ -17,6 +17,7 @@ from kohlrahbi.linebreaks import (
     NAMES,
     ROW_BREAK,
     SECTION_NAMES,
+    DecisionsNotUpToDateError,
     LineBreak,
     LineBreakDecisions,
     LineBreakResolver,
@@ -25,6 +26,7 @@ from kohlrahbi.linebreaks import (
     decisions_state_of,
     load_decisions,
     load_decisions_of_other_versions,
+    require_up_to_date_decisions,
     sha256_of,
 )
 from kohlrahbi.linebreaks.deciders import PydanticAiDecider
@@ -972,3 +974,91 @@ class TestDecide:
         assert "stay undecided" in result.output
         assert decisions_state_of(document_path, mirror_path.parent / "decisions") == "incomplete"
         assert invoke("status", mirror_path, "--fail-on-deviation").exit_code == 1
+
+
+class TestDocumentsWithoutUpToDateDecisions:
+    """kohlrahbi does not read a document whose decisions file is missing, outdated or incomplete."""
+
+    PRUEFI = "11042"
+
+    @staticmethod
+    def document_and_decisions_path(mirror_path: Path) -> tuple[Path, Path]:
+        decisions_path = mirror_path.parent / "decisions"
+        decisions_path.mkdir(exist_ok=True)
+        return mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR, decisions_path
+
+    def invoke(self, command: str, mirror_path: Path, monkeypatch: pytest.MonkeyPatch, *arguments: str) -> Any:
+        """Runs ``kohlrahbi <command>`` for FV2610 on the mirror, with the output directory next to it."""
+        _, decisions_path = self.document_and_decisions_path(mirror_path)
+        for module in ("kohlrahbi.ahb", "kohlrahbi.conditions"):
+            monkeypatch.setattr(
+                f"{module}.get_pruefi_to_file_mapping", lambda *_, **__: {self.PRUEFI: DOCUMENT_IN_MIRROR}
+            )
+        mirror_and_output = ["-eemp", str(mirror_path), "--output-path", str(mirror_path.parent / "output")]
+        decisions = ["--line-break-decisions-path", str(decisions_path)]
+        return CliRunner().invoke(
+            app, [command, "--format-version", "FV2610", "-y", *mirror_and_output, *decisions, *arguments]
+        )
+
+    def test_each_state_but_up_to_date_raises_an_error(self, mirror_path: Path) -> None:
+        document_path, decisions_path = self.document_and_decisions_path(mirror_path)
+
+        def state_in_error() -> str:
+            with pytest.raises(DecisionsNotUpToDateError) as error:
+                require_up_to_date_decisions([document_path], decisions_path)
+            assert DOCUMENT_IN_MIRROR in str(error.value) and "linebreaks decide" in str(error.value)
+            return error.value.states[document_path]
+
+        assert state_in_error() == "missing"
+        decisions = LineBreakDecisions(document=DOCUMENT_IN_MIRROR, sha256=sha256_of(document_path), undecided=2)
+        decisions.save(decisions_path)
+        assert state_in_error() == "incomplete"
+        decisions.undecided = 0
+        decisions.save(decisions_path)
+        require_up_to_date_decisions([document_path], decisions_path)  # up to date
+        with zipfile.ZipFile(document_path, "a") as archive:
+            archive.writestr("customXml/note.txt", "a new version")
+        assert state_in_error() == "outdated"
+
+    def test_a_document_that_does_not_exist_is_skipped(self, tmp_path: Path) -> None:
+        require_up_to_date_decisions([tmp_path / "AHB_IFTSTA_2.0h.docx"], tmp_path)
+
+    @pytest.mark.parametrize(
+        "command, arguments",
+        [
+            pytest.param("ahb", ["--pruefis", PRUEFI, "--file-type", "csv"], id="ahb"),
+            pytest.param("conditions", [], id="conditions"),
+        ],
+    )
+    def test_command_stops_before_it_reads_a_document(
+        self, command: str, arguments: list[str], mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def read(path: str) -> None:
+            raise AssertionError(f"{Path(path).name} is read")
+
+        monkeypatch.setattr("docx.Document", read)
+
+        result = self.invoke(command, mirror_path, monkeypatch, *arguments)
+
+        assert result.exit_code == 1, result.output
+        output = "".join(result.output.split())  # a narrow terminal breaks the lines
+        assert f"{DOCUMENT_IN_MIRROR}:missing" in output and "kohlrahbilinebreaksdecide" in output
+        assert not [path for path in (mirror_path.parent / "output").rglob("*") if path.is_file()]
+
+    @pytest.mark.parametrize(
+        "command, arguments, written_file",
+        [
+            pytest.param("ahb", ["--pruefis", PRUEFI, "--file-type", "csv"], f"{PRUEFI}.csv", id="ahb"),
+            pytest.param("conditions", [], "conditions.json", id="conditions"),
+        ],
+    )
+    def test_command_reads_a_document_with_up_to_date_decisions(
+        self, command: str, arguments: list[str], written_file: str, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        document_path, decisions_path = self.document_and_decisions_path(mirror_path)
+        LineBreakDecisions(document=DOCUMENT_IN_MIRROR, sha256=sha256_of(document_path)).save(decisions_path)
+
+        result = self.invoke(command, mirror_path, monkeypatch, *arguments)
+
+        assert result.exit_code == 0, result.output
+        assert list((mirror_path.parent / "output").rglob(written_file))

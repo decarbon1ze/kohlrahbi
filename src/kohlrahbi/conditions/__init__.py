@@ -12,7 +12,12 @@ from kohlrahbi.ahb import extract_pruefis_from_docx, get_pruefi_to_file_mapping,
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.conditions.allgemeine_festlegungen import time_conditions
-from kohlrahbi.linebreaks import DEFAULT_DECISIONS_PATH, LineBreakResolver, load_decisions
+from kohlrahbi.linebreaks import (
+    DEFAULT_DECISIONS_PATH,
+    LineBreakResolver,
+    load_decisions,
+    require_up_to_date_decisions,
+)
 from kohlrahbi.logger import logger
 from kohlrahbi.read_functions import get_all_conditions_from_doc
 
@@ -62,6 +67,8 @@ def scrape_conditions(
 
     kohlrahbi applies the line break decisions that ``line_break_decisions_path`` holds for the version of each
     document. The function returns, for each document, the resolver with the line breaks that have no decision.
+    It raises a DecisionsNotUpToDateError before it reads a document, if the decisions file of one of the
+    documents is missing, outdated or incomplete.
 
     ``on_start`` is invoked once with the total number of files to scrape and ``on_file`` with each
     file name once it has been processed, so a caller can advance a determinate progress bar as
@@ -74,6 +81,10 @@ def scrape_conditions(
     collected_packages: AhbPackageTable = AhbPackageTable()
     line_breaks_of_document: dict[Path, LineBreakResolver] = {}
     all_format_files = find_all_files_from_all_pruefis(pruefi_to_file_mapping)
+    require_up_to_date_decisions(
+        (basic_input_path / path_to_file / file for files in all_format_files.values() for file in files),
+        line_break_decisions_path,
+    )
     if on_start is not None:
         on_start(sum(len(files) for files in all_format_files.values()))
     for edifact_format, files in all_format_files.items():

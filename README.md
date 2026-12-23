@@ -188,7 +188,7 @@ So kohlrahbi asks the model in a step of its own and stores what the model decid
 
 1. `kohlrahbi linebreaks decide` asks a model about each undecided line break, once, and writes the answers to decisions files in this repository.
 2. A person reviews the decisions files and commits them.
-3. `kohlrahbi ahb` and `kohlrahbi conditions` read the decisions files. They never call a model.
+3. `kohlrahbi ahb` and `kohlrahbi conditions` read the decisions files. They never call a model, and they stop if a document has no up-to-date decisions file.
 
 This gives three things:
 
@@ -222,9 +222,13 @@ A decision for a condition holds for this condition. A decision for a name or a 
 }
 ```
 
-A line break without a decision gets its default:
+`kohlrahbi ahb` and `kohlrahbi conditions` need the decisions of each document that they read.
+If the decisions file of one of these documents is missing, outdated or incomplete (see the states below), they name the documents and stop with exit code 1, before they read a document or write a file.
+Run `kohlrahbi linebreaks decide` for these documents first.
+
+Only a line break that an up-to-date file does not know gets a default:
 it becomes a space; only a row break after a hyphen in a condition joins.
-A decisions file whose SHA-256 differs from the document is not used.
+`status --recheck` finds these line breaks, see below.
 
 ```bash
 kohlrahbi linebreaks status -eemp ../edi_energy_mirror/
