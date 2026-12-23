@@ -41,12 +41,6 @@ from kohlrahbi.logger import logger
 ROW_BREAK = "\x1e"
 """Marks, inside the raw text of a condition, the place where the text continues in the next table row."""
 
-JOINED_BREAK = "\x1f"
-"""
-Marks, inside the raw text of a name, a line break that joins if it has no decision.
-kohlrahbi joined these breaks before there were decisions, e.g. in front of a known word ending.
-"""
-
 NAMES: Final = "names"
 """The scope of the line breaks in the names of an AHB table: the columns "Codes und Qualifier" and "Beschreibung"."""
 
@@ -90,8 +84,6 @@ class LineBreak:
     """The text after the break, up to the next whitespace."""
     is_row_break: bool
     """True if the text continues in the next table row at this break."""
-    joins_by_default: bool = False
-    """True if the break joins without a decision, see JOINED_BREAK."""
 
     @property
     def name(self) -> str:
@@ -102,10 +94,9 @@ class LineBreak:
     def default(self) -> Decision:
         """
         The decision for a break that no decisions file covers: a space.
-        Only a row break after a hyphen joins, e.g. "Messprodukt-" and "Position-Codes",
-        and a break that kohlrahbi joined before there were decisions.
+        Only a row break after a hyphen joins, e.g. "Messprodukt-" and "Position-Codes".
         """
-        if self.joins_by_default or (self.is_row_break and self.left.endswith("-")):
+        if self.is_row_break and self.left.endswith("-"):
             return "join"
         return "space"
 
@@ -120,15 +111,8 @@ def split_at_line_breaks(raw_text: str) -> list[str | LineBreak]:
     for index, part in enumerate(parts):
         if index % 2 == 0:
             pieces.append(part)
-        elif "\n" in part or ROW_BREAK in part or JOINED_BREAK in part:
-            pieces.append(
-                LineBreak(
-                    left=parts[index - 1],
-                    right=parts[index + 1],
-                    is_row_break=ROW_BREAK in part,
-                    joins_by_default=JOINED_BREAK in part,
-                )
-            )
+        elif "\n" in part or ROW_BREAK in part:
+            pieces.append(LineBreak(left=parts[index - 1], right=parts[index + 1], is_row_break=ROW_BREAK in part))
         else:
             pieces.append(" ")
     return pieces
@@ -492,15 +476,13 @@ class LineBreaksOfFormat:
         """Returns the name of a data element, a code or a segment group as running text."""
         return self.line_breaks.to_running_text(NAMES, "", raw_text)
 
-    def continue_name(self, name: str, next_line: str, joins_by_default: bool = False) -> str:
+    def continue_name(self, name: str, next_line: str) -> str:
         """
         Returns a name together with the line that continues it in the next table row, as running text.
         ``name`` and ``next_line`` are texts that ``name_to_running_text`` or this method returned.
-        ``joins_by_default`` tells whether the line break in front of the line joins if it has no decision.
         """
-        line_break = JOINED_BREAK if joins_by_default else "\n"
         raw_name, raw_next_line = (self.line_breaks.raw_text_of(NAMES, "", text) for text in (name, next_line))
-        return self.name_to_running_text(raw_name + line_break + raw_next_line)
+        return self.name_to_running_text(f"{raw_name}\n{raw_next_line}")
 
     def section_name_to_running_text(self, raw_text: str) -> str:
         """Returns the section name as running text."""

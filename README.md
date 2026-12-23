@@ -222,8 +222,8 @@ A decision for a condition holds for this condition. A decision for a name or a 
 }
 ```
 
-A line break without a decision gets its default, so a document without decisions gives the same output as before:
-it becomes a space; a row break after a hyphen in a condition joins, and a line break in a name in front of a single letter or a known word ending (`Messlokationsänderun⏎g vom NB`).
+A line break without a decision gets its default:
+it becomes a space; only a row break after a hyphen in a condition joins.
 A decisions file whose SHA-256 differs from the document is not used.
 
 ```bash

@@ -6,7 +6,6 @@ from docx.shared import Length, Twips
 
 from kohlrahbi.docxtablecells import BodyCell
 from kohlrahbi.linebreaks import (
-    JOINED_BREAK,
     NAMES,
     LineBreak,
     LineBreakDecisions,
@@ -334,7 +333,7 @@ class TestBodyCell:
                         "Segment": [""],
                         "Datenelement": [""],
                         "Segment ID": [""],
-                        "Codes und Qualifier": ["ORDERS"],
+                        "Codes und Qualifier": ["ORDER S"],  # without a decision the line break is a space
                         "Beschreibung": ["Bestellung"],
                         "17001": ["X"],
                         "Bedingung": [""],
@@ -401,17 +400,17 @@ class TestBodyCell:
 
         df = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, line_breaks)
 
-        # a line break is a space; in front of a known word ending ("g") it is nothing
+        # each line break is a space
         assert list(df["Codes und Qualifier"]) == [
             "Versionsnummer der zugrundeliegenden BDEW- Nachrichtenbeschrei bung",
             "Z38",
         ]
-        assert list(df["Beschreibung"]) == ["", "Messlokationsänderung vom NB"]
+        assert list(df["Beschreibung"]) == ["", "Messlokationsänderun g vom NB"]
         assert list(df["17001"]) == ["X", "X"]
         assert line_breaks.line_breaks.undecided == {
             (NAMES, ""): {
                 "Versionsnummer der zugrundeliegenden BDEW-\nNachrichtenbeschrei\nbung": None,
-                f"Messlokationsänderun{JOINED_BREAK}g vom NB": None,
+                "Messlokationsänderun\ng vom NB": None,
             }
         }
         without_line_breaks = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, None)
@@ -421,7 +420,7 @@ class TestBodyCell:
         decisions = LineBreakDecisions(document="AHB_ORDERS_1.1a.docx", sha256="abc")
         decisions.decide(NAMES, "", LineBreak("BDEW-", "Nachrichtenbeschrei", False), "join")
         decisions.decide(NAMES, "", LineBreak("Nachrichtenbeschrei", "bung", False), "join")
-        decisions.decide(NAMES, "", LineBreak("Messlokationsänderun", "g", False), "space")
+        decisions.decide(NAMES, "", LineBreak("Messlokationsänderun", "g", False), "join")
         line_breaks = LineBreaksOfFormat(LineBreakResolver(decisions), "ORDERS")
 
         df = self.parse_name_in_three_lines(get_ahb_table_with_multiple_paragraphs, line_breaks)
@@ -430,5 +429,5 @@ class TestBodyCell:
             "Versionsnummer der zugrundeliegenden BDEW-Nachrichtenbeschreibung",
             "Z38",
         ]
-        assert list(df["Beschreibung"]) == ["", "Messlokationsänderun g vom NB"]
+        assert list(df["Beschreibung"]) == ["", "Messlokationsänderung vom NB"]
         assert not line_breaks.line_breaks.undecided

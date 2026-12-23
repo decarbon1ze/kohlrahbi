@@ -14,7 +14,6 @@ from kohlrahbi import ahb, app, read_functions
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.linebreaks import (
-    JOINED_BREAK,
     NAMES,
     ROW_BREAK,
     SECTION_NAMES,
@@ -207,8 +206,8 @@ class TestNames:
         "raw_name, expected",
         [
             pytest.param("Nachrichten-\nReferenznummer", "Nachrichten- Referenznummer", id="line break"),
-            pytest.param(f"Gültigkeit, Beginndatu{JOINED_BREAK}m", "Gültigkeit, Beginndatum", id="joined line break"),
-            pytest.param(f"Ad- {JOINED_BREAK} hoc-Steuerkanal", "Ad-hoc-Steuerkanal", id="spaces at the line break"),
+            pytest.param("Gültigkeit, Beginndatu\nm", "Gültigkeit, Beginndatu m", id="line break inside a word"),
+            pytest.param("Ad- \n hoc-Steuerkanal", "Ad- hoc-Steuerkanal", id="spaces at the line break"),
         ],
     )
     def test_default_of_an_undecided_line_break(self, raw_name: str, expected: str) -> None:
@@ -275,8 +274,8 @@ class TestNames:
             "Erforderliches Produkt Ad-hoc-Steuerkanal"
         )
         assert line_breaks.continue_section_name("Nachrichten-", "Endesegment") == "Nachrichten- Endesegment"
-        assert LineBreaksOfFormat.without_decisions().continue_name("Messlokationsänderun", "g vom NB", True) == (
-            "Messlokationsänderung vom NB"
+        assert LineBreaksOfFormat.without_decisions().continue_name("Messlokationsänderun", "g vom NB") == (
+            "Messlokationsänderun g vom NB"
         )
 
     def test_the_name_of_a_line_break_does_not_depend_on_the_decisions_in_the_next_row(self) -> None:
@@ -370,8 +369,7 @@ class TestNames:
         document_path.write_bytes(b"content")
         line_breaks = LineBreaksOfFormat(LineBreakResolver(load_decisions(document_path, tmp_path)), "IFTSTA")
         line_breaks.name_to_running_text("Status-\nmeldung an\nden NB")
-        # the same line break, once as a break that joins by default
-        line_breaks.name_to_running_text(f"Status-{JOINED_BREAK}meldung an den\nLF")
+        line_breaks.name_to_running_text("Status-\nmeldung an den\nLF")  # the same line break in another name
 
         proposal = propose_decisions({document_path: line_breaks.line_breaks}, FakeDecider([["JS", "SS"]]), tmp_path)
 
@@ -411,8 +409,7 @@ class TestLineBreaksOfAhbTables:
 
         names = line_breaks.undecided[(NAMES, "")]
         assert "Netzanschluss-\nStammdaten" in names
-        # kohlrahbi joins a line break in front of a single letter if it has no decision
-        assert f"Versionsnummer der\nzugrundeliegenden\nBDEW-\nNachrichtenbeschreibun{JOINED_BREAK}g" in names
+        assert "Versionsnummer der\nzugrundeliegenden\nBDEW-\nNachrichtenbeschreibun\ng" in names
         assert "Datum zum geplanten\nLeistungsbeginn" in line_breaks.undecided[(SECTION_NAMES, "")]
         assert line_breaks.count_undecided("names") > 0 and line_breaks.count_undecided("section_names") > 0
 

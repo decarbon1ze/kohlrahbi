@@ -207,8 +207,7 @@ def status(
     release and after a change of the code that reads the documents.
 
     The texts are the conditions, the names (of data elements, codes and segment groups) and the section names.
-    A line break without a decision gets its default: a space. A row break after a hyphen in a condition joins,
-    and a line break in front of a known word ending in a name.
+    A line break without a decision gets its default: a space. Only a row break after a hyphen in a condition joins.
     "Differs from default" counts the decisions that change a text.
     """
     setup_logging(verbose=verbose)

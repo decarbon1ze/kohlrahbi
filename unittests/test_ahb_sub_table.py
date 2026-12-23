@@ -156,7 +156,6 @@ class TestRowThatContinuesAfterAPageBreak:
         [
             pytest.param("vom NB an MSB", "Messlokationsänderu vom NB an MSB", id="space"),
             pytest.param("ng vom NB", "Messlokationsänderu ng vom NB", id="word that continues"),
-            pytest.param("ung vom NB", "Messlokationsänderuung vom NB", id="known word ending"),
         ],
     )
     def test_line_break_of_a_name_gets_its_default_without_a_decision(self, beschreibung: str, expected: str) -> None:

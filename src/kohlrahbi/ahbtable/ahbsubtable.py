@@ -15,11 +15,7 @@ from pydantic import BaseModel, ConfigDict
 
 from kohlrahbi.ahbtable.ahbcondtions import split_into_definitions
 from kohlrahbi.ahbtable.ahbtablerow import AhbTableRow
-from kohlrahbi.docxtablecells.bodycell import (
-    INDEX_OF_CODES_AND_QUALIFIER_COLUMN,
-    INDEXES_OF_NAME_COLUMNS,
-    starts_with_known_suffix,
-)
+from kohlrahbi.docxtablecells.bodycell import INDEX_OF_CODES_AND_QUALIFIER_COLUMN, INDEXES_OF_NAME_COLUMNS
 from kohlrahbi.enums import RowType
 from kohlrahbi.linebreaks import ROW_BREAK, LineBreaksOfFormat
 from kohlrahbi.nestedlayout import NestedTableLayout, is_nested_layout_table
@@ -208,19 +204,16 @@ class AhbSubTable(BaseModel):
         """
         Add a text to the last row of the dataframe.
         The text continues the text of the row in a new line. In a name ``line_breaks`` decides whether this line
-        break becomes a space or nothing. Without a decision it becomes a space, or nothing in front of a known
-        word ending.
+        break becomes a space or nothing. Without a decision it becomes a space.
         """
         if len(text) == 0:
             return
         existing_text = cast(str, ahb_table_dataframe.iat[row_index, column_index])
-        joins = starts_with_known_suffix(text)
         if len(existing_text) > 0 and column_index in INDEXES_OF_NAME_COLUMNS and text.strip():
             line_breaks = line_breaks or LineBreaksOfFormat.without_decisions()
-            name = line_breaks.continue_name(existing_text, text, joins_by_default=joins)
-            ahb_table_dataframe.iat[row_index, column_index] = name
+            ahb_table_dataframe.iat[row_index, column_index] = line_breaks.continue_name(existing_text, text)
             return
-        if len(existing_text) > 0 and not joins:
+        if len(existing_text) > 0:
             text = " " + text
         ahb_table_dataframe.iat[row_index, column_index] = existing_text + text
 
