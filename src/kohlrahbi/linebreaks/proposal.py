@@ -163,8 +163,8 @@ def propose_decisions(
     A text whose answer does not fit is asked again in a request of its own, for at most ``retry_rounds`` rounds.
     If a request raises an error or the user stops the run, the decisions file of the current document still
     gets the answers so far, so the next run asks only for the rest.
-    ``line_breaks_of_document`` comes from ``scrape_conditions``; ``read_line_breaks_of_ahb_tables`` adds the
-    line breaks of the names and the section names to it. ``on_batch`` is invoked after each request.
+    The resolver of each document has read the whole document, see ``read_line_breaks_of_document``.
+    A document without an undecided line break gets no file. ``on_batch`` is invoked after each request.
     """
     proposal = Proposal()
     for line_breaks in line_breaks_of_document.values():
@@ -187,5 +187,5 @@ def propose_decisions(
                 )
         finally:
             _apply(answers, decisions, proposal)
-            proposal.files.append(decisions.save(decisions_path))
+            proposal.files.append(line_breaks.save_decisions(decisions_path))
     return proposal

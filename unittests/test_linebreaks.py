@@ -1,5 +1,7 @@
 import json
+import shutil
 import sys
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +23,7 @@ from kohlrahbi.linebreaks import (
     LineBreakResolver,
     LineBreaksOfFormat,
     decisions_file_of,
+    decisions_state_of,
     load_decisions,
     load_decisions_of_other_versions,
     sha256_of,
@@ -634,20 +637,51 @@ class TestCarryOver:
         assert line_breaks.count_undecided() == 0
 
 
-class TestDeciders:
-    ARGUMENTS = ["linebreaks", "decide", "--format-version", "FV2610", "--model", "claude-agent:claude-opus-5-5"]
+DOCUMENT_IN_MIRROR = "AHB_UTILMD_S2.1_20261001_99991231_20261001_ooox_12345.docx"
 
-    def test_decide_stops_before_the_scrape_if_pydantic_ai_is_missing(
-        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+
+@pytest.fixture
+def mirror_path(tmp_path: Path) -> Path:
+    """A mirror with one AHB document that stands in two format versions."""
+    for format_version in ("FV2604", "FV2610"):
+        directory = tmp_path / "mirror" / "edi_energy_de" / format_version
+        directory.mkdir(parents=True)
+        shutil.copy(TestLineBreaksOfAhbTables.DOCUMENT, directory / DOCUMENT_IN_MIRROR)
+    return tmp_path / "mirror"
+
+
+def invoke(command: str, mirror_path: Path, *arguments: str) -> Any:
+    """Runs ``kohlrahbi linebreaks <command>`` on the mirror, with a decisions directory next to it."""
+    decisions_path = mirror_path.parent / "decisions"
+    return CliRunner().invoke(
+        app, ["linebreaks", command, "-eemp", str(mirror_path), "--decisions-path", str(decisions_path), *arguments]
+    )
+
+
+def no_document_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    def read(document_path: Path, _: LineBreakResolver) -> None:
+        raise AssertionError(f"{document_path.name} is read")
+
+    monkeypatch.setattr("kohlrahbi.conditions.read_line_breaks_of_document", read)
+
+
+class TestDeciders:
+    MODEL = ("--model", "claude-agent:claude-opus-5-5")
+
+    def test_decide_stops_before_it_reads_a_document_if_pydantic_ai_is_missing(
+        self, monkeypatch: pytest.MonkeyPatch, mirror_path: Path
     ) -> None:
         monkeypatch.setitem(sys.modules, "pydantic_ai", None)  # the import of pydantic_ai fails
+        no_document_is_read(monkeypatch)
 
-        result = CliRunner().invoke(app, [*self.ARGUMENTS, "-eemp", str(tmp_path)])
+        result = invoke("decide", mirror_path, *self.MODEL)
 
         assert result.exit_code == 1
         assert "kohlrahbi[ai]" in result.output
 
-    def test_decide_names_the_package_that_a_model_needs(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    def test_decide_names_the_package_that_a_model_needs(
+        self, monkeypatch: pytest.MonkeyPatch, mirror_path: Path
+    ) -> None:
         def package_is_missing(_: str) -> None:
             raise ImportError(
                 'Please install the `claude-agent-sdk` package: `pip install "pydantic-ai-slim[claude-agent]"`'
@@ -655,7 +689,7 @@ class TestDeciders:
 
         monkeypatch.setattr("kohlrahbi.linebreaks.deciders.PydanticAiDecider", package_is_missing)
 
-        result = CliRunner().invoke(app, [*self.ARGUMENTS, "-eemp", str(tmp_path)])
+        result = invoke("decide", mirror_path, *self.MODEL)
 
         assert result.exit_code == 1
         assert "pydantic-ai-slim[claude-agent]" in result.output
@@ -690,3 +724,254 @@ class TestDeciders:
             raise ConnectionError("no route to the provider")
 
         assert PydanticAiDecider(function.FunctionModel(failing_request)).decide(["a⟦1⟧b", "d⟦1⟧e"]) == [None, None]
+
+
+class AlwaysSpaceDecider:
+    """Decides every line break as a space."""
+
+    def __init__(self) -> None:
+        self.requests = 0
+
+    def decide(self, marked_texts: list[str]) -> list[str | None]:
+        self.requests += 1
+        return ["S" * marked_text.count("⟦") for marked_text in marked_texts]
+
+
+class TestDecisionsState:
+    def test_state_of_the_decisions_file_of_a_document(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"first version")
+        assert decisions_state_of(document_path, tmp_path) == "missing"
+
+        line_breaks = LineBreakResolver(load_decisions(document_path, tmp_path))
+        line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+        line_breaks.save_decisions(tmp_path)
+        assert decisions_state_of(document_path, tmp_path) == "incomplete"
+        assert json.loads(decisions_file_of(document_path, tmp_path).read_text(encoding="utf-8"))["undecided"] == 3
+
+        propose_decisions({document_path: line_breaks}, FakeDecider([["JSJ"]]), tmp_path)
+        assert decisions_state_of(document_path, tmp_path) == "up to date"
+        assert "undecided" not in json.loads(decisions_file_of(document_path, tmp_path).read_text(encoding="utf-8"))
+
+        document_path.write_bytes(b"second version")
+        assert decisions_state_of(document_path, tmp_path) == "outdated"
+
+    def test_a_text_without_a_fitting_answer_leaves_the_file_incomplete(self, tmp_path: Path) -> None:
+        document_path = tmp_path / "AHB_IFTSTA_2.0h.docx"
+        document_path.write_bytes(b"content")
+        line_breaks = LineBreakResolver(load_decisions(document_path, tmp_path))
+        line_breaks.to_running_text("IFTSTA", "155", RAW_TEXT)
+
+        propose_decisions({document_path: line_breaks}, FakeDecider([[None]]), tmp_path, retry_rounds=0)
+
+        assert decisions_state_of(document_path, tmp_path) == "incomplete"
+        assert load_decisions(document_path, tmp_path).undecided == 3
+
+
+class NotAsked:
+    def decide(self, marked_texts: list[str]) -> list[str | None]:
+        raise AssertionError(f"the model is asked for {marked_texts}")
+
+
+def use(decider: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("kohlrahbi.linebreaks.deciders.PydanticAiDecider", lambda _: decider)
+
+
+def no_model_is_needed(monkeypatch: pytest.MonkeyPatch) -> None:
+    def create_decider(_: str) -> None:
+        raise AssertionError("the command asks for a model")
+
+    monkeypatch.setattr("kohlrahbi.linebreaks.deciders.PydanticAiDecider", create_decider)
+
+
+def save_decisions_without_a_decision(mirror_path: Path) -> Path:
+    """
+    Writes a decisions file that fits the checksum of the document and states no undecided line break,
+    although the document has some: like a file from before kohlrahbi found these line breaks.
+    """
+    document_path = mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR
+    LineBreakDecisions(document=DOCUMENT_IN_MIRROR, sha256=sha256_of(document_path)).save(
+        mirror_path.parent / "decisions"
+    )
+    return document_path
+
+
+class TestStatus:
+    """``kohlrahbi linebreaks status`` on a mirror with one AHB document in two format versions."""
+
+    def test_the_deviating_documents_are_listed_without_reading_a_document(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        no_document_is_read(monkeypatch)
+
+        result = invoke("status", mirror_path)
+
+        assert result.exit_code == 0, result.output
+        assert "missing" in result.output
+        assert "FV2604, FV2610" in result.output  # the document of two format versions is one document
+        assert "1 of 1 AHB documents deviate" in result.output
+        assert not (mirror_path.parent / "decisions").exists()
+        assert invoke("status", mirror_path, "--fail-on-deviation").exit_code == 1
+
+    def test_only_the_given_format_versions_are_checked(self, mirror_path: Path) -> None:
+        result = invoke("status", mirror_path, "--format-version", "FV2610")
+        assert "FV2604" not in result.output and "FV2610" in result.output
+
+        result = invoke("status", mirror_path, "--format-version", "FV2510")
+        assert result.exit_code == 1
+        assert "does not exist" in result.output
+
+    def test_recheck_reads_the_documents_and_counts_their_line_breaks(self, mirror_path: Path) -> None:
+        result = invoke("status", mirror_path, "--recheck")
+
+        assert result.exit_code == 0, result.output
+        assert "section names" in result.output and "missing" in result.output
+        assert "1 of 1 AHB documents deviate" in result.output
+        assert not (mirror_path.parent / "decisions").exists()  # status writes no file
+        # --fail-on-undecided reads the documents too
+        assert invoke("status", mirror_path, "--fail-on-undecided").exit_code == 1
+
+    def test_only_recheck_finds_the_undecided_line_breaks_of_a_file_that_looks_complete(
+        self, mirror_path: Path
+    ) -> None:
+        document_path = save_decisions_without_a_decision(mirror_path)
+        assert decisions_state_of(document_path, mirror_path.parent / "decisions") == "up to date"
+
+        result = invoke("status", mirror_path, "--fail-on-deviation")
+        assert result.exit_code == 0, result.output
+        assert "are up to date" in result.output and "reads no document" in result.output
+
+        result = invoke("status", mirror_path, "--recheck", "--fail-on-deviation")
+        assert result.exit_code == 1
+        assert "incomplete" in result.output
+        assert "decide --recheck" in result.output
+
+
+class TestDecide:
+    """``kohlrahbi linebreaks decide`` on a mirror with one AHB document in two format versions."""
+
+    MODEL = ("--model", "claude-agent:claude-opus-5-5")
+
+    def test_a_deviating_document_gets_its_decisions_and_is_not_read_again(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        decider = AlwaysSpaceDecider()
+        use(decider, monkeypatch)
+        document_path = mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR
+        decisions_path = mirror_path.parent / "decisions"
+
+        result = invoke("decide", mirror_path, *self.MODEL)
+
+        assert result.exit_code == 0, result.output
+        assert decisions_state_of(document_path, decisions_path) == "up to date"
+        decisions = load_decisions(document_path, decisions_path)
+        assert decisions.count("space") > 0 and decisions.count("join") == 0
+        assert decider.requests > 0
+        assert decisions_file_of(document_path, decisions_path).name in result.output.replace("\n", "")
+        assert invoke("status", mirror_path, "--fail-on-undecided", "--fail-on-deviation").exit_code == 0
+
+        no_model_is_needed(monkeypatch)
+        no_document_is_read(monkeypatch)
+        result = invoke("decide", mirror_path, *self.MODEL)
+        assert result.exit_code == 0
+        assert "up to date" in result.output
+
+    def test_only_the_documents_of_the_given_format_versions_are_decided(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        use(AlwaysSpaceDecider(), monkeypatch)
+        other_document = "AHB_IFTSTA_2.1_20261001_99991231_20261001_ooox_12162.docx"
+        shutil.copy(TestLineBreaksOfAhbTables.DOCUMENT, mirror_path / "edi_energy_de" / "FV2604" / other_document)
+
+        result = invoke("decide", mirror_path, *self.MODEL, "--format-version", "FV2610")
+
+        assert result.exit_code == 0, result.output
+        decisions_path = mirror_path.parent / "decisions"
+        assert [path.stem for path in decisions_path.iterdir()] == [Path(DOCUMENT_IN_MIRROR).stem]
+
+    def test_only_recheck_decides_the_line_breaks_of_a_file_that_looks_complete(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        document_path = save_decisions_without_a_decision(mirror_path)
+        decisions_path = mirror_path.parent / "decisions"
+        no_model_is_needed(monkeypatch)
+        assert invoke("decide", mirror_path, *self.MODEL).exit_code == 0
+        assert load_decisions(document_path, decisions_path).count("space") == 0
+
+        use(AlwaysSpaceDecider(), monkeypatch)
+        result = invoke("decide", mirror_path, *self.MODEL, "--recheck")
+
+        assert result.exit_code == 0, result.output
+        assert load_decisions(document_path, decisions_path).count("space") > 0
+        assert invoke("status", mirror_path, "--recheck", "--fail-on-deviation").exit_code == 0
+
+    def test_recheck_does_not_change_a_file_that_is_complete(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        use(AlwaysSpaceDecider(), monkeypatch)
+        assert invoke("decide", mirror_path, *self.MODEL).exit_code == 0
+        document_path = mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR
+        file_path = decisions_file_of(document_path, mirror_path.parent / "decisions")
+        content = file_path.read_bytes()
+
+        use(NotAsked(), monkeypatch)
+        result = invoke("decide", mirror_path, *self.MODEL, "--recheck")
+
+        assert result.exit_code == 0, result.output
+        assert "No decisions file changed" in result.output
+        assert file_path.read_bytes() == content
+
+    def test_a_document_without_line_breaks_gets_a_file_and_is_not_read_again(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        use(NotAsked(), monkeypatch)
+        monkeypatch.setattr("kohlrahbi.conditions.read_line_breaks_of_document", lambda *_: None)
+        document_path = mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR
+
+        result = invoke("decide", mirror_path, *self.MODEL)
+
+        assert result.exit_code == 0, result.output
+        assert decisions_state_of(document_path, mirror_path.parent / "decisions") == "up to date"
+        no_document_is_read(monkeypatch)
+        assert invoke("decide", mirror_path, *self.MODEL).exit_code == 0
+
+    def test_a_changed_document_keeps_the_decisions_that_still_fit(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        use(AlwaysSpaceDecider(), monkeypatch)
+        decisions_path = mirror_path.parent / "decisions"
+        assert invoke("decide", mirror_path, *self.MODEL).exit_code == 0
+        document_paths = [
+            mirror_path / "edi_energy_de" / version / DOCUMENT_IN_MIRROR for version in ("FV2604", "FV2610")
+        ]
+        before = load_decisions(document_paths[0], decisions_path)
+        for document_path in document_paths:  # the same document with another checksum
+            with zipfile.ZipFile(document_path, "a") as archive:
+                archive.writestr("customXml/note.txt", "a new version")
+        assert decisions_state_of(document_paths[0], decisions_path) == "outdated"
+        assert "outdated" in invoke("status", mirror_path).output
+
+        use(NotAsked(), monkeypatch)  # the old file decides each line break
+        result = invoke("decide", mirror_path, *self.MODEL)
+
+        assert result.exit_code == 0, result.output
+        after = load_decisions(document_paths[0], decisions_path)
+        assert after.sha256 != before.sha256 and after.sha256 == sha256_of(document_paths[0])
+        assert after.model_dump(exclude={"sha256"}) == before.model_dump(exclude={"sha256"})
+
+    def test_a_document_with_undecided_line_breaks_stays_incomplete(
+        self, mirror_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        class NoAnswer:
+            def decide(self, marked_texts: list[str]) -> list[str | None]:
+                return [None] * len(marked_texts)
+
+        use(NoAnswer(), monkeypatch)
+        document_path = mirror_path / "edi_energy_de" / "FV2610" / DOCUMENT_IN_MIRROR
+
+        result = invoke("decide", mirror_path, *self.MODEL, "--batch-size", "1000")
+
+        assert result.exit_code == 0, result.output
+        assert "stay undecided" in result.output
+        assert decisions_state_of(document_path, mirror_path.parent / "decisions") == "incomplete"
+        assert invoke("status", mirror_path, "--fail-on-deviation").exit_code == 1

@@ -108,7 +108,7 @@ kohlrahbi --help
 | -------------------------------- | ------------------------------------------------------------ |
 | `kohlrahbi ahb`                  | Extract AHB tables from `.docx` files                        |
 | `kohlrahbi conditions`           | Extract conditions and packages from `.docx` files           |
-| `kohlrahbi linebreaks status`    | Show which line breaks of conditions and names have a decision |
+| `kohlrahbi linebreaks status`    | Show which AHB documents deviate from their line break decisions, and which line breaks have a decision |
 | `kohlrahbi linebreaks decide`    | Let an AI model decide the undecided line breaks and store its decisions |
 | `kohlrahbi context`              | Export the explanatory text around the AHB tables (for agents) |
 | `kohlrahbi changehistory docx`   | Extract change histories from `.docx` files                  |
@@ -227,18 +227,53 @@ it becomes a space; a row break after a hyphen in a condition joins, and a line 
 A decisions file whose SHA-256 differs from the document is not used.
 
 ```bash
-kohlrahbi linebreaks status -eemp ../edi_energy_mirror/ --format-version FV2610
-kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --format-version FV2610 --model claude-agent:claude-opus-5-5
+kohlrahbi linebreaks status -eemp ../edi_energy_mirror/
+kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --model claude-agent:claude-opus-5-5
 ```
 
-`status` lists the decided and undecided line breaks of each document, for each kind of text; with `--fail-on-undecided` it exits with code 1 if one is undecided.
-A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change a text.
-`decide` decides each undecided line break and writes the decisions files.
+`status` reports and writes no file. `decide` is the only command that writes the decisions files.
+Both take the documents of all format versions of the mirror, or of the ones you give with `--format-version` (once for each format version).
+
+`status` compares the SHA-256 of each AHB document with its decisions file and lists the documents that deviate.
+It reads no document, so it takes seconds:
+
+| State of the decisions file | Meaning |
+| --------------------------- | ------- |
+| up to date | the file has the SHA-256 of the document, and the run that wrote it left no line break undecided |
+| missing | the document has no decisions file, e.g. a new version in the mirror |
+| outdated | the file has another SHA-256: the document changed under the same name |
+| incomplete | the file has the SHA-256 of the document, but states undecided line breaks (`"undecided": 12`): a run was stopped, or texts got no answer that fits |
+
+With `--fail-on-deviation` it exits with code 1 if a document deviates, e.g. in a CI job after an update of the mirror.
+
+`decide` reads the documents that deviate, decides each undecided line break and writes the decisions files. It skips a document whose file is up to date.
 A new version of a document starts without decisions. If the file of another version of the same document has a decision for the same text and the same line break, `decide` carries it over.
 It asks a model for the line breaks that are left.
 An answer that does not fit its text is rejected, and `decide` asks for this text again, in a request of its own.
-If no answer fits after three rounds, or a round brings no new answer, the line breaks of the text stay undecided.
-Review the joins in the changed files before you commit them.
+If no answer fits after three rounds, or a round brings no new answer, the line breaks of the text stay undecided and the file stays incomplete.
+A document without a line break gets a file too, so the next run does not read it again.
+An outdated file is replaced; the decisions that still fit the changed document are carried over.
+`decide` lists the files that it changed. Review the joins in them before you commit them.
+
+#### Read every document with `--recheck`
+
+The SHA-256 tells that a document did not change. It does not tell that its decisions are complete.
+After a change of the code that reads the documents, kohlrahbi can find line breaks in a document that its decisions file does not know: the file still looks up to date.
+The same holds for a file that you changed by hand.
+Only a read of the document finds these line breaks, so both commands have the option `--recheck`:
+
+```bash
+kohlrahbi linebreaks status -eemp ../edi_energy_mirror/ --format-version FV2610 --recheck
+kohlrahbi linebreaks decide -eemp ../edi_energy_mirror/ --format-version FV2610 --recheck --model claude-agent:claude-opus-5-5
+```
+
+`status --recheck` reads every document. It lists the decided and undecided line breaks of each document, for each kind of text, and takes the state of a decisions file from the line breaks that the document has now.
+A decision records that a line break was checked, so most decisions agree with the default. The column "Differs from default" counts the ones that change a text.
+With `--fail-on-undecided` it exits with code 1 if a line break is undecided; this option reads every document too.
+`decide --recheck` reads every document and decides the line breaks that it finds. A file whose decisions are complete stays as it is.
+
+Run `status --fail-on-undecided` before a release and after each change of the code that reads the documents.
+The run without `--recheck` is the fast check for new and changed documents; the read is the check that counts.
 
 `--model` takes the name of a [Pydantic AI](https://ai.pydantic.dev/) model. The part before the colon selects the provider:
 

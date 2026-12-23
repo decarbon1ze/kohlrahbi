@@ -18,6 +18,12 @@ A decision for a condition holds for the condition with this key in this EDIFACT
 A new version of a document starts without decisions. ``decide`` first carries over the decisions that the file
 of another version of the same document holds for the same text and the same break, and asks the model only
 for the rest.
+
+``decide`` finds the documents that need this without reading them: it compares the SHA-256 of each document with
+its decisions file and reads only the documents whose file is missing, belongs to another content or records
+line breaks without a decision. The SHA-256 tells that a document did not change, not that its decisions are
+complete: a newer kohlrahbi can find line breaks in the same document that the file does not know. So
+``decide --recheck`` and ``status --recheck`` read every document.
 """
 
 import hashlib
@@ -151,6 +157,11 @@ class LineBreakDecisions(BaseModel):
     """The file name of the AHB document."""
     sha256: str
     """The SHA-256 of the document file. The decisions hold only for this content."""
+    undecided: int = 0
+    """
+    The number of line breaks of the document that had no decision when a run wrote the file, e.g. because the
+    run was stopped or an answer did not fit its text. A file with undecided line breaks is incomplete.
+    """
     conditions: dict[str, dict[str, DecidedLineBreaks]] = Field(default_factory=dict)
     """The decisions for the condition texts, by EDIFACT format and condition key."""
     names: DecidedLineBreaks = Field(default_factory=DecidedLineBreaks)
@@ -212,7 +223,8 @@ class LineBreakDecisions(BaseModel):
         """
         Writes the decisions to their file in the decisions directory and returns its path.
         The file is sorted, so that two runs with the same decisions write the same bytes.
-        It states the names and the section names only if it has a decision for them.
+        It states the names and the section names only if it has a decision for them, and the number of
+        undecided line breaks only if there are some.
         """
         conditions = {
             edifact_format: {
@@ -221,7 +233,10 @@ class LineBreakDecisions(BaseModel):
             }
             for edifact_format, of_format in sorted(self.conditions.items())
         }
-        content: dict[str, object] = {"document": self.document, "sha256": self.sha256, "conditions": conditions}
+        content: dict[str, object] = {"document": self.document, "sha256": self.sha256}
+        if self.undecided:
+            content["undecided"] = self.undecided
+        content["conditions"] = conditions
         for scope, decided in ((NAMES, self.names), (SECTION_NAMES, self.section_names)):
             if decided.join or decided.space:
                 content[scope] = decided.sorted()
@@ -259,6 +274,39 @@ def load_decisions(document_path: Path, decisions_path: Path = DEFAULT_DECISIONS
             document_path.name,
         )
     return LineBreakDecisions(document=document_path.name, sha256=sha256)
+
+
+DecisionsState = Literal["up to date", "incomplete", "outdated", "missing"]
+"""How the decisions file of an AHB document fits the document, see ``decisions_state_of``."""
+
+
+def decisions_state_of(
+    document_path: Path,
+    decisions_path: Path = DEFAULT_DECISIONS_PATH,
+    line_breaks: "LineBreakResolver | None" = None,
+) -> DecisionsState:
+    """
+    Compares an AHB document with its decisions file:
+
+    - "missing": the document has no decisions file.
+    - "outdated": the SHA-256 of the file differs from the document, so it belongs to another content.
+    - "incomplete": the file belongs to the document, but line breaks have no decision.
+    - "up to date": the file belongs to the document, and no line break is undecided.
+
+    Without ``line_breaks`` the function does not read the content of the document: it trusts the number of
+    undecided line breaks that the file records. This number is from the run that wrote the file, so a document
+    can have undecided line breaks that the file does not know, e.g. the ones that a newer kohlrahbi finds.
+    ``line_breaks`` is the resolver that read the whole document with the decisions of the file. With it the
+    function counts the line breaks that the document has now.
+    """
+    file_path = decisions_file_of(document_path, decisions_path)
+    if not file_path.exists():
+        return "missing"
+    decisions = LineBreakDecisions.model_validate_json(file_path.read_text(encoding="utf-8"))
+    if decisions.sha256 != sha256_of(document_path):
+        return "outdated"
+    undecided = decisions.undecided if line_breaks is None else line_breaks.count_undecided()
+    return "incomplete" if undecided else "up to date"
 
 
 _DATES_AND_ID_OF_DOCUMENT = re.compile(r"_(\d{8})_(\d{8})_(\d{8})_[a-z]{4}_(\d+)$")
@@ -382,6 +430,17 @@ class LineBreakResolver:
                 self.decisions.decide(scope, condition_key, line_break, decision)
                 carried_over += 1
         return carried_over
+
+    def save_decisions(self, decisions_path: Path) -> Path:
+        """
+        Writes the decisions of the document to their file and returns its path.
+        The file records how many line breaks of the texts that the resolver read have no decision, so it tells
+        whether the decisions of the document are complete. Call it after the resolver read the whole document.
+        """
+        if self.decisions is None:
+            raise ValueError("The resolver has no decisions to save.")
+        self.decisions.undecided = self.count_undecided()
+        return self.decisions.save(decisions_path)
 
     def count_undecided(self, kind: Kind | None = None) -> int:
         """Returns the number of distinct line breaks without a decision, in the texts of one kind or in all texts."""

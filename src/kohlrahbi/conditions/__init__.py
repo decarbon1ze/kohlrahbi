@@ -8,7 +8,7 @@ from pathlib import Path
 import docx
 from efoli import EdifactFormat, EdifactFormatVersion, get_format_of_pruefidentifikator
 
-from kohlrahbi.ahb import get_pruefi_to_file_mapping
+from kohlrahbi.ahb import extract_pruefis_from_docx, get_pruefi_to_file_mapping, read_line_breaks_of_ahb_tables
 from kohlrahbi.ahbtable.ahbcondtions import AhbConditions
 from kohlrahbi.ahbtable.ahbpackagetable import AhbPackageTable
 from kohlrahbi.conditions.allgemeine_festlegungen import time_conditions
@@ -29,6 +29,23 @@ def find_all_files_from_all_pruefis(pruefi_to_file_mapping: dict[str, str]) -> d
         elif filename not in format_to_files_mapping[edifact_format]:
             format_to_files_mapping[edifact_format].append(filename)
     return format_to_files_mapping
+
+
+def read_line_breaks_of_document(document_path: Path, line_breaks: LineBreakResolver) -> None:
+    """
+    Reads the conditions, the package table and the AHB tables of one AHB document and writes no file.
+    ``line_breaks`` then holds every line break of the document that has no decision.
+    The Prüfidentifikatoren come from the document itself and not from the cached mapping of a format version,
+    so the function also reads a document that is new in the mirror.
+    """
+    pruefis = sorted(extract_pruefis_from_docx(document_path))
+    doc = docx.Document(str(document_path))
+    # the EDIFACT formats of the document, each once, in the order of its Prüfidentifikatoren
+    for edifact_format in dict.fromkeys(get_format_of_pruefidentifikator(pruefi) for pruefi in pruefis):
+        packages, _ = get_all_conditions_from_doc(doc, edifact_format, line_breaks)
+        if packages and packages.table is not None:
+            packages.provide_conditions(edifact_format, line_breaks)
+    read_line_breaks_of_ahb_tables(document_path, pruefis, line_breaks)
 
 
 def scrape_conditions(
@@ -85,7 +102,7 @@ def scrape_conditions(
     if undecided:
         logger.info(
             "%s line breaks in condition texts have no decision and got their default. "
-            "'kohlrahbi linebreaks status' lists them.",
+            "'kohlrahbi linebreaks status --recheck' counts them for each document.",
             undecided,
         )
     return line_breaks_of_document

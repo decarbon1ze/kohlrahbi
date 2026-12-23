@@ -183,14 +183,21 @@ def get_ahb_documents_path(base_path: Path, version: str) -> Path:
     return path
 
 
+def find_ahb_documents(path: Path) -> list[Path]:
+    """
+    Returns the AHB documents in the directory of a format version that kohlrahbi reads:
+    of each AHB the latest version. It reads only the names of the files.
+    """
+    ahb_file_finder = DocxFileFinder.from_input_path(input_path=path)
+    ahb_file_finder.filter_for_latest_ahb_docx_files()
+    return ahb_file_finder.docx_files
+
+
 def find_pruefidentifikatoren(path: Path) -> dict[str, str]:
     """finds pruefis in given dir"""
     pruefis = {}
 
-    ahb_file_finder = DocxFileFinder.from_input_path(input_path=path)
-    ahb_file_finder.filter_for_latest_ahb_docx_files()
-
-    for docx_path in ahb_file_finder.docx_files:
+    for docx_path in find_ahb_documents(path):
         pruefis.update(extract_pruefis_from_docx(docx_path))
     return dict(sorted(pruefis.items()))
 
