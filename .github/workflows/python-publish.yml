@@ -32,11 +32,11 @@ jobs:
        release_body: ${{ steps.git-cliff.outputs.content }}
      steps:
        - name: Checkout
-         uses: actions/checkout@v7
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
          with:
            fetch-depth: 0
        - name: Generate a changelog
-         uses: orhun/git-cliff-action@v4
+         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
          id: git-cliff
          with:
            config: cliff.toml
@@ -54,7 +54,7 @@ jobs:
        # manually-created Release on the release path. Uses GITHUB_TOKEN, so it does
        # not cascade into another workflow run.
        - name: Upsert GitHub Release
-         uses: softprops/action-gh-release@v3
+         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
          with:
            # On a `release` event, prefer the event's own tag/title so a
            # manually-entered Release title is preserved; on a tag push both
@@ -69,7 +69,7 @@ jobs:
      if: startsWith(github.ref, 'refs/tags/v')
      runs-on: ubuntu-latest
      steps:
-       - uses: actions/checkout@v7
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
        # edi_energy_mirror is private, so the default GITHUB_TOKEN (scoped to this
        # repository only) cannot clone it; `submodules:` on the checkout above would
        # abort the whole job with "Repository not found" before any step runs.
@@ -117,11 +117,11 @@ jobs:
            fi
            echo "mirror=true" >> "$GITHUB_OUTPUT"
        - name: Set up Python 3.12
-         uses: actions/setup-python@v7
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
          with:
            python-version: "3.12"
        - name: Install uv
-         uses: astral-sh/setup-uv@v7
+         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
        - name: Install dependencies
          run: uv sync --group test
        - name: Run tests
@@ -135,17 +135,17 @@ jobs:
          id-token: write
      needs: test
      steps:
-       - uses: actions/checkout@v7
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
        - name: Set up Python 3.12
-         uses: actions/setup-python@v7
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
          with:
            python-version: "3.12"
        - name: Install uv
-         uses: astral-sh/setup-uv@v7
+         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
        - name: Build wheel and source distributions
          run: uv build
        - name: Publish distribution to PyPI
          if: startsWith(github.ref, 'refs/tags/v')
-         uses: pypa/gh-action-pypi-publish@release/v1
+         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
          with:
            skip-existing: true
